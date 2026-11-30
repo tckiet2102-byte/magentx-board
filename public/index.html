@@ -187,6 +187,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
   .seg{max-width:100%}
   .seg button{height:auto;min-height:36px;padding:6px 12px;line-height:1.25;white-space:normal}
   .modal .seg{display:flex;align-self:stretch}.modal .seg button{flex:1 1 0}
+  .toolbar .seg{display:flex;flex:1 1 100%}.toolbar .seg button{flex:1 1 auto;padding:6px 8px;white-space:nowrap}
 }
 
 /* status: coloured dot + word */
@@ -229,7 +230,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .tbl .n{text-align:right}
 .tbl td.bad{color:var(--bad);font-weight:700}
 .tbl td.strong{font-weight:700}
-.tbl .cell-actions{margin-top:8px}
+.tbl .cell-actions{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 .bal-now{display:flex;flex-direction:column;margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule);font-size:14px}
 @media (max-width:780px){
   .tbl-wrap,.roles-wrap{background:linear-gradient(to right,var(--surface) 30%,transparent) left / 40px 100% no-repeat local,linear-gradient(to left,var(--surface) 30%,transparent) right / 40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0 / .14),transparent) left / 14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0 / .14),transparent) right / 14px 100% no-repeat scroll}
@@ -330,17 +331,66 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .pr{border-top:1px solid var(--rule);cursor:pointer}
 .plist-h + .pr{border-top:0}
 .pr:hover{background:var(--subtle)}
-.pr.closed{opacity:.68}
+.pr.cx{opacity:.68}
 .pc{display:flex;flex-direction:column;gap:4px;min-width:0}
 .pr .nm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .pr .nm{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
 .pr .nm:hover{color:var(--action)}
 .facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;color:var(--ink-2)}
-.pr .al{font-size:13.5px;font-weight:600}
+.pr .al{display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px;font-weight:600}
+.pr .al svg{flex:none}
+.pr .al-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr .al-more{flex:none;padding:1px 7px;border-radius:9px;background:var(--tint);color:var(--ink-2);font-size:12.5px}
+.pr .nm-row .icon-btn{width:28px;height:28px;margin-block:-4px}
 .pr .v{font-size:15px}
+.pr .st{white-space:normal;align-items:flex-start}.pr .st::before{margin-top:.32em}
 .pr .go{color:var(--ink-3);display:flex;justify-content:flex-end}
-.prog{height:5px;border-radius:3px;background:var(--tint);overflow:hidden;width:100%;max-width:180px;margin-top:4px}
-.prog i{display:block;height:100%;background:var(--d-done);border-radius:3px}
+.pstrip{display:flex;align-items:center;gap:3px;width:100%;max-width:200px;height:10px;margin-top:4px}
+.pstrip i{flex:1 1 0;min-width:4px;height:6px;border-radius:3px;background:var(--c-todo)}
+.pstrip i.ps-done{background:var(--d-done)}
+.pstrip i.ps-doing{background:var(--d-doing)}
+.pstrip i.ps-review{background:var(--d-review)}
+.pstrip i.ps-fix{background:var(--d-fix)}
+.pstrip i.cur{height:10px}
+.seg-n{margin-left:7px;color:var(--ink-3);font-weight:600}
+.seg button.on .seg-n{color:var(--ink-2)}
+.fin-tray{display:flex;flex-direction:column;gap:10px}
+.fin-th{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.fin-th h2{display:flex;align-items:center;gap:9px;font-size:18px}
+.fin-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ok);color:var(--on-action);font-size:13px;font-weight:700}
+.sec-n{font-size:15px;font-weight:600;color:var(--ink-3)}
+.fin-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid color-mix(in oklab,var(--ok) 38%,var(--rule));border-radius:16px;overflow:hidden}
+.fin-it{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px 20px;align-items:center;padding:14px 18px 14px 16px;border-top:1px solid var(--rule)}
+.fin-it:first-child{border-top:0}
+.fin-it.on{background:var(--subtle)}
+.fin-ck{width:28px;height:28px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.fin-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fin-main .nm{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
+.fin-main .nm:hover{color:var(--action)}
+.fin-cr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:14.5px;text-align:right}
+.fin-it > .fin-ask{grid-column:2 / -1}
+.fin-ask{display:flex;flex-direction:column;gap:10px}
+.fin-notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--ink)}
+.fin-notes li.warn{color:var(--wait)}
+.pool-row > td{background:var(--subtle)}
+.pool-ask{display:flex;flex-direction:column;gap:10px;max-width:640px;padding:4px 0}
+.pool-ask .field{gap:6px}
+.pool-out{display:flex;flex-direction:column;gap:10px;padding:18px 22px 22px;border-top:1px solid var(--rule)}
+.pool-out h3{display:flex;align-items:center;gap:9px;margin:0;font-size:16.5px}
+.pool-out ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pool-out li{display:grid;grid-template-columns:minmax(180px,.9fr) minmax(0,2fr) auto;gap:6px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.pool-out li:first-child{border-top:0}
+.po-id{display:flex;flex-direction:column;gap:4px;min-width:0}
+.po-why{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14.5px}
+@media (max-width:640px){.pool-out{padding:16px}.pool-out li{grid-template-columns:minmax(0,1fr)}}
+.fin-band{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;padding:16px 20px;border-radius:14px;background:var(--ok-soft);border:1px solid color-mix(in oklab,var(--ok) 38%,var(--rule))}
+.fin-band .fin-ic{flex:none;align-self:flex-start;width:36px;height:36px;border-radius:50%;background:var(--ok);color:var(--on-action);display:flex;align-items:center;justify-content:center}
+.fin-tx{display:flex;flex-direction:column;gap:6px;flex:1 1 220px;min-width:0}
+.fin-tx > b{font-size:16.5px;line-height:1.35}
+.fin-band.pend,.fin-band.closed,.fin-band.cx{background:var(--surface);border-color:var(--rule)}
+.fin-band.closed .fin-ic{background:var(--ok-soft);color:var(--ok)}
+.fin-band.cx .fin-ic{background:var(--tint);color:var(--ink-2)}
+@media (max-width:640px){.fin-it{grid-template-columns:28px minmax(0,1fr);padding-inline:14px}.fin-cr{grid-column:2;align-items:flex-start;text-align:left}.fin-it > .btn{grid-column:2;justify-self:start}.fin-band{padding:14px 16px}.fin-band > .btn{margin-left:52px}}
 .lbl-m{display:none;font-size:12.5px;font-weight:600;color:var(--ink-3)}
 @media (max-width:900px){.plist-h{display:none}.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}.pr .pc:first-child{grid-column:1 / -1}.pr .go{display:none}.lbl-m{display:block}}
 
@@ -1211,8 +1261,8 @@ const P_STATUS = {planned:'Sắp tới', active:'Đang chạy', hold:'Tạm dừ
 const P_STATUS_CLS = {planned:'todo', active:'doing', hold:'review', done:'done', cancelled:'todo'};
 const ST_ORDER = ['todo','doing','review','fix','done'];
 const ST_LABEL = {todo:'Chưa tới', doing:'Đang làm', review:'Chờ QC', fix:'Cần sửa', done:'Đã duyệt'};
-const CHECK_CLS = {'OK':'done', 'CHỜ DUYỆT':'review', 'VƯỢT CAP':'fix', 'ACC CHỈ CHO EXT':'fix', 'QUA KỲ RESET':'review', 'ĐÃ XONG':'todo', 'ĐÃ HỦY':'todo', 'THIẾU ƯỚC LƯỢNG':'review', 'THIẾU NGÀY BOOK':'review', 'CHƯA CHỌN ACC':'review'};
-const CHECK_TXT = {'OK':'OK · được gen', 'CHỜ DUYỆT':'Chờ Hào duyệt', 'VƯỢT CAP':'Vượt cap account', 'ACC CHỈ CHO EXT':'Account chỉ cho job EXT', 'QUA KỲ RESET':'Account đã qua kỳ reset', 'ĐÃ XONG':'Đã xong', 'ĐÃ HỦY':'Đã hủy', 'THIẾU ƯỚC LƯỢNG':'Thiếu credit dự kiến', 'THIẾU NGÀY BOOK':'Thiếu ngày book', 'CHƯA CHỌN ACC':'Chưa chọn account'};
+const CHECK_CLS = {'OK':'done', 'CHỜ DUYỆT':'review', 'VƯỢT CAP':'fix', 'ACC CHỈ CHO EXT':'fix', 'QUA KỲ RESET':'review', 'ĐÃ XONG':'todo', 'ĐÃ HỦY':'todo', 'THIẾU ƯỚC LƯỢNG':'review', 'THIẾU NGÀY BOOK':'review', 'CHƯA CHỌN ACC':'review', 'NGOÀI POOL':'fix'};
+const CHECK_TXT = {'OK':'OK · được gen', 'CHỜ DUYỆT':'Chờ Hào duyệt', 'VƯỢT CAP':'Vượt cap account', 'ACC CHỈ CHO EXT':'Account chỉ cho job EXT', 'QUA KỲ RESET':'Account đã qua kỳ reset', 'ĐÃ XONG':'Đã xong', 'ĐÃ HỦY':'Đã hủy', 'THIẾU ƯỚC LƯỢNG':'Thiếu credit dự kiến', 'THIẾU NGÀY BOOK':'Thiếu ngày book', 'CHƯA CHỌN ACC':'Chưa chọn account', 'NGOÀI POOL':'Account đã loại khỏi pool'};
 const DEF_CFG = {prefix:'MX', buffer:0, nearFull:1000, unloggedWarn:200, revDefault:2, payMin:300, clients:{}, models:{}, registerUrl:'', driveUrl:''};
 const WD = ['CN','T2','T3','T4','T5','T6','T7'];
 
@@ -1619,7 +1669,7 @@ function logDescProject(pid, patch){
   const add = (t, text, sid) => out.push({t, text, pid, sid});
   Object.keys(patch || {}).forEach(k => {
     const v = patch[k];
-    if(k === 'updatedAt' || k === 'updatedBy' || k === 'c' || k === 'asg' || k === 'seen') return;
+    if(k === 'updatedAt' || k === 'updatedBy' || k === 'c' || k === 'asg' || k === 'seen' || k === 'doneAt' || k === 'doneBy') return;
     if(k === 'steps'){ Object.keys(v || {}).forEach(sid => logDescStep(sid, v[sid], (raw.steps || {})[sid] || {}, add, bk)); return; }
     if(k === 'gates'){ Object.keys(v || {}).forEach(g => { const o = v[g], lb = GATES[g] ? GATES[g].label : g, was = (raw.gates || {})[g] || {}; if(!o) return; if('ok' in o && !logSame(!!o.ok, !!was.ok)) add('project', (o.ok ? 'xác nhận ' : 'bỏ xác nhận ')+lb); if('paid' in o && !logSame(!!o.paid, !!was.paid)) add('project', (o.paid ? 'đánh dấu đã thu tiền ' : 'bỏ đánh dấu thu tiền ')+lb); }); return; }
     if(k === 'bookings'){
@@ -1636,7 +1686,7 @@ function logDescProject(pid, patch){
     if(k === 'shares'){ Object.keys(v || {}).forEach(tok => logDescShare(v[tok], (raw.shares || {})[tok], add)); return; }
     if(k === 'reg'){ if(v) add('project', v.how === 'auto' ? 'thêm job vào Job Register' : v.how === 'had' ? 'xác nhận job đã có trong Job Register' : 'đánh dấu đã nhập Job Register'); return; }
     if(logSame(v, raw[k])) return;
-    if(k === 'status') add('project', 'đổi trạng thái thành '+(P_STATUS[v] || v));
+    if(k === 'status') add('project', v === 'done' ? 'hoàn tất dự án' : (raw.status === 'done' || raw.status === 'cancelled') && v === 'active' ? 'mở lại dự án' : 'đổi trạng thái thành '+(P_STATUS[v] || v));
     else if(k === 'deadline') add('project', 'đổi deadline từ '+fD(raw.deadline)+' sang '+fD(v));
     else if(k === 'note') add('project', 'sửa ghi chú dự án');
     else fields.push(LOG_PF[k] || k);
@@ -1680,7 +1730,9 @@ function logDescAccount(aid, patch){
   const old = S.accounts[aid], code = (old && old.code) || patch.code || aid, out = [];
   if(!old) return [{t: 'credit', text: 'thêm account '+code}];
   if('balance' in patch && !logSame(patch.balance, old.balance)) out.push({t: 'credit', text: patch.balance === null ? 'xóa số credit còn của '+code : 'cập nhật credit còn của '+code+': '+fN(patch.balance)+(old.balance !== null && old.balance !== undefined ? ' (trước đó '+fN(old.balance)+')' : '')});
-  const f = Object.keys(patch).filter(k => LOG_AF[k] && !logSame(patch[k], old[k])).map(k => LOG_AF[k]);
+  if('active' in patch && !logSame(patch.active !== false, old.active !== false)) out.push({t: 'credit', text: patch.active === false ? 'loại account '+code+' khỏi pool'+(patch.outReason ? ': '+logQ(patch.outReason) : '') : 'đưa account '+code+' lại vào pool'});
+  else if('outReason' in patch && patch.outReason && !logSame(patch.outReason, old.outReason)) out.push({t: 'credit', text: 'sửa lý do ngoài pool của '+code+': '+logQ(patch.outReason)});
+  const f = Object.keys(patch).filter(k => k !== 'active' && LOG_AF[k] && !logSame(patch[k], old[k])).map(k => LOG_AF[k]);
   if(f.length) out.push({t: 'credit', text: 'sửa account '+code+': '+f.join(', ')});
   return out;
 }
@@ -1939,6 +1991,7 @@ function bookingCheck(b, ctx){
   b.cum = cum;
   if(b.status === 'done') return {k:'ĐÃ XONG'};
   if(b.status === 'cancelled') return {k:'ĐÃ HỦY'};
+  if(a.active === false) return {k:'NGOÀI POOL'};
   if(a.scope === 'ext' && b.p.useCase === 'INT') return {k:'ACC CHỈ CHO EXT'};
   if(per.end <= ctx.t) return {k:'QUA KỲ RESET'};
   const isCur = per.start === a.m.per.start;
@@ -1974,6 +2027,7 @@ function finishAlerts(p, codeCount){
     if(b.status !== 'open') return;
     const k = b.chk.k;
     if(k === 'VƯỢT CAP') al.push({tone:'bad', text:'Account đã vượt cap, cần đổi account'});
+    else if(k === 'NGOÀI POOL') al.push({tone:'bad', text:'Account đã loại khỏi pool, cần đổi account'});
     else if(k === 'CHỜ DUYỆT') al.push({tone:'warn', text:'Booking credit chờ Hào duyệt'});
     else if(k === 'ACC CHỈ CHO EXT') al.push({tone:'bad', text:'Account chỉ dành cho job khách'});
     else if(k === 'QUA KỲ RESET') al.push({tone:'warn', text:'Booking đã qua kỳ reset, cần tách sang kỳ mới'});
@@ -1982,7 +2036,7 @@ function finishAlerts(p, codeCount){
   if(p.revAllowed !== null && p.revs.length > p.revAllowed) al.push({tone:'bad', text:'Vòng sửa '+p.revs.length+'/'+p.revAllowed+', vượt số vòng trong HĐ'});
   const lateN = p.steps.filter(s => s.late).length;
   if(lateN && !p.closed) al.push({tone:'warn', text: lateN+' bước trễ lịch'});
-  p.steps.forEach(st => { if(st.cdec && !st.cdec.ok && (+st.cdec.ver || 0) === st.ver) al.push({tone:'warn', text:'Khách yêu cầu sửa '+st.def.no+' '+st.def.name+' '+vTag(st.ver)}); });
+  p.steps.forEach(st => { if(st.cdec && !st.cdec.ok && (+st.cdec.ver || 0) === st.ver && !(st.state === 'done' && stApprAt(st) > +st.cdec.at)) al.push({tone:'warn', text:'Khách yêu cầu sửa '+st.def.no+' '+st.def.name+' '+vTag(st.ver)}); });
   const fixN = p.steps.filter(s => s.state === 'fix').length;
   if(fixN) al.push({tone:'warn', text: fixN+' bước đang cần sửa'});
   const seen = {}; p.alerts = al.filter(a => seen[a.text] ? false : (seen[a.text] = true));
@@ -2046,6 +2100,30 @@ function dlInfo(p){
   if(p.daysLeft < 0) return {t:'Quá hạn '+(-p.daysLeft)+' ngày', c:'bad-t'};
   if(p.daysLeft === 0) return {t:'Hạn hôm nay', c:'bad-t'};
   return {t:'Còn '+p.daysLeft+' ngày', c: p.daysLeft <= 3 ? 'warn-t' : 'faint'};
+}
+/* lượt duyệt cuối của bước (0 nếu chưa ai duyệt) */
+function stApprAt(st){ let t = 0; st.approvedBy.forEach(r => { const q = (st.qc || {})[r]; if(q && +q.at > t) t = +q.at; }); return t; }
+/* lúc dự án duyệt xong bước cuối: lượt duyệt muộn nhất (bước không cần QC: lúc nộp) */
+function allDoneAt(p){ let t = 0; p.steps.forEach(s => { const a = stApprAt(s) || +s.subAt || 0; if(a > t) t = a; }); return t; }
+/* credit còn giữ chỗ trên các lần book đang mở */
+function heldOf(p){ return sum(p.bookings.filter(b => b.status === 'open').map(b => Math.max(0, (+b.est || 0) - (+b.used || 0)))); }
+/* trạng thái hiển thị: dự án đã duyệt hết bước mà chưa bấm Hoàn tất thì là "Chờ hoàn tất" */
+function pStatus(p){ return !p.closed && p.allDone ? ['review', 'Chờ hoàn tất'] : [P_STATUS_CLS[p.status], P_STATUS[p.status]]; }
+/* Hoàn tất dự án: status done + doneAt/doneBy; các lần book đang mở báo gen xong cùng lúc (cùng doneAt), trả phần giữ chỗ còn lại cho account. */
+function finishPatch(p, me){
+  const at = Date.now(), by = me || null, o = {status: 'done', doneAt: at, doneBy: by}, bk = {};
+  p.bookings.forEach(b => { if(b.status === 'open') bk[b.bid] = {status: 'done', doneAt: at, doneBy: by}; });
+  if(Object.keys(bk).length) o.bookings = bk;
+  return o;
+}
+/* Mở lại: chỉ mở các lần book đóng cùng lúc với dự án (cùng doneAt; dự án đóng trước khi có doneAt thì là các lần book xong không có doneAt). */
+function reopenPatch(p, status){
+  const o = {status: status || 'active', doneAt: null, doneBy: null}, bk = {}, raw = (S.projects[p.id] && S.projects[p.id].bookings) || {};
+  Object.keys(raw).forEach(bid => { const b = raw[bid]; if(!b) return;
+    const hit = p.status === 'done' ? b.status === 'done' && (p.doneAt ? +b.doneAt === +p.doneAt : !b.doneAt) : b.status === p.status;
+    if(hit) bk[bid] = {status: 'open', doneAt: null, doneBy: null}; });
+  if(Object.keys(bk).length) o.bookings = bk;
+  return o;
 }
 function autoSchedule(ids, start, end){
   const out = {}; if(!ids.length || !start || !end) return out;
@@ -2192,7 +2270,7 @@ function usageRows(D){
 }
 function accountsRows(D){
   const rows = [['Mã account','Email','Dành cho','Đang dùng','Kỳ từ','Kỳ đến','Credit/kỳ','Top-up','Cap','Giữ chỗ','Đã dùng (đã log)','Dùng chưa log','Còn book được','Số dư trên Higgsfield','Ngày check số dư','Log sau lần check','Số dư ước tính','Ghi chú']];
-  D.accounts.forEach(a => { const m = a.m; rows.push([a.code || a.id, a.email || '', a.scope === 'ext' ? 'Chỉ job khách' : 'Mọi job', a.active === false ? 'Ngưng' : 'Có', fDY(m.per.start), fDY(m.per.end), +a.perPeriod || 0, m.topup, m.cap, m.reserved, m.used, m.balOk ? m.unlogged : '', m.bookable, a.balance === null || a.balance === undefined || a.balance === '' ? '' : +a.balance, fDY(a.balanceAt), m.balOk ? m.usedSince : '', m.balOk ? m.balNow : '', a.note || '']); });
+  D.accounts.forEach(a => { const m = a.m; rows.push([a.code || a.id, a.email || '', a.scope === 'ext' ? 'Chỉ job khách' : 'Mọi job', a.active === false ? 'Ngoài pool' : 'Có', fDY(m.per.start), fDY(m.per.end), +a.perPeriod || 0, m.topup, m.cap, m.reserved, m.used, m.balOk ? m.unlogged : '', m.bookable, a.balance === null || a.balance === undefined || a.balance === '' ? '' : +a.balance, fDY(a.balanceAt), m.balOk ? m.usedSince : '', m.balOk ? m.balNow : '', a.note || '']); });
   return rows;
 }
 let XLSX_P = null;
@@ -2737,6 +2815,10 @@ function CalendarView({D, me}){
 }
 
 /* ---------- projects list ---------- */
+/* Dải tiến độ: mỗi bước một đoạn theo trạng thái, bước đang làm cao hơn */
+function PipeStrip({p, D}){
+  return html`<div class="pstrip" role="img" aria-label=${'Xong '+p.doneN+'/'+p.total+' bước'}>${p.steps.map(s => html`<i key=${s.id} class=${'ps-'+s.state+(!p.closed && p.cur && p.cur.id === s.id ? ' cur' : '')} title=${s.def.no+' '+s.def.name+': '+stepStatus(s, D).text}></i>`)}</div>`;
+}
 function ProjectRow({p, D}){
   const go = e => { if(e.target.closest('a,button')) return; location.hash = 'job-'+p.id; };
   const ids = []; p.steps.forEach(s => s.who.forEach(w => { if(ids.indexOf(w) < 0) ids.push(w); })); if(p.team) Object.keys(p.team).forEach(w => { if(ids.indexOf(w) < 0) ids.push(w); });
@@ -2744,48 +2826,95 @@ function ProjectRow({p, D}){
   const dl = dlInfo(p);
   const worst = p.alerts.some(a => a.tone === 'bad') ? 'bad-t' : 'warn-t';
   const ss = p.cur ? stepStatus(p.cur, D) : null;
-  return html`<div class=${'pr'+(p.closed ? ' closed' : '')} onClick=${go}>
+  const al = p.closed ? [] : p.alerts;
+  return html`<div class=${'pr'+(p.status === 'cancelled' ? ' cx' : '')} role="listitem" onClick=${go}>
     <div class="pc">
-      <div class="nm-row"><a class="nm" href=${'#job-'+p.id}>${p.name}</a>${asgNew(p, meId()) ? html`<span class="st sm doing nf-tag">Mới giao cho bạn</span>` : null}${safeUrl(p.folder) ? html`<a class="btn xs" href=${p.folder} target="_blank" rel="noopener" title="Mở folder dự án"><${Ic} n="folder" s=${14}/>Folder</a>` : null}</div>
+      <div class="nm-row"><a class="nm" href=${'#job-'+p.id}>${p.name}</a>${asgNew(p, meId()) ? html`<span class="st sm doing nf-tag">Mới giao cho bạn</span>` : null}${safeUrl(p.folder) ? html`<a class="icon-btn sm bare" href=${p.folder} target="_blank" rel="noopener" title="Mở folder dự án" aria-label=${'Mở folder '+p.name}><${Ic} n="folder" s=${16}/></a>` : null}</div>
       <div class="facts">${p.code ? html`<span class="code">${p.code}</span>` : html`<span>Chưa có mã job</span>`}${p.useCase === 'INT' ? (p.kind ? html`<span>${p.kind}</span>` : null) : (p.client ? html`<span>${p.client}</span>` : null)}<span>${p.tier ? TIERS[p.tier].label : 'Job nhanh'}</span><span>${p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}</span></div>
-      ${p.alerts.length && !p.closed ? html`<div class=${'al '+worst}>${p.alerts.slice(0,2).map(a => a.text).join('; ')}${p.alerts.length > 2 ? '; và '+(p.alerts.length - 2)+' việc khác' : ''}</div>` : null}
+      ${al.length ? html`<div class=${'al '+worst} title=${al.map(a => a.text).join('\n')}><${Ic} n="alert" s=${15}/><span class="al-t">${al[0].text}</span>${al.length > 1 ? html`<span class="al-more">+${al.length - 1}</span>` : null}</div>` : null}
     </div>
     <div class="pc"><span class="lbl-m">Tiến độ</span>
-      ${p.closed ? html`<span class=${'st '+P_STATUS_CLS[p.status]}>${P_STATUS[p.status]}</span>` : p.cur ? html`<span class="v">${p.cur.def.no} ${p.cur.def.name}</span><span class=${'st sm '+ss.cls}>${ss.text}</span>` : p.total ? html`<span class="st done">Đã duyệt hết</span>` : html`<span class="faint">Chưa lập pipeline</span>`}
-      ${p.total ? html`<div class="prog" title=${p.doneN+'/'+p.total+' bước đã duyệt'}><i style=${'width:'+(p.doneN / p.total * 100)+'%'}></i></div>` : null}
+      ${p.status === 'done' ? html`<span class="st sm done">Hoàn tất${p.doneAt ? ' '+fD(ymd(new Date(p.doneAt))) : ''}</span>`
+        : p.closed ? html`<span class=${'st sm '+P_STATUS_CLS[p.status]}>${P_STATUS[p.status]}</span>`
+        : p.cur ? html`<span class="v">${p.cur.def.no} ${p.cur.def.name}</span><span class=${'st sm '+ss.cls}>${ss.text}</span>`
+        : p.total ? html`<span class="st sm review">Chờ hoàn tất</span>` : html`<span class="faint">Chưa lập pipeline</span>`}
+      ${p.total ? html`<${PipeStrip} p=${p} D=${D}/>` : null}
     </div>
     <div class="pc"><span class="lbl-m">Người làm</span><span class="v">${people}</span></div>
-    <div class="pc"><span class="lbl-m">Deadline</span><span class="v nw">${fDY(p.deadline)}</span><span class=${'meta '+dl.c}>${dl.t}</span></div>
-    <div class="pc"><span class="lbl-m">Credit</span>${p.bookings.length ? html`<span class="v nw num">${fN(p.used)} / ${fN(p.est)}</span><span class="meta">${Array.from(new Set(p.bookings.map(b => D.amap[b.acc] ? D.amap[b.acc].code : '—'))).join(', ')}</span>` : html`<span class="faint">Chưa book</span>`}</div>
+    <div class="pc"><span class="lbl-m">Deadline</span><span class="v nw">${fDY(p.deadline)}</span>${dl.t ? html`<span class=${'meta '+dl.c}>${dl.t}</span>` : null}</div>
+    <div class="pc"><span class="lbl-m">Credit</span>${p.bookings.length ? html`<span class="v nw num"><span class=${p.est > 0 && p.used > p.est ? 'bad-t' : ''}>${fN(p.used)}</span> / ${fN(p.est)}</span><span class="meta">${Array.from(new Set(p.bookings.map(b => D.amap[b.acc] ? D.amap[b.acc].code : '—'))).join(', ')}</span>` : html`<span class="faint">Chưa book</span>`}</div>
     <div class="go" aria-hidden="true"><${Ic} n="right" s=${20}/></div>
   </div>`;
+}
+function PList({list, D}){
+  return html`<div class="plist" role="list">
+    <div class="plist-h" aria-hidden="true"><span>Dự án</span><span>Tiến độ</span><span>Người làm</span><span>Deadline</span><span>Credit</span><span></span></div>
+    ${list.map(p => html`<${ProjectRow} key=${p.id} p=${p} D=${D}/>`)}
+  </div>`;
+}
+/* Xác nhận hoàn tất: những gì sẽ xảy ra với credit và các bước chưa duyệt */
+function FinishAsk({p, D, onClose}){
+  const lanes = creditLanes(p, D).filter(l => l.open.length).map(l => ({code: l.a ? l.a.code : 'Chưa chọn account', used: l.used, booked: l.booked}));
+  const left = p.steps.filter(s => s.state !== 'done');
+  const back = sum(lanes.map(l => Math.max(0, l.booked - l.used)));
+  const go = () => { W.project(p.id, finishPatch(p, meId())); if(onClose) onClose(); toast('Đã hoàn tất '+p.name+(back ? ', trả lại '+fN(back)+' credit giữ chỗ' : '')); };
+  return html`<div class="fin-ask" role="group" aria-label=${'Hoàn tất '+p.name}>
+    <ul class="fin-notes">
+      ${left.length ? html`<li class="warn">Còn ${left.length} bước chưa duyệt: ${left.map(s => s.def.no+' '+s.def.name).join(', ')}.</li>` : null}
+      ${lanes.map(l => html`<li key=${l.code} class=${l.used ? '' : 'warn'}>${l.used
+        ? html`${l.code}: tổng credit cuối <b class="num">${fN(l.used)}</b> / ${fN(l.booked)} đã book${l.booked > l.used ? ', trả lại '+fN(l.booked - l.used)+' cho account' : l.used > l.booked ? ', vượt '+fN(l.used - l.booked)+' so với phần book' : ''}.`
+        : html`${l.code}: chưa ghi credit nào trên ${fN(l.booked)} đã book. Đã gen thì cập nhật tổng ở khung Credit trước khi hoàn tất.`}</li>`)}
+      <li>Dự án chuyển sang tab Hoàn tất, mở lại được khi cần.</li>
+    </ul>
+    <div class="acts"><button type="button" class="btn sm ok" onClick=${go}><${Ic} n="check" s=${16}/>Hoàn tất</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
+  </div>`;
+}
+/* Khay "Chờ hoàn tất": dự án đã duyệt hết bước nhưng chưa đóng, bấm Hoàn tất ngay tại đây */
+function FinTray({list, D}){
+  const [ask, setAsk] = useState('');
+  const w = canW();
+  return html`<section class="fin-tray" aria-labelledby="fin-h">
+    <div class="fin-th"><h2 id="fin-h">Chờ hoàn tất<span class="fin-n num">${list.length}</span></h2><p class="meta">Đã duyệt hết bước. Hoàn tất để đóng dự án và trả credit giữ chỗ còn lại cho account.</p></div>
+    <ul class="fin-list">${list.map(p => { const at = allDoneAt(p), held = heldOf(p), on = ask === p.id; return html`<li key=${p.id} class=${'fin-it'+(on ? ' on' : '')}>
+      <span class="fin-ck" aria-hidden="true"><${Ic} n="check" s=${16}/></span>
+      <div class="fin-main"><a class="nm" href=${'#job-'+p.id}>${p.name}</a><div class="facts">${p.code ? html`<span class="code">${p.code}</span>` : null}<span>${p.total} bước</span>${at ? html`<span>duyệt xong ${fD(ymd(new Date(at)))}</span>` : null}</div></div>
+      <div class="fin-cr">${p.bookings.length ? html`<span class="num"><b class=${p.est > 0 && p.used > p.est ? 'bad-t' : ''}>${fN(p.used)}</b> / ${fN(p.est)} credit</span><span class="meta">${Array.from(new Set(p.bookings.map(b => D.amap[b.acc] ? D.amap[b.acc].code : '—'))).join(', ')}${held ? ', đang giữ '+fN(held) : ''}</span>` : html`<span class="faint">Chưa book credit</span>`}</div>
+      ${w ? html`<button type="button" class=${'btn sm '+(on ? '' : 'ok')} aria-expanded=${on} onClick=${() => setAsk(on ? '' : p.id)}>${on ? 'Đóng' : html`<${Ic} n="check" s=${16}/>Hoàn tất`}</button>` : null}
+      ${on ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk('')}/>` : null}
+    </li>`; })}</ul>
+  </section>`;
 }
 function ProjectsView({D}){
   const [q, setQ] = useState('');
   const [fs, setFs] = useState('open');
   const [fp, setFp] = useState('');
   const k = norm(q);
-  const list = D.projects.filter(p => {
-    if(fs === 'open' && p.closed) return false;
-    if(fs === 'done' && !p.closed) return false;
+  const base = D.projects.filter(p => {
     if(fp && !(p.pic === fp || p.steps.some(s => s.who.indexOf(fp) >= 0))) return false;
     if(k && norm(p.name+' '+p.code+' '+(p.client || '')+' '+(p.kind || '')).indexOf(k) < 0) return false;
     return true;
   });
+  const open = base.filter(p => !p.closed);
+  const wait = open.filter(p => p.allDone).sort((a, b) => allDoneAt(a) - allDoneAt(b));
+  const run = open.filter(p => !p.allDone);
+  const done = base.filter(p => p.status === 'done').sort((a, b) => (+b.doneAt || 0) - (+a.doneAt || 0) || (b.deadline || '').localeCompare(a.deadline || ''));
+  const tabs = [['open', 'Đang chạy', open.length], ['done', 'Hoàn tất', done.length], ['all', 'Tất cả', base.length]];
+  const none = msg => html`<div class="empty">${D.projects.length ? msg : 'Chưa có dự án nào.'}${canW() && !D.projects.length ? html`<button type="button" class="btn primary" onClick=${() => openModal({type:'project'})}><${Ic} n="plus"/>Tạo dự án đầu tiên</button>` : null}</div>`;
   return html`
     <div class="ph"><div><h1>Dự án</h1><p>Bấm vào một dự án để nộp link, duyệt QC và ghi credit.</p></div><button type="button" class="btn" onClick=${() => copyText(projectsTSV(D))}><${Ic} n="copy" s=${17}/>Copy bảng sang Google Sheets</button><${XlsxBtn} D=${D}/></div>
     <${NewForMe} D=${D}/>
     <${RegJobsPanel} D=${D}/>
     <div class="toolbar">
       <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm theo tên, mã job, khách hàng" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Tìm dự án"/></div>
-      <div class="seg" role="group" aria-label="Lọc trạng thái">${[['open','Đang chạy'],['done','Đã xong'],['all','Tất cả']].map(o => html`<button key=${o[0]} type="button" class=${fs === o[0] ? 'on' : ''} aria-pressed=${fs === o[0]} onClick=${() => setFs(o[0])}>${o[1]}</button>`)}</div>
+      <div class="seg" role="group" aria-label="Lọc trạng thái">${tabs.map(o => html`<button key=${o[0]} type="button" class=${fs === o[0] ? 'on' : ''} aria-pressed=${fs === o[0]} onClick=${() => setFs(o[0])}>${o[1]}<span class="seg-n num">${o[2]}</span></button>`)}</div>
       <select class="sel auto" value=${fp} onChange=${e => setFp(e.target.value)} aria-label="Lọc theo người"><option value="">Mọi người</option>${D.staffList.filter(s => s.active !== false).map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select>
     </div>
-    ${list.length ? html`<div class="plist" role="list">
-        <div class="plist-h"><span>Dự án</span><span>Tiến độ</span><span>Người làm</span><span>Deadline</span><span>Credit</span><span></span></div>
-        ${list.map(p => html`<${ProjectRow} key=${p.id} p=${p} D=${D}/>`)}
-      </div>`
-      : html`<div class="empty">${D.projects.length ? 'Không có dự án khớp bộ lọc.' : 'Chưa có dự án nào.'}${canW() && !D.projects.length ? html`<button type="button" class="btn primary" onClick=${() => openModal({type:'project'})}><${Ic} n="plus"/>Tạo dự án đầu tiên</button>` : null}</div>`}`;
+    ${fs === 'open' ? html`
+      ${wait.length ? html`<${FinTray} list=${wait} D=${D}/>` : null}
+      ${wait.length && run.length ? html`<div class="fin-th"><h2>Đang làm<span class="sec-n num">${run.length}</span></h2></div>` : null}
+      ${run.length ? html`<${PList} list=${run} D=${D}/>` : wait.length ? null : none(base.length ? 'Không có dự án đang chạy.' : 'Không có dự án khớp bộ lọc.')}`
+    : fs === 'done' ? (done.length ? html`<${PList} list=${done} D=${D}/>` : none(base.length ? 'Chưa có dự án hoàn tất. Dự án đã duyệt hết bước nằm ở khay Chờ hoàn tất của tab Đang chạy.' : 'Không có dự án khớp bộ lọc.'))
+    : (base.length ? html`<${PList} list=${base} D=${D}/>` : none('Không có dự án khớp bộ lọc.'))}`;
 }
 
 /* ---------- project detail ---------- */
@@ -3079,7 +3208,7 @@ function Help({text, label}){
    Ghi credit theo kiểu cập nhật tổng: Cinema Studio hiện tổng đã dùng của project trên account, người làm nhập số tổng đó,
    app tính phần chênh so với lần trước và ghi vào booking đang mở (lấp booking cũ tới mức đã book rồi mới sang booking sau).
    Mỗi dòng usage của lần cập nhật có tot = tổng vừa nhập, cùng at; dòng cũ không có tot là log cộng dồn trước đây. */
-const BK_ISSUE = ['VƯỢT CAP', 'ACC CHỈ CHO EXT', 'QUA KỲ RESET', 'CHƯA CHỌN ACC', 'THIẾU ƯỚC LƯỢNG', 'THIẾU NGÀY BOOK'];
+const BK_ISSUE = ['NGOÀI POOL', 'VƯỢT CAP', 'ACC CHỈ CHO EXT', 'QUA KỲ RESET', 'CHƯA CHỌN ACC', 'THIẾU ƯỚC LƯỢNG', 'THIẾU NGÀY BOOK'];
 function creditLanes(p, D){
   const m = {};
   p.bookings.filter(b => b.status !== 'cancelled').forEach(b => { const k = b.acc || ''; (m[k] = m[k] || {acc: k, a: D.amap[k] || null, bks: []}).bks.push(b); });
@@ -3140,7 +3269,7 @@ function BookRow({p, b, D, me, i, l}){
     W.project(p.id, {bookings: o});
   };
   const split = () => { const rest = Math.max(0, b.est - b.used); W.project(p.id, {bookings: {[b.bid]: {status: 'done'}, [rid('b')]: {acc: b.acc, date: today(), est: rest, status: 'open', approved: false, n: Date.now(), usage: {}}}}); toast('Đã tách: phần còn lại '+fN(rest)+' credit chờ duyệt'); };
-  const sg = (k === 'VƯỢT CAP' || k === 'ACC CHỈ CHO EXT' || k === 'CHƯA CHỌN ACC') && b.status === 'open' ? suggestAcc(D, p.useCase, Math.max(b.est - b.used, 0), b.date, {pid: p.id, bid: b.bid}).best : null;
+  const sg = (k === 'VƯỢT CAP' || k === 'ACC CHỈ CHO EXT' || k === 'CHƯA CHỌN ACC' || k === 'NGOÀI POOL') && b.status === 'open' ? suggestAcc(D, p.useCase, Math.max(b.est - b.used, 0), b.date, {pid: p.id, bid: b.bid}).best : null;
   const laneSt = l ? (l.state === 'issue' ? l.issue : (LANE_ST[l.state] || [])[1]) : '';
   const showSt = st[1] !== laneSt, showUsed = l && l.bks.length > 1 && b.used;
   return html`<li class=${edit ? 'on' : ''}>
@@ -3150,7 +3279,7 @@ function BookRow({p, b, D, me, i, l}){
     ${sg ? html`<div class="acts"><span class="meta">Gợi ý đổi sang ${sg.a.code} (còn ${fN(sg.room)})</span><button type="button" class="btn xs" disabled=${!w} onClick=${() => patch({acc: sg.a.id, approved: false})}>Đổi sang ${sg.a.code}</button></div>` : (k === 'VƯỢT CAP' && b.status === 'open' ? html`<p class="meta bad-t">Không account nào đủ chỗ. Mua top-up, thêm account hoặc dời sang kỳ reset sau.</p>` : null)}
     ${k === 'QUA KỲ RESET' && w ? html`<div class="acts"><span class="meta">Account đã reset kỳ mới.</span><button type="button" class="btn xs" onClick=${split}>Tách phần còn lại sang kỳ mới</button></div>` : null}
     ${edit ? html`<div class="editor">
-      <div class="field"><span class="lab">Account <${Help} label="đổi account" text="Đổi account thì Hào phải duyệt lại lần book này."/></span><select class="sel sm" value=${b.acc || ''} onChange=${e => patch({acc: e.target.value, approved: false})}><option value="">Chọn account…</option>${D.accounts.map(x => html`<option key=${x.id} value=${x.id}>${x.code}, còn ${fN(x.m.bookable)}${x.scope === 'ext' ? ', chỉ job khách' : ''}</option>`)}</select></div>
+      <div class="field"><span class="lab">Account <${Help} label="đổi account" text="Đổi account thì Hào phải duyệt lại lần book này."/></span><select class="sel sm" value=${b.acc || ''} onChange=${e => patch({acc: e.target.value, approved: false})}><option value="">Chọn account…</option>${D.accounts.filter(x => x.active !== false || x.id === b.acc).map(x => html`<option key=${x.id} value=${x.id}>${x.code}, còn ${fN(x.m.bookable)}${x.scope === 'ext' ? ', chỉ job khách' : ''}</option>`)}</select></div>
       <div class="grid2"><div class="field"><span class="lab">Số credit book</span><${InlineNum} value=${b.est} label="Số credit book" onSave=${v => patch({est: v || 0})}/></div><div class="field"><span class="lab">Ngày book</span><input class="inp sm" type="date" value=${b.date || ''} aria-label="Ngày book" onChange=${e => e.target.value && patch({date: e.target.value})}/></div></div>
       <div class="acts">${b.status === 'open' ? html`<button type="button" class="btn sm" disabled=${p.closed} onClick=${() => { patch({status: 'done', doneAt: Date.now(), doneBy: me || null}); setEdit(false); }}>Báo xong lần book này</button>` : html`<button type="button" class="btn sm" disabled=${p.closed} onClick=${() => patch({status: 'open'})}>Mở lại</button>`}<button type="button" class="btn sm danger" disabled=${b.used !== 0} title=${b.used ? 'Đã có credit dùng: báo xong thay vì hủy' : ''} onClick=${() => { patch({status: 'cancelled'}); setEdit(false); toast('Đã hủy lần book '+fN(b.est)+' credit'); }}>Hủy lần book</button></div>
     </div>` : null}
@@ -3276,12 +3405,36 @@ function NoteCard({p}){
   useEffect(() => { if(!f.current) setV(p.note || ''); }, [p.note]);
   return html`<section class="panel" aria-label="Ghi chú"><h3>Ghi chú</h3><textarea class="inp" rows="3" value=${v} placeholder="Spec đài hoặc nền tảng, liên hệ khách, lưu ý…" disabled=${!canW()} aria-label="Ghi chú dự án" onFocus=${() => { f.current = true; }} onInput=${e => setV(e.target.value)} onBlur=${() => { f.current = false; if(v !== (p.note || '')) W.project(p.id, {note: v}); }}></textarea><span class="meta">Tự lưu khi bấm ra ngoài ô.</span></section>`;
 }
+/* Dải hoàn tất trong trang dự án: đã duyệt hết bước thì mời bấm Hoàn tất; đã đóng thì cho Mở lại */
+function FinishBand({p, D, ask, setAsk}){
+  const w = canW();
+  if(p.closed){
+    const done = p.status === 'done';
+    const reopen = () => { W.project(p.id, reopenPatch(p, 'active')); toast('Đã mở lại dự án'); };
+    return html`<div class=${'fin-band '+(done ? 'closed' : 'cx')} id="fin-band">
+      <span class="fin-ic" aria-hidden="true"><${Ic} n=${done ? 'check' : 'x'} s=${18}/></span>
+      <div class="fin-tx"><b>${done ? 'Đã hoàn tất'+(p.doneAt ? ' '+fT(p.doneAt) : '')+(p.doneBy ? ', '+nameOf(D, p.doneBy) : '') : 'Dự án đã hủy'}</b><span class="meta">${done ? 'Dự án nằm ở tab Hoàn tất. Mở lại nếu cần làm tiếp.' : 'Mở lại nếu dự án chạy tiếp.'}</span></div>
+      ${w ? html`<button type="button" class="btn sm" onClick=${reopen}><${Ic} n="undo" s=${16}/>Mở lại dự án</button>` : null}
+    </div>`;
+  }
+  if(!p.allDone && !ask) return null;
+  return html`<div class=${'fin-band'+(p.allDone ? '' : ' pend')} id="fin-band">
+    <span class="fin-ic" aria-hidden="true"><${Ic} n="check" s=${20}/></span>
+    <div class="fin-tx">
+      <b>${ask ? 'Hoàn tất dự án này?' : 'Đã duyệt hết '+p.total+'/'+p.total+' bước'}</b>
+      ${ask ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk(false)}/>` : html`<span class="meta">${w ? 'Bấm Hoàn tất để đóng dự án, chuyển sang tab Hoàn tất và trả credit giữ chỗ còn lại cho account.' : 'Chờ người quản lý bấm Hoàn tất.'}</span>`}
+    </div>
+    ${!ask && w ? html`<button type="button" class="btn ok" onClick=${() => setAsk(true)}><${Ic} n="check"/>Hoàn tất dự án</button>` : null}
+  </div>`;
+}
 function ProjectDetail({D, id, me}){
   const p = D.pmap[id];
   const newAt = p && asgNew(p, me) ? p.asg[me].at : 0;
   useEffect(() => { if(newAt) markSeen(id); }, [id, newAt]);
   const [open, setOpen] = useState(() => { const s = new Set(); const f = S.focus && S.focus.pid === id && S.focus.step; if(f) s.add(f); else if(p && p.cur) s.add(p.cur.id); return s; });
   const [tool, setTool] = useState('');
+  const [finAsk, setFinAsk] = useState(false);
+  useEffect(() => setFinAsk(false), [id]);
   const inited = useRef(!!p);
   useEffect(() => { if(p && !inited.current){ inited.current = true; if(p.cur) setOpen(new Set([p.cur.id])); } }, [!!p]);
   useEffect(() => {
@@ -3304,6 +3457,7 @@ function ProjectDetail({D, id, me}){
       </div>
       <div class="acts">
         ${safeUrl(p.folder) ? html`<a class="btn primary" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder"/>Mở folder dự án</a>` : null}
+        ${canW() && !p.closed && !p.allDone ? html`<button type="button" class="btn" aria-expanded=${finAsk} onClick=${() => { setFinAsk(true); setTimeout(() => { const el = document.getElementById('fin-band'); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 30); }}><${Ic} n="check"/>Hoàn tất</button>` : null}
         ${canW() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'project', pid: p.id})}><${Ic} n="edit"/>${p.folder ? 'Sửa thông tin' : 'Sửa thông tin, thêm folder'}</button>` : null}
       </div>
     </div>
@@ -3313,12 +3467,13 @@ function ProjectDetail({D, id, me}){
       <div class="fact"><span>Quy trình</span><b>${p.tier ? TIERS[p.tier].label : 'Job nhanh'}</b></div>
       <div class="fact"><span>Loại job</span><b>${p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}</b></div>
       ${p.workflow || p.duration ? html`<div class="fact"><span>Workflow</span><b>${[p.workflow, p.duration].filter(Boolean).join(', ')}</b></div>` : null}
-      <div class="fact"><span>Trạng thái</span><b><span class=${'st '+P_STATUS_CLS[p.status]}>${P_STATUS[p.status]}</span></b></div>
+      <div class="fact"><span>Trạng thái</span><b><span class=${'st '+pStatus(p)[0]}>${pStatus(p)[1]}</span></b></div>
       <div class="fact"><span>${Object.keys(teamFromProject(p)).length > 1 ? 'Đội dự án' : 'PIC'}</span><b>${teamText(D, p)}</b></div>
       <div class="fact"><span>Thời gian</span><b class="num">${fD(p.start)} – ${fDY(p.deadline)}</b></div>
       ${dl.t ? html`<div class="fact"><span>Deadline</span><b class=${dl.c === 'faint' ? '' : dl.c}>${dl.t}</b></div>` : null}
       ${p.value ? html`<div class="fact"><span>Giá trị HĐ</span><b>${fN(p.value)} triệu${p.pay ? ', thu 50/30/20' : ''}</b></div>` : null}
     </div>
+    <${FinishBand} p=${p} D=${D} ask=${finAsk} setAsk=${setFinAsk}/>
     ${p.alerts.length && !p.closed ? html`<div class=${'alertbox'+(hasBad ? '' : ' warn')} role="note"><${Ic} n="alert" s=${20}/><div><b>Cần xử lý</b><ul>${p.alerts.map(a => html`<li key=${a.text} class=${a.tone}>${a.text}</li>`)}</ul></div></div>` : null}
     <div class="d-grid">
       <section class="panel" aria-label="Pipeline">
@@ -3402,12 +3557,28 @@ function ResBar({m}){
       : html`<b>${tip.x.name}</b>${tip.x.code ? html`<span class="code">${tip.x.code}</span><br/>` : null}<span>Giữ ${fN(tip.x.n)} credit, ${pct(tip.x.n)}% cap${tip.x.used ? ', đã log '+fN(tip.x.used) : ''}${tip.x.many ? '' : tip.x.open ? '' : ', booking đã đóng'}</span>`}</div>` : null}
   </div>`;
 }
+/* Loại account khỏi pool (dùng riêng, không log trên bảng): bắt buộc ghi lý do */
+function PoolOut({a, D, onClose}){
+  const [why, setWhy] = useState('');
+  const open = D.bookings.filter(b => b.acc === a.id && b.status === 'open');
+  const jobs = Array.from(new Set(open.map(b => b.p.name)));
+  const go = () => { const r = why.trim(); if(!r){ toast('Ghi lý do loại '+(a.code || a.id)+' khỏi pool.', 'warn'); return; } W.account(a.id, {active: false, outReason: r, outAt: Date.now(), outBy: meId() || null}); onClose(); toast('Đã loại '+(a.code || a.id)+' khỏi pool'); };
+  return html`<form class="pool-ask" onSubmit=${e => { e.preventDefault(); go(); }}>
+    <b>Loại ${a.code || a.id} khỏi pool?</b>
+    <label class="field"><span class="lab">Lý do</span><input class="inp sm" value=${why} placeholder="VD: dùng riêng cho dự án X, không log trên bảng" onInput=${e => setWhy(e.target.value)} autoFocus/></label>
+    <ul class="fin-notes">
+      <li>Account không nhận booking mới và không tính vào Còn book, Giữ chỗ, Dùng chưa log. Đưa lại vào pool được bất cứ lúc nào.</li>
+      ${open.length ? html`<li class="warn">Còn ${open.length} lần book đang mở trên account này (${jobs.join(', ')}). Các lần book này sẽ báo "Account đã loại khỏi pool": đổi sang account khác hoặc báo gen xong.</li>` : null}
+    </ul>
+    <div class="acts"><button type="submit" class="btn sm danger" disabled=${!why.trim()}>Loại khỏi pool</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
+  </form>`;
+}
 function AccRow({a, D}){
-  const m = a.m; const [edit, setEdit] = useState(false); const w = canCredit();
-  const stx = {open:['done','Mở'], near:['review','Sắp đầy'], lock:['fix','Khóa'], off:['todo','Ngưng']}[m.state];
+  const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const w = canCredit();
+  const stx = {open:['done','Mở'], near:['review','Sắp đầy'], lock:['fix','Khóa'], off:['todo','Ngoài pool']}[m.state];
   const saveBal = v => { setEdit(false); if(v === ''){ if(a.balance !== null && a.balance !== undefined) W.account(a.id, {balance: null, balanceAt: null, balanceTs: null}); return; } const n = toInt(v); if(n === null){ toast('Cần nhập số.', 'warn'); return; } W.account(a.id, {balance: n, balanceAt: today(), balanceTs: Date.now(), balanceBy: meId() || null}); toast('Đã cập nhật số dư '+(a.code || a.id)+': '+fN(n)+' credit'); };
   return html`<tr>
-    <td><div class="acts" style="gap:6px 12px"><b class="code" style="font-size:16px">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span></div><div class="acc-mail"><span class="code">${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button></div>` : null}</td>
+    <td><div class="acts" style="gap:6px 12px"><b class="code" style="font-size:16px">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span></div><div class="acc-mail"><span class="code">${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => setOut(!out)}>Loại khỏi pool</button></div>` : null}</td>
     <td class="nw">${fD(m.per.start)} – ${fD(m.per.end)}<div class="meta">reset ngày ${m.rd}, còn ${m.daysLeft} ngày</div></td>
     <td class="n">${fN(m.cap)}${m.topup ? html`<div class="meta">có top-up ${fN(m.topup)}</div>` : null}</td>
     <td class="n">${fN(m.reserved)}<${ResBar} m=${m}/></td>
@@ -3415,7 +3586,20 @@ function AccRow({a, D}){
     <td class=${'n strong'+(m.bookable <= 0 ? ' bad' : '')}>${fN(m.bookable)}</td>
     <td>${edit ? html`<${InlineEdit} value=${a.balance === null || a.balance === undefined ? '' : String(a.balance)} placeholder="Số còn lại trên Higgsfield" onDone=${saveBal}/>`
       : html`<div>${a.balance === null || a.balance === undefined || a.balance === '' ? html`<span class="faint">Chưa nhập</span>` : html`<b class="num">${fN(a.balance)}</b>`}</div>${a.balanceAt ? html`<div class="meta">check ${fD(a.balanceAt)}${a.balanceBy && S.staff[a.balanceBy] ? ', '+S.staff[a.balanceBy].name : ''}${m.balOk ? '' : ', kỳ cũ'}</div>` : null}${m.balOk && m.usedSince ? html`<div class="bal-now"><span>Còn khoảng <b class="num">${fN(m.balNow)}</b></span><span class="meta">đã trừ ${fN(m.usedSince)} credit job dùng thêm sau lần check</span></div>` : null}${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => setEdit(true)}><${Ic} n="edit" s=${14}/>Điều chỉnh số dư</button></div>` : null}`}</td>
-  </tr>`;
+  </tr>${out ? html`<tr class="pool-row"><td colspan="7"><${PoolOut} a=${a} D=${D} onClose=${() => setOut(false)}/></td></tr>` : null}`;
+}
+/* Account ngoài pool: chỉ hiện lý do, ai loại, lúc nào; không tính credit */
+function PoolOutList({list, D}){
+  const w = canCredit();
+  const back = a => { W.account(a.id, {active: true, outReason: null, outAt: null, outBy: null}); toast('Đã đưa '+(a.code || a.id)+' lại vào pool'); };
+  return html`<div class="pool-out">
+    <div class="fin-th"><h3>Ngoài pool<span class="sec-n num">${list.length}</span></h3><p class="meta">Dùng riêng, không nhận booking và không tính vào số credit của bảng.</p></div>
+    <ul>${list.map(a => { const open = D.bookings.filter(b => b.acc === a.id && b.status === 'open').length; return html`<li key=${a.id}>
+      <div class="po-id"><b class="code">${a.code || a.id}</b><span class="acc-mail"><span class="code">${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</span></div>
+      <div class="po-why">${a.outReason ? html`<span>${a.outReason}</span>` : html`<span class="faint">Chưa ghi lý do</span>`}<span class="meta">${a.outAt ? 'Loại '+fD(ymd(new Date(a.outAt)))+(a.outBy ? ', '+nameOf(D, a.outBy) : '') : ''}${open ? (a.outAt ? '. ' : '')+'Còn '+open+' lần book đang mở' : ''}</span></div>
+      ${w ? html`<div class="acts"><button type="button" class="btn xs" onClick=${() => back(a)}><${Ic} n="undo" s=${14}/>Đưa lại vào pool</button><button type="button" class="btn xs bare" onClick=${() => openModal({type:'account', aid: a.id})}>Sửa</button></div>` : null}
+    </li>`; })}</ul>
+  </div>`;
 }
 function CreditView({D, me}){
   const lead = isLead(D, me);
@@ -3435,7 +3619,8 @@ function CreditView({D, me}){
     ${pend.length ? html`<div class="banner warn">${pend.length} booking chờ Hào duyệt: ${pend.map((b, i) => html`<span key=${b.pid+b.bid}>${i ? ', ' : ''}<a href=${'#job-'+b.pid}>${b.p.name}</a></span>`)}</div>` : null}
     <section class="panel flush" aria-label="Account">
       <div class="panel-h"><h2>Account</h2><span class="rs-key"><span><i class="rs1"></i><i class="rs2" style="margin-left:2px"></i><i class="rs3" style="margin-left:2px"></i> mỗi màu một dự án giữ chỗ, rê chuột để xem tên</span><span><i class="rs-u"></i> dùng chưa log</span></span>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
-      ${D.accounts.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Account</th><th>Kỳ hiện tại</th><th class="n">Cap</th><th class="n">Giữ chỗ</th><th class="n">Dùng chưa log</th><th class="n">Còn book</th><th>Số dư trên Higgsfield<div class="meta" style="font-weight:500">Chỉ Hào điều chỉnh</div></th></tr></thead><tbody>${D.accounts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</tbody></table></div>` : html`<p class="empty" style="margin:0 22px 22px">Chưa có account. Hào thêm bằng nút Thêm account.</p>`}
+      ${acts.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Account</th><th>Kỳ hiện tại</th><th class="n">Cap</th><th class="n">Giữ chỗ</th><th class="n">Dùng chưa log</th><th class="n">Còn book</th><th>Số dư trên Higgsfield<div class="meta" style="font-weight:500">Chỉ Hào điều chỉnh</div></th></tr></thead><tbody>${acts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</tbody></table></div>` : html`<p class="empty" style="margin:0 22px 22px">${D.accounts.length ? 'Mọi account đang ở ngoài pool.' : 'Chưa có account. Hào thêm bằng nút Thêm account.'}</p>`}
+      ${D.accounts.length > acts.length ? html`<${PoolOutList} list=${D.accounts.filter(a => a.active === false)} D=${D}/>` : null}
     </section>
     <div class="legend"><span class="lg"><i class="sw" style="background:var(--d-doing)"></i>Đã dùng</span><span class="lg"><i class="sw doing"></i>Giữ chỗ chưa dùng</span><span class="lg"><i class="sw" style="background:var(--d-review)"></i>Dùng chưa log</span><span class="lg"><i class="sw done"></i>Còn book được</span><span class="lg">Vạch đen là Cap</span></div>
     <section class="panel flush" aria-label="Booking">
@@ -3452,19 +3637,22 @@ function CreditView({D, me}){
       <li>Còn lại âm là job đã vượt dự kiến: tăng credit dự kiến ngay và xem lại Check.</li>
       <li>Hào check số còn lại của từng account trên Higgsfield và nhập ở bảng trên. Số này đã gồm mọi credit đã dùng, của job đã book lẫn phần chưa ai book. Phần đã trừ trên Higgsfield mà các job chưa ghi hiện ở Dùng chưa log. Job cập nhật credit sau lần check thì trước hết tính vào phần đã trừ đó (Dùng chưa log giảm, số dư giữ nguyên); chỉ khi tổng job ghi vượt mức đã trừ lúc check mới trừ tiếp vào số dư (dòng Còn khoảng). Còn book = số còn lại trừ phần các booking đang mở còn giữ.</li>
       <li>Credit log tính vào kỳ có ngày log, kể cả khi log trên booking của kỳ trước.</li>
-      <li>Xong job: chuyển dự án sang Hoàn thành, giữ chỗ về đúng số thực tế. Hủy job: credit đã ghi vẫn được tính.</li>
+      <li>Xong job: bấm Hoàn tất dự án (trang dự án hoặc khay Chờ hoàn tất ở trang Dự án), giữ chỗ về đúng số thực tế. Hủy job: credit đã ghi vẫn được tính.</li>
+      <li>Account dùng riêng, không log trên bảng: bấm Loại khỏi pool và ghi lý do. Account đó không nhận booking và không tính vào các số trên.</li>
       <li>Tới ngày reset, account tự mở lại đủ Cap. Job chưa xong lúc reset: bấm “Tách phần còn lại sang kỳ mới” trong booking.</li>
     </ol></details>`;
 }
 function AccountForm({D, aid}){
   const a0 = aid ? D.amap[aid] : null;
   const nextNo = D.accounts.length + 1;
-  const [f, setF] = useState(() => a0 ? {code: a0.code || '', email: a0.email || '', resetDay: String(a0.resetDay || 1), perPeriod: String(a0.perPeriod || 9000), topup: String(a0.m.topup || ''), scope: a0.scope || 'all', note: a0.note || '', active: a0.active !== false} : {code: 'ACC-'+pad(nextNo), email: '', resetDay: String(+today().slice(8,10)), perPeriod: String((D.accounts[0] && D.accounts[0].perPeriod) || 9000), topup: '', scope: 'all', note: '', active: true});
+  const [f, setF] = useState(() => a0 ? {code: a0.code || '', email: a0.email || '', resetDay: String(a0.resetDay || 1), perPeriod: String(a0.perPeriod || 9000), topup: String(a0.m.topup || ''), scope: a0.scope || 'all', note: a0.note || '', outReason: a0.outReason || ''} : {code: 'ACC-'+pad(nextNo), email: '', resetDay: String(+today().slice(8,10)), perPeriod: String((D.accounts[0] && D.accounts[0].perPeriod) || 9000), topup: '', scope: 'all', note: '', outReason: ''});
   const set = (k, v) => setF(Object.assign({}, f, {[k]: v}));
   const save = () => {
     const rd = Math.min(31, Math.max(1, toInt(f.resetDay) || 1));
-    const doc = {code: f.code.trim(), email: f.email.trim(), resetDay: rd, perPeriod: toInt(f.perPeriod) || 0, scope: f.scope, note: f.note.trim(), active: !!f.active};
+    const doc = {code: f.code.trim(), email: f.email.trim(), resetDay: rd, perPeriod: toInt(f.perPeriod) || 0, scope: f.scope, note: f.note.trim()};
     const tp = toInt(f.topup) || 0;
+    if(aid && a0 && a0.active === false){ if(!f.outReason.trim()){ toast('Ghi lý do account ở ngoài pool.', 'warn'); return; } doc.outReason = f.outReason.trim(); }
+    if(!aid) doc.active = true;
     if(aid){ Object.assign(doc, {topup: tp, topupFrom: tp ? a0.m.per.start : null}); W.account(aid, doc); }
     else W.account('acc'+Date.now().toString(36), Object.assign(doc, {topup: tp, topupFrom: tp ? periodFor(rd, today()).start : null, balance: null, balanceAt: null, order: nextNo}));
     closeModal(); toast(aid ? 'Đã lưu account' : 'Đã thêm account');
@@ -3476,7 +3664,7 @@ function AccountForm({D, aid}){
       <div class="grid2"><div class="field"><span class="lab">Credit mỗi kỳ</span><input class="inp" inputmode="numeric" value=${f.perPeriod} onInput=${e => set('perPeriod', e.target.value)}/></div><div class="field"><span class="lab">Top-up kỳ này</span><input class="inp" inputmode="numeric" placeholder="0" value=${f.topup} onInput=${e => set('topup', e.target.value)}/><span class="hint">Tự hết khi account reset.</span></div></div>
       <div class="field"><span class="lab">Dành cho</span><div class="opts"><label class=${'opt'+(f.scope === 'all' ? ' on' : '')}><input type="radio" name="acc-scope" checked=${f.scope === 'all'} onChange=${() => set('scope', 'all')}/><span><b>Mọi job</b><small>Job khách và nội bộ</small></span></label><label class=${'opt'+(f.scope === 'ext' ? ' on' : '')}><input type="radio" name="acc-scope" checked=${f.scope === 'ext'} onChange=${() => set('scope', 'ext')}/><span><b>Chỉ job khách</b><small>Giữ riêng cho EXT</small></span></label></div></div>
       <div class="field"><span class="lab">Ghi chú</span><input class="inp" value=${f.note} onInput=${e => set('note', e.target.value)}/></div>
-      <label class="check"><input type="checkbox" checked=${f.active} onChange=${e => set('active', e.target.checked)}/>Đang dùng account này</label>
+      ${a0 && a0.active === false ? html`<div class="field"><span class="lab">Lý do ở ngoài pool</span><input class="inp" value=${f.outReason} onInput=${e => set('outReason', e.target.value)}/><span class="hint">Đưa lại vào pool bằng nút ở trang Credit.</span></div>` : null}
       <div class="form-foot"><span class="sp"></span><button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary lg" disabled=${!f.code.trim()}><${Ic} n="check"/>Lưu account</button></div>
     </form>
   <//>`;
@@ -4418,8 +4606,9 @@ function ProjectForm({D, pid, pre}){
       const team = Object.assign({}, tm.team); Object.keys(p0.team || {}).forEach(k => { if(!tm.team[k]) team[k] = null; }); patch.team = team;
       if(f.status !== p0.status){
         patch.status = f.status;
-        if(f.status === 'done' || f.status === 'cancelled'){ const bk = {}; p0.bookings.forEach(b => { if(b.status === 'open') bk[b.bid] = {status: f.status}; }); if(Object.keys(bk).length) patch.bookings = bk; }
-        else if(p0.closed){ const rawB = (S.projects[pid] && S.projects[pid].bookings) || {}; const bk = {}; Object.keys(rawB).forEach(bid => { if(rawB[bid] && rawB[bid].status === p0.status) bk[bid] = {status: 'open'}; }); if(Object.keys(bk).length) patch.bookings = bk; }
+        if(f.status === 'done') Object.assign(patch, finishPatch(p0, meId()));
+        else if(f.status === 'cancelled'){ const bk = {}; p0.bookings.forEach(b => { if(b.status === 'open') bk[b.bid] = {status: 'cancelled'}; }); if(Object.keys(bk).length) patch.bookings = bk; }
+        else if(p0.closed) Object.assign(patch, reopenPatch(p0, f.status));
       }
       if(f.tier !== p0.tier){ if(TIERS[f.tier]) Object.assign(patch, applyTier(Object.assign({}, p0, base), f.tier)); else { patch.tier = ''; const off = {}; p0.steps.forEach(x => { off[x.id] = {on: false}; }); if(Object.keys(off).length) patch.steps = off; } }
       if(teamChanged && tm.reassign && TIERS[f.tier]){
