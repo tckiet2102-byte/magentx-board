@@ -369,6 +369,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .fin-main .nm:hover{color:var(--action)}
 .fin-cr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:14.5px;text-align:right}
 .fin-it > .fin-ask{grid-column:2 / -1}
+.fin-who{text-align:right;max-width:160px}
 .fin-ask{display:flex;flex-direction:column;gap:10px}
 .fin-notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--ink)}
 .fin-notes li.warn{color:var(--wait)}
@@ -390,7 +391,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .fin-band.pend,.fin-band.closed,.fin-band.cx{background:var(--surface);border-color:var(--rule)}
 .fin-band.closed .fin-ic{background:var(--ok-soft);color:var(--ok)}
 .fin-band.cx .fin-ic{background:var(--tint);color:var(--ink-2)}
-@media (max-width:640px){.fin-it{grid-template-columns:28px minmax(0,1fr);padding-inline:14px}.fin-cr{grid-column:2;align-items:flex-start;text-align:left}.fin-it > .btn{grid-column:2;justify-self:start}.fin-band{padding:14px 16px}.fin-band > .btn{margin-left:52px}}
+@media (max-width:640px){.fin-it{grid-template-columns:28px minmax(0,1fr);padding-inline:14px}.fin-cr{grid-column:2;align-items:flex-start;text-align:left}.fin-it > .btn,.fin-it > .fin-who{grid-column:2;justify-self:start;text-align:left;max-width:none}.fin-band{padding:14px 16px}.fin-band > .btn{margin-left:52px}}
 .lbl-m{display:none;font-size:12.5px;font-weight:600;color:var(--ink-3)}
 @media (max-width:900px){.plist-h{display:none}.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}.pr .pc:first-child{grid-column:1 / -1}.pr .go{display:none}.lbl-m{display:block}}
 
@@ -2110,6 +2111,10 @@ function heldOf(p){ return sum(p.bookings.filter(b => b.status === 'open').map(b
 /* trạng thái hiển thị: dự án đã duyệt hết bước mà chưa bấm Hoàn tất thì là "Chờ hoàn tất" */
 function pStatus(p){ return !p.closed && p.allDone ? ['review', 'Chờ hoàn tất'] : [P_STATUS_CLS[p.status], P_STATUS[p.status]]; }
 /* Hoàn tất dự án: status done + doneAt/doneBy; các lần book đang mở báo gen xong cùng lúc (cùng doneAt), trả phần giữ chỗ còn lại cho account. */
+/* Người chủ trì dự án (vai trò pic trong team, hoặc p.pic); chỉ họ và Hào được hoàn tất / mở lại dự án */
+function leadsOf(p){ const t = teamFromProject(p), ids = Object.keys(t).filter(w => (t[w] || []).indexOf('pic') >= 0); if(p.pic && ids.indexOf(p.pic) < 0) ids.push(p.pic); return ids; }
+function canFinish(p){ const me = meId(); return !!me && canW() && (me === 'hao' || leadsOf(p).indexOf(me) >= 0); }
+function leadNames(D, p){ const ids = leadsOf(p); return ids.length ? ids.map(w => nameOf(D, w)).join(' hoặc ') : 'người chủ trì'; }
 function finishPatch(p, me){
   const at = Date.now(), by = me || null, o = {status: 'done', doneAt: at, doneBy: by}, bk = {};
   p.bookings.forEach(b => { if(b.status === 'open') bk[b.bid] = {status: 'done', doneAt: at, doneBy: by}; });
@@ -2872,14 +2877,13 @@ function FinishAsk({p, D, onClose}){
 /* Khay "Chờ hoàn tất": dự án đã duyệt hết bước nhưng chưa đóng, bấm Hoàn tất ngay tại đây */
 function FinTray({list, D}){
   const [ask, setAsk] = useState('');
-  const w = canW();
   return html`<section class="fin-tray" aria-labelledby="fin-h">
     <div class="fin-th"><h2 id="fin-h">Chờ hoàn tất<span class="fin-n num">${list.length}</span></h2><p class="meta">Đã duyệt hết bước. Hoàn tất để đóng dự án và trả credit giữ chỗ còn lại cho account.</p></div>
     <ul class="fin-list">${list.map(p => { const at = allDoneAt(p), held = heldOf(p), on = ask === p.id; return html`<li key=${p.id} class=${'fin-it'+(on ? ' on' : '')}>
       <span class="fin-ck" aria-hidden="true"><${Ic} n="check" s=${16}/></span>
       <div class="fin-main"><a class="nm" href=${'#job-'+p.id}>${p.name}</a><div class="facts">${p.code ? html`<span class="code">${p.code}</span>` : null}<span>${p.total} bước</span>${at ? html`<span>duyệt xong ${fD(ymd(new Date(at)))}</span>` : null}</div></div>
       <div class="fin-cr">${p.bookings.length ? html`<span class="num"><b class=${p.est > 0 && p.used > p.est ? 'bad-t' : ''}>${fN(p.used)}</b> / ${fN(p.est)} credit</span><span class="meta">${Array.from(new Set(p.bookings.map(b => D.amap[b.acc] ? D.amap[b.acc].code : '—'))).join(', ')}${held ? ', đang giữ '+fN(held) : ''}</span>` : html`<span class="faint">Chưa book credit</span>`}</div>
-      ${w ? html`<button type="button" class=${'btn sm '+(on ? '' : 'ok')} aria-expanded=${on} onClick=${() => setAsk(on ? '' : p.id)}>${on ? 'Đóng' : html`<${Ic} n="check" s=${16}/>Hoàn tất`}</button>` : null}
+      ${canFinish(p) ? html`<button type="button" class=${'btn sm '+(on ? '' : 'ok')} aria-expanded=${on} onClick=${() => setAsk(on ? '' : p.id)}>${on ? 'Đóng' : html`<${Ic} n="check" s=${16}/>Hoàn tất`}</button>` : html`<span class="meta fin-who">Chờ ${leadNames(D, p)} hoàn tất</span>`}
       ${on ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk('')}/>` : null}
     </li>`; })}</ul>
   </section>`;
@@ -3407,7 +3411,7 @@ function NoteCard({p}){
 }
 /* Dải hoàn tất trong trang dự án: đã duyệt hết bước thì mời bấm Hoàn tất; đã đóng thì cho Mở lại */
 function FinishBand({p, D, ask, setAsk}){
-  const w = canW();
+  const w = canFinish(p);
   if(p.closed){
     const done = p.status === 'done';
     const reopen = () => { W.project(p.id, reopenPatch(p, 'active')); toast('Đã mở lại dự án'); };
@@ -3422,7 +3426,7 @@ function FinishBand({p, D, ask, setAsk}){
     <span class="fin-ic" aria-hidden="true"><${Ic} n="check" s=${20}/></span>
     <div class="fin-tx">
       <b>${ask ? 'Hoàn tất dự án này?' : 'Đã duyệt hết '+p.total+'/'+p.total+' bước'}</b>
-      ${ask ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk(false)}/>` : html`<span class="meta">${w ? 'Bấm Hoàn tất để đóng dự án, chuyển sang tab Hoàn tất và trả credit giữ chỗ còn lại cho account.' : 'Chờ người quản lý bấm Hoàn tất.'}</span>`}
+      ${ask ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk(false)}/>` : html`<span class="meta">${w ? 'Bấm Hoàn tất để đóng dự án, chuyển sang tab Hoàn tất và trả credit giữ chỗ còn lại cho account.' : 'Chờ '+leadNames(D, p)+' (chủ trì) bấm Hoàn tất.'}</span>`}
     </div>
     ${!ask && w ? html`<button type="button" class="btn ok" onClick=${() => setAsk(true)}><${Ic} n="check"/>Hoàn tất dự án</button>` : null}
   </div>`;
@@ -3457,7 +3461,7 @@ function ProjectDetail({D, id, me}){
       </div>
       <div class="acts">
         ${safeUrl(p.folder) ? html`<a class="btn primary" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder"/>Mở folder dự án</a>` : null}
-        ${canW() && !p.closed && !p.allDone ? html`<button type="button" class="btn" aria-expanded=${finAsk} onClick=${() => { setFinAsk(true); setTimeout(() => { const el = document.getElementById('fin-band'); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 30); }}><${Ic} n="check"/>Hoàn tất</button>` : null}
+        ${canFinish(p) && !p.closed && !p.allDone ? html`<button type="button" class="btn" aria-expanded=${finAsk} onClick=${() => { setFinAsk(true); setTimeout(() => { const el = document.getElementById('fin-band'); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 30); }}><${Ic} n="check"/>Hoàn tất</button>` : null}
         ${canW() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'project', pid: p.id})}><${Ic} n="edit"/>${p.folder ? 'Sửa thông tin' : 'Sửa thông tin, thêm folder'}</button>` : null}
       </div>
     </div>
@@ -4701,7 +4705,7 @@ function ProjectForm({D, pid, pre}){
             : html`<div class="field"><label class="lab" for="pf-kindsel">Loại dự án</label><select id="pf-kindsel" class="sel" value=${f.kindSel} onChange=${e => set('kindSel', e.target.value)}>${KINDS.map(k => html`<option key=${k.id} value=${k.id}>${k.id === 'other' ? 'Khác (tự ghi)' : k.name}</option>`)}</select>${f.kindSel === 'other' ? html`<input id="pf-kind" class="inp" value=${f.kindOther} placeholder="Ghi loại dự án, VD: Showcase, R&D" aria-label="Loại dự án khác" onInput=${e => set('kindOther', e.target.value)}/>` : null}</div>`}
         </div>
         <div class="field"><label class="lab" for="pf-type">Type trong Job Register${optTag}</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
-        ${editing ? html`<div class="field"><label class="lab" for="pf-status">Trạng thái</label><select id="pf-status" class="sel" value=${f.status} onChange=${e => set('status', e.target.value)}>${Object.keys(P_STATUS).map(k => html`<option key=${k} value=${k}>${P_STATUS[k]}</option>`)}</select></div>` : null}
+        ${editing ? html`<div class="field"><label class="lab" for="pf-status">Trạng thái</label><select id="pf-status" class="sel" value=${f.status} disabled=${p0 && p0.status === 'done' && !canFinish(p0)} onChange=${e => set('status', e.target.value)}>${Object.keys(P_STATUS).map(k => html`<option key=${k} value=${k} disabled=${k === 'done' && p0 && p0.status !== 'done' && !canFinish(p0)}>${P_STATUS[k]}</option>`)}</select>${p0 && !canFinish(p0) ? html`<span class="hint">Chỉ ${leadNames(D, p0)} (chủ trì) hoặc Hào hoàn tất hay mở lại dự án.</span>` : null}</div>` : null}
         <div class="field"><label class="lab" for="pf-folder">Link folder dự án (Google Drive)${optTag}</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder="https://drive.google.com/drive/folders/…" onInput=${e => set('folder', e.target.value)}/></div>
       <//>
       <${FormSec} n="2" title="Quy trình và thời gian" desc="Chọn quy trình, rồi chọn ngày bắt đầu và deadline." done=${okTime}>
