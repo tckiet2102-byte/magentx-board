@@ -2055,6 +2055,20 @@ function buildActivity(projects){
   });
   return ev.filter(e => e.t).sort((a,b) => b.t - a.t).slice(0, 30);
 }
+/* Người đặt booking (kind 'req') chỉ thấy dự án lập từ booking của chính họ. Số liệu account vẫn tính trên mọi booking
+   (để số còn book đúng), nhưng phần giữ chỗ của dự án khác gộp thành "Dự án khác", không lộ tên. */
+function minePids(me){ const o = {}; Object.keys(S.intake || {}).forEach(k => { const b = S.intake[k]; if(b && b.by === me && b.pid) o[b.pid] = true; }); return o; }
+function reqScope(D, me){
+  const mine = minePids(me), ok = p => !!mine[p.id];
+  D.projects = D.projects.filter(ok);
+  const pmap = {}; D.projects.forEach(p => { pmap[p.id] = p; }); D.pmap = pmap;
+  D.bookings = D.bookings.filter(b => mine[b.pid]);
+  D.allSteps = D.allSteps.filter(x => ok(x.p));
+  D.qcPending = D.qcPending.filter(x => ok(x.p));
+  D.myNew = D.myNew.filter(ok);
+  D.accounts.forEach(a => { const own = a.m.parts.filter(g => mine[g.pid]), rest = a.m.parts.filter(g => !mine[g.pid]);
+    a.m = Object.assign({}, a.m, {parts: rest.length ? own.concat([{pid: 'other', name: 'Dự án khác', code: '', n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), open: true, many: rest.map(() => ({}))}]) : own}); });
+}
 function derive(){
   const t = today();
   const cfg = Object.assign({}, DEF_CFG, S.config || {});
@@ -2082,7 +2096,10 @@ function derive(){
   qcPending.sort((a,b) => (a.st.subAt||0) - (b.st.subAt||0));
   const meNow = meId();
   const myNew = meNow ? projects.filter(p => asgNew(p, meNow)).sort((a, b) => b.asg[meNow].at - a.asg[meNow].at) : [];
-  return {t, cfg, myNew, staffList, reqList, staffMap, reviewers, projects, pmap, bookings, accounts, amap, allSteps, qcPending, activity: buildActivity(projects)};
+  const D = {t, cfg, myNew, staffList, reqList, staffMap, reviewers, projects, pmap, bookings, accounts, amap, allSteps, qcPending};
+  if(isReq(meNow) && meNow !== 'hao') reqScope(D, meNow);
+  D.activity = buildActivity(D.projects);
+  return D;
 }
 function nameOf(D, id){ return (id && D.staffMap[id] && D.staffMap[id].name) || 'Ai đó'; }
 function isLead(D, me){ return !!(me && D.staffMap[me] && D.staffMap[me].lead); }
@@ -5003,7 +5020,7 @@ function IntakeCard({b, D, me}){
 }
 function IntakeView({D, me}){
   const lead = can(me, 'take'), req = bookOnly(me) && !lead;
-  const all = intakeList(D).filter(b => !req || b.by === me);
+  const all = intakeList(D).filter(b => !(req || (isReq(me) && !lead)) || b.by === me);
   const byDue = (a, b) => (b.prio === 'urgent') - (a.prio === 'urgent') || String(a.due).localeCompare(String(b.due));
   const fresh = all.filter(b => b.status === 'new').sort(byDue);
   const done = all.filter(b => b.status === 'assigned').sort((a, b) => (b.aAt || 0) - (a.aAt || 0));
