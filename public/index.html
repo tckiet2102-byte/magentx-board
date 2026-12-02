@@ -2295,7 +2295,9 @@ function exportXlsx(D){
     X.writeFile(wb, 'MagentX_'+today()+'.xlsx');
   }, () => toast('Không tải được thư viện Excel. Kiểm tra mạng rồi thử lại.', 'bad'));
 }
-function XlsxBtn({D, sm}){ return html`<button type="button" class=${'btn'+(sm ? ' sm' : '')} onClick=${() => exportXlsx(D)}><${Ic} n="download" s=${sm ? 16 : 17}/>Xuất Excel</button>`; }
+/* Copy sang Sheets và Xuất Excel: chỉ Hào */
+function isHao(){ return meId() === 'hao'; }
+function XlsxBtn({D, sm}){ if(!isHao()) return null; return html`<button type="button" class=${'btn'+(sm ? ' sm' : '')} onClick=${() => exportXlsx(D)}><${Ic} n="download" s=${sm ? 16 : 17}/>Xuất Excel</button>`; }
 
 function uniqArr(a){ return a.filter((v, i) => a.indexOf(v) === i); }
 function roleOfStep(sid){ return ROLES.find(r => r.steps.indexOf(sid) >= 0); }
@@ -2905,7 +2907,7 @@ function ProjectsView({D}){
   const tabs = [['open', 'Đang chạy', open.length], ['done', 'Hoàn tất', done.length], ['all', 'Tất cả', base.length]];
   const none = msg => html`<div class="empty">${D.projects.length ? msg : 'Chưa có dự án nào.'}${canW() && !D.projects.length ? html`<button type="button" class="btn primary" onClick=${() => openModal({type:'project'})}><${Ic} n="plus"/>Tạo dự án đầu tiên</button>` : null}</div>`;
   return html`
-    <div class="ph"><div><h1>Dự án</h1><p>Bấm vào một dự án để nộp link, duyệt QC và ghi credit.</p></div><button type="button" class="btn" onClick=${() => copyText(projectsTSV(D))}><${Ic} n="copy" s=${17}/>Copy bảng sang Google Sheets</button><${XlsxBtn} D=${D}/></div>
+    <div class="ph"><div><h1>Dự án</h1><p>Bấm vào một dự án để nộp link, duyệt QC và ghi credit.</p></div>${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(projectsTSV(D))}><${Ic} n="copy" s=${17}/>Copy bảng sang Google Sheets</button>` : null}<${XlsxBtn} D=${D}/></div>
     <${NewForMe} D=${D}/>
     <${RegJobsPanel} D=${D}/>
     <div class="toolbar">
@@ -3628,7 +3630,7 @@ function CreditView({D, me}){
     </section>
     <div class="legend"><span class="lg"><i class="sw" style="background:var(--d-doing)"></i>Đã dùng</span><span class="lg"><i class="sw doing"></i>Giữ chỗ chưa dùng</span><span class="lg"><i class="sw" style="background:var(--d-review)"></i>Dùng chưa log</span><span class="lg"><i class="sw done"></i>Còn book được</span><span class="lg">Vạch đen là Cap</span></div>
     <section class="panel flush" aria-label="Booking">
-      <div class="panel-h"><h2>Booking</h2><div class="acts"><div class="seg" role="group" aria-label="Phạm vi"><button type="button" class=${scope === 'cur' ? 'on' : ''} aria-pressed=${scope === 'cur'} onClick=${() => setScope('cur')}>Kỳ hiện tại</button><button type="button" class=${scope === 'all' ? 'on' : ''} aria-pressed=${scope === 'all'} onClick=${() => setScope('all')}>Tất cả</button></div><button type="button" class="btn sm" onClick=${() => copyText(bookingsTSV(D))}><${Ic} n="copy" s=${16}/>Copy sang Sheets</button><${XlsxBtn} D=${D} sm=${true}/></div></div>
+      <div class="panel-h"><h2>Booking</h2><div class="acts"><div class="seg" role="group" aria-label="Phạm vi"><button type="button" class=${scope === 'cur' ? 'on' : ''} aria-pressed=${scope === 'cur'} onClick=${() => setScope('cur')}>Kỳ hiện tại</button><button type="button" class=${scope === 'all' ? 'on' : ''} aria-pressed=${scope === 'all'} onClick=${() => setScope('all')}>Tất cả</button></div>${isHao() ? html`<button type="button" class="btn sm" onClick=${() => copyText(bookingsTSV(D))}><${Ic} n="copy" s=${16}/>Copy sang Sheets</button>` : null}<${XlsxBtn} D=${D} sm=${true}/></div></div>
       ${rows.length ? html`<div class="tbl-wrap"><table class="tbl bk"><thead><tr><th>Ngày book</th><th>Dự án</th><th>Người order</th><th>Account</th><th>Check</th><th class="n">Dự kiến</th><th class="n">Đã dùng</th><th class="n">Còn lại</th><th class="n">Giữ chỗ</th><th class="n">Lũy kế acc</th></tr></thead><tbody>
         ${rows.map(b => html`<tr key=${b.pid+b.bid}><td class="nw">${fD(b.date)}</td><td><a href=${'#job-'+b.pid}>${b.p.name}</a><div class="meta">${b.p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}, deadline ${fD(b.p.deadline)}</div></td><td>${nameOf(D, b.p.pic)}</td><td class="nw code">${D.amap[b.acc] ? D.amap[b.acc].code : '—'}</td><td><span class=${'st sm '+(CHECK_CLS[b.chk.k] || 'todo')}>${b.chk.k}</span></td><td class="n">${fN(b.est)}</td><td class="n">${fN(b.used)}</td><td class=${'n'+(b.status === 'open' && b.est - b.used < 0 ? ' bad' : '')}>${b.status === 'open' ? fN(b.est - b.used) : '—'}</td><td class="n">${fN(reservedOf(b))}</td><td class="n">${b.cum ? fN(b.cum) : '—'}</td></tr>`)}
       </tbody></table></div>` : html`<p class="empty" style="margin:0 22px 22px">Chưa có booking nào.</p>`}
