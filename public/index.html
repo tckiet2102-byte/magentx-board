@@ -552,6 +552,9 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .menu-i:hover,.menu-i:focus-visible{background:var(--tint)}
 .tool-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:12px;background:var(--action-soft);font-size:14.5px}
 .tool-strip .sp{flex:1}
+.mv-strip{margin:4px 22px 16px}
+.mv-strip .inp{width:200px;max-width:100%}
+@media (max-width:560px){ .mv-strip{margin:4px 12px 14px} .mv-strip .inp{width:100%} }
 .tool-strip.col{flex-direction:column;align-items:stretch;background:var(--subtle);border:1px solid var(--rule)}
 .tool-strip.col .editor{padding:0;border:0;background:transparent}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -1538,6 +1541,12 @@ const W = {
   project: (pid, patch) => { const ag = asgPatch(S.projects[pid] || {}, patch); if(ag) patch = Object.assign({}, patch, {asg: ag}); const lg = logDescProject(pid, patch).concat(asgLog(ag, pid)); const pr = logAfter(wdoc('projects/'+pid, r => r.update(Object.assign({}, patch, {updatedAt: Date.now(), updatedBy: meId()}))), lg); if(patch.bookings) pr.then(ok => { if(ok) regCreditSoon(pid); }); return pr; },
   newProject: (pid, doc) => { const ag = asgPatch({}, doc); if(ag) doc = Object.assign({}, doc, {asg: ag}); return logAfter(wdoc('projects/'+pid, r => r.set(doc)), [{t: 'project', text: 'tạo dự án', pid, pn: doc.name}].concat(asgLog(ag, pid).map(x => Object.assign(x, {pn: doc.name})))); },
   delProject: pid => { const pr = S.projects[pid]; const lg = [{t: 'project', text: 'xóa dự án '+((pr && (pr.name || pr.code)) || pid)}]; return logAfter(wdoc('projects/'+pid, r => r.delete()), lg); },
+  /* người dùng phòng ban khác → nhân sự Production (nhận làm dự án). Giữ nguyên id, mã PIN, booking đã gửi. */
+  toProduction: (sid, name, role) => {
+    const list = Object.keys(S.staff).filter(k => S.staff[k] && S.staff[k].kind !== 'req');
+    const order = list.reduce((m, k) => Math.max(m, +S.staff[k].order || 0), 0) + 1;
+    return W.staff(sid, {kind: null, dept: null, access: null, perm: null, name, role, c: (list.length % 7) + 1, qc: false, lead: false, active: true, order, off: {}});
+  },
   delStaff: sid => { const st = S.staff[sid]; const lg = [{t: 'admin', text: 'xóa người dùng '+((st && st.name) || sid)}]; return logAfter(wdoc('staff/'+sid, r => r.delete()), lg); },
   staff: (sid, patch) => { const lg = logDescStaff(sid, patch); return logAfter(wdoc('staff/'+sid, r => S.staff[sid] ? r.update(patch) : r.set(patch)), lg); },
   account: (aid, patch) => { const lg = logDescAccount(aid, patch); return logAfter(wdoc('accounts/'+aid, r => S.accounts[aid] ? r.update(patch) : r.set(patch)), lg); },
@@ -1702,6 +1711,7 @@ function logDescProject(pid, patch){
 function logDescStaff(sid, patch){
   const old = S.staff[sid], nm = (old && old.name) || patch.name || sid, out = [], add = (t, text) => out.push({t, text});
   if(!old){ add('admin', patch.kind === 'req' ? 'thêm người dùng '+nm+(patch.dept ? ', bộ phận '+patch.dept : '')+' (đặt booking nội bộ)' : 'thêm nhân sự '+nm); return out; }
+  if(old.kind === 'req' && 'kind' in patch && !patch.kind){ add('admin', 'chuyển '+old.name+' từ phòng ban khác vào team Production'+(patch.name && patch.name !== old.name ? ', đổi tên thành '+patch.name : '')+(patch.role ? ', vai trò '+patch.role : '')); return out; }
   Object.keys(patch || {}).forEach(k => {
     const v = patch[k];
     if(k === 'off'){ Object.keys(v || {}).forEach(d => { if(!logSame(!!v[d], !!(old.off || {})[d])) add('step', v[d] ? 'đánh dấu '+nm+' nghỉ ngày '+fD(d) : 'bỏ ngày nghỉ '+fD(d)+' của '+nm); }); return; }
@@ -4040,7 +4050,15 @@ function ReqUsersPanel({D, me}){
   const lead = canW() && isLead(D, me);
   const [nu, setNu] = useState({name: '', dept: '', access: ''});
   const [ask, setAsk] = useState('');
+  const [mv, setMv] = useState(null); /* {id, name, role}: đang chuyển người này vào team Production */
+  const hao = me === 'hao' && canW();
   const cnt = {}; intakeList(D).forEach(b => { cnt[b.by] = (cnt[b.by] || 0) + 1; });
+  const move = () => {
+    const nm = mv.name.trim().replace(/\s+/g, ' '), rl = mv.role.trim();
+    if(nm.length < 2){ toast('Cần họ tên.', 'warn'); return; }
+    if(Object.keys(S.staff).some(k => k !== mv.id && logFold(S.staff[k].name) === logFold(nm))){ toast('Đã có tài khoản tên '+nm+'.', 'warn'); return; }
+    W.toProduction(mv.id, nm, rl).then(ok => { if(ok){ toast('Đã chuyển '+nm+' vào team Production. '+nm+' đã có trong danh sách giao việc.'); setMv(null); } });
+  };
   const add = () => {
     const nm = nu.name.trim().replace(/\s+/g, ' '), dp = nu.dept.trim();
     if(nm.length < 2 || !dp){ toast('Cần họ tên và bộ phận.', 'warn'); return; }
@@ -4059,9 +4077,17 @@ function ReqUsersPanel({D, me}){
         <td class="nw">${hasPin(u.id) ? html`<span>Đã tạo</span>${me === 'hao' && canW() ? (ask === 'pin'+u.id ? html` <button type="button" class="btn xs danger" onClick=${() => { setAsk(''); W.staff(u.id, {pin: null}); toast('Đã đặt lại mã PIN của '+u.name+'.'); }}>Bấm lần nữa để đặt lại</button>` : html` <button type="button" class="btn xs" onClick=${() => setAsk('pin'+u.id)}>Đặt lại</button>`) : null}` : html`<span class="meta">Chưa tạo</span>`}</td>
         <td class="num">${cnt[u.id] || 0}</td>
         <td><label class="check"><input type="checkbox" checked=${u.active !== false} disabled=${!lead} aria-label=${'Đang dùng: '+u.name} onChange=${e => W.staff(u.id, {active: e.target.checked})}/></label></td>
-        <td>${lead && !cnt[u.id] ? (ask === 'del'+u.id ? html`<button type="button" class="btn xs danger" onClick=${() => { setAsk(''); W.delStaff(u.id); }}>Bấm lần nữa để xóa</button>` : html`<button type="button" class="icon-btn sm bare" title="Xóa tài khoản" aria-label=${'Xóa tài khoản '+u.name} onClick=${() => setAsk('del'+u.id)}><${Ic} n="trash" s=${15}/></button>`) : null}</td>
+        <td class="nw">${hao ? html`<button type="button" class="btn xs" title="Thành nhân sự Production: nhận làm dự án, có trong lịch và giao việc" onClick=${() => setMv({id: u.id, name: u.name, role: u.role || u.dept || ''})}>Chuyển vào Production</button> ` : null}${lead && !cnt[u.id] ? (ask === 'del'+u.id ? html`<button type="button" class="btn xs danger" onClick=${() => { setAsk(''); W.delStaff(u.id); }}>Bấm lần nữa để xóa</button>` : html`<button type="button" class="icon-btn sm bare" title="Xóa tài khoản" aria-label=${'Xóa tài khoản '+u.name} onClick=${() => setAsk('del'+u.id)}><${Ic} n="trash" s=${15}/></button>`) : null}</td>
       </tr>`)}
-    </tbody></table></div>` : html`<div class="in-empty"><p class="meta">Chưa có ai. Thêm ở dưới, hoặc để họ tự bấm Tạo tài khoản mới ở màn hình đăng nhập.</p></div>`}
+    </tbody></table></div>
+    ${mv && S.staff[mv.id] ? html`<div class="tool-strip mv-strip" role="group" aria-label="Chuyển vào team Production">
+      <span>Chuyển <b>${S.staff[mv.id].name}</b> vào team Production. Mã PIN và các booking đã gửi giữ nguyên; quyền theo mặc định của team.</span>
+      <input class="inp sm" value=${mv.name} placeholder="Họ tên" aria-label="Họ tên trong team Production" onInput=${e => setMv(Object.assign({}, mv, {name: e.target.value}))}/>
+      <input class="inp sm" value=${mv.role} placeholder="Vai trò, VD Full-stack AI" aria-label="Vai trò trong team Production" onInput=${e => setMv(Object.assign({}, mv, {role: e.target.value}))} onKeyDown=${e => { if(e.key === 'Enter') move(); }}/>
+      <span class="sp"></span>
+      <button type="button" class="btn sm primary" onClick=${move}><${Ic} n="check" s=${16}/>Chuyển</button>
+      <button type="button" class="btn sm" onClick=${() => setMv(null)}>Hủy</button>
+    </div>` : null}` : html`<div class="in-empty"><p class="meta">Chưa có ai. Thêm ở dưới, hoặc để họ tự bấm Tạo tài khoản mới ở màn hình đăng nhập.</p></div>`}
     ${lead ? html`<div class="cl-add cl-last">
       <input class="inp sm" value=${nu.name} placeholder="Họ tên" aria-label="Họ tên người dùng mới" onInput=${e => setNu(Object.assign({}, nu, {name: e.target.value}))}/>
       <input class="inp sm" value=${nu.dept} placeholder="Bộ phận, VD Marketing" aria-label="Bộ phận người dùng mới" onInput=${e => setNu(Object.assign({}, nu, {dept: e.target.value}))} onKeyDown=${e => { if(e.key === 'Enter') add(); }}/>
