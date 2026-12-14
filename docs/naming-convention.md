@@ -10,7 +10,7 @@ Ví dụ ở đây dùng tên giả: khách `ACME` (folder `Acme_Corp`), dự á
 - Không rename file đã import vào Premiere/After Effects (đã nằm trong `_SELECTS` hoặc trong project edit/comp). Rename làm media offline.
 - Không xoá file. Cần dọn thì chuyển vào `_to_delete/` cùng cấp và báo lại.
 - Không đưa vào `_SELECTS` file sai quy tắc, hoặc file có Shot ID không có trong shot table.
-- Không tạo folder job bằng tay: folder do Apps Script của Job Register tạo. Job ID lấy từ Job Register (cột A), không tự ghép.
+- Không tạo folder job bằng tay: folder do bảng tạo khi tạo dự án (qua Apps Script của Job Register), hoặc bằng menu MagentX trong sheet. Job ID lấy từ Job Register (cột A), không tự ghép.
 - Tên file chỉ dùng `A–Z a–z 0–9 _ -`. Không dấu tiếng Việt, không khoảng trắng, không dấu chấm ngoài phần đuôi file.
 - Không chắc file thuộc shot, version hay take nào thì hỏi lại, không đoán.
 
@@ -41,7 +41,8 @@ MAGENTX_PRODUCTION/
 
 - Tên folder khách viết đầy đủ, không viết tắt.
 - 12 folder trong job theo thứ tự pipeline: Brief → Treatment → Board → Asset → Shoot → Gen → Comp → Edit → QC → Finish → Giao, cộng Admin.
-- Chỉ tạo folder khi job từ Quoting trở lên; chỉ archive khi Paid hoặc Cancelled.
+- Chỉ tạo folder khi job từ Quoting trở lên; chỉ archive khi Paid hoặc Cancelled. Job đã lên bảng thành dự án thì bảng tạo folder luôn.
+- File nộp qua nút **Tải file lên Drive** trên bảng nằm ở `<folder bước>/V01/`, `V02/`… (mỗi bản nộp một folder, khớp V1, V2 trên bảng). Bảng bỏ dấu và đổi khoảng trắng thành gạch ngang trong tên file; phần còn lại của tên vẫn do người nộp đặt theo mục 4.
 
 ## 3. Job ID
 

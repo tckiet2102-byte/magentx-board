@@ -551,10 +551,27 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .sb-sec > h4{margin:0;font-size:14.5px;font-weight:700;color:var(--ink)}
 /* nộp bản mới: dòng riêng trên cùng */
 .vsubmit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.vsubmit.open{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px;border:1.5px dashed var(--field);border-radius:10px;background:var(--surface)}
+/* lưới một cột (không dùng flex cột: Chrome tính hàng .slot cao gấp đôi, hở một khoảng trống) */
+.vsubmit.open{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;padding:12px 14px;border:1.5px dashed var(--field);border-radius:10px;background:var(--surface)}
 .vsubmit.open.first{border-style:solid;border-color:var(--action);background:var(--action-soft)}
 .vsubmit-h{display:flex;align-items:center;gap:8px;font-size:14.5px}
 .vsubmit-h svg{color:var(--action)}
+/* tải file từ máy lên Drive ngay trong ô nộp bản */
+.up-or{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.upbox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:10px;background:var(--action-soft)}
+.upbox.err{background:var(--bad-soft)}
+.upbox p{margin:0}
+.up-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14.5px}
+.up-h svg{color:var(--action)}
+.upbox.err .up-h svg{color:var(--bad)}
+.up-bar{height:8px;border-radius:999px;background:color-mix(in oklab,var(--action) 20%,var(--surface));overflow:hidden}
+.up-bar i{display:block;height:100%;border-radius:999px;background:var(--action);transition:width .25s linear}
+.upbox.err .up-bar{background:color-mix(in oklab,var(--bad) 20%,var(--surface))}
+.upbox.err .up-bar i{background:var(--bad)}
+.up-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-size:13.5px;color:var(--ink-2)}
+.up-meta b{color:var(--ink);font-weight:600;overflow-wrap:anywhere;min-width:0}
+.up-meta .num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.up-bar i{transition:none}}
 /* khung bản đang duyệt */
 .vcard{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:1px solid var(--rule);border-left:4px solid var(--d-todo);border-radius:10px;background:var(--surface)}
 .vcard.s-review{border-left-color:var(--d-review)}
@@ -564,7 +581,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .vc-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .vc-h .vchip{height:28px;min-width:42px;font-size:15px;border-radius:8px}
 .vc-file{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.vc-edit{display:flex;flex-direction:column;gap:6px}
+.vc-edit{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .flink{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:100%;color:var(--ink);text-decoration:none}
 .flink-ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--tint);color:var(--ink-2)}
 .flink.big .flink-ic{width:38px;height:38px;border-radius:8px;background:var(--action-soft);color:var(--action)}
@@ -1435,7 +1452,7 @@ const S = {
   v:0, phase:'boot', db:null, user:null, uid:null, isOwner:false, canWrite:null, readOnly:false,
   staff:{}, members:{}, accounts:{}, config:null, configExists:false, projects:{},
   got:{}, firstData:false, stale:false, toasts:[], modal:null, focus:null, created:null,
-  reg:{state:'idle', jobs:[], clients:[]}, intake:{}, intakeExists:false, kh:{}, khExists:false, khOn:false,
+  reg:{state:'idle', jobs:[], clients:[]}, ups:{}, intake:{}, intakeExists:false, kh:{}, khExists:false, khOn:false,
   localMe: (sessGet() || {}).staff || null,
 };
 const subs = new Set();
@@ -1915,7 +1932,7 @@ function regLoad(force){
   fetch('/api/register', {cache: 'no-store'}).then(r => r.json()).then(o => {
     if(!o || o.configured === false) done({state: 'off', missing: (o && o.missing) || []});
     else if(!o.ok) done({state: 'error', error: o.error || 'Không đọc được Job Register.', jobs: S.reg.jobs, clients: S.reg.clients});
-    else done({state: 'ok', jobs: o.jobs || [], clients: o.clients || []});
+    else done({state: 'ok', jobs: o.jobs || [], clients: o.clients || [], caps: {script: !!o.caps, folder: !!(o.caps && o.caps.folder), up: !!(o.caps && o.caps.up && o.upAuth)}, demo: !!o.demo});
   }).catch(() => done({state: 'off'}));
 }
 function regJob(code){ return S.reg.state === 'ok' && code ? S.reg.jobs.find(j => j.id === code) || null : null; }
@@ -1946,6 +1963,176 @@ function regAdd(pid, doc){
       if(o && (o.ok || o.exists)){ W.project(pid, {reg: {how: o.ok ? 'auto' : 'had', at: Date.now(), by: meId() || null, row: o.row || null}}); S.reg.at = 0; regLoad(true); }
       return o || {ok: false};
     });
+}
+
+/* ---------- Folder job và tải file lên Drive (qua /api/register; Apps Script trong sheet làm việc với Drive bằng tài khoản đã deploy script) ----------
+   S.reg.caps: script (script trong sheet là bản mới), folder (tự tạo folder job), up (tải file lên; cần máy chủ biết ai đang đăng nhập, chỉ có ở app công ty). */
+/* đang đọc lại sheet (loading) thì vẫn tính theo lần đọc trước, để nút không chớp tắt và việc nối tiếp (thêm dòng rồi tạo folder) không bị bỏ */
+const regCap = k => (S.reg.state === 'ok' || S.reg.state === 'loading') && !!(S.reg.caps && S.reg.caps[k]);
+function regHead(){
+  const h = {'content-type': 'application/json'};
+  try { const t = window.__mxAuth && window.__mxAuth.token && window.__mxAuth.token(), me = meId(); if(t && me){ h['x-mx-phien'] = t; h['x-mx-ai'] = me; } } catch(e){}
+  return h;
+}
+const regPost = body => fetch('/api/register', {method: 'POST', headers: regHead(), body: JSON.stringify(body)})
+  .then(r => r.json()).catch(() => ({ok: false, net: true, error: 'Không kết nối được máy chủ của bảng.'})).then(o => o || {ok: false, error: 'Máy chủ trả về dữ liệu lạ.'});
+/* link folder job: link lưu ở dự án, chưa có thì lấy link ở cột Folder của Job Register */
+function jobFolder(p){ if(safeUrl(p.folder)) return String(p.folder).trim(); const j = regJob(p.code); return j && safeUrl(j.folder) ? String(j.folder).trim() : ''; }
+/* Tạo (hoặc tìm lại) folder job trên Drive rồi lưu link vào dự án (dự án đã có link do người dùng dán thì giữ nguyên). Job chưa có trong sheet thì thêm dòng trước. */
+const regFq = {};
+function regFolder(pid){
+  if(regFq[pid]) return regFq[pid];
+  const p = S.projects[pid];
+  if(!p || !parseJob(p.code)) return Promise.resolve({ok: false, error: 'Dự án chưa có Job ID đúng dạng.'});
+  const go = () => regPost({op: 'folder', id: p.code});
+  return regFq[pid] = go()
+    .then(o => o.missing ? regAdd(pid).then(a => a.ok || a.exists ? go() : {ok: false, error: a.error || 'Chưa thêm được job vào Job Register.'}) : o)
+    .then(o => { delete regFq[pid]; if(o.ok && o.url){ const cur = S.projects[pid]; if(cur && !safeUrl(cur.folder)) W.project(pid, {folder: o.url}); S.reg.at = 0; } return o; });
+}
+
+/* Tải file lên Drive: file đi từng khúc 8 MB qua máy chủ của bảng rồi sang Drive, vào <folder job>/<folder bước>/V<nn>/.
+   Xong thì bật xem theo link và nộp luôn thành bản mới của bước. Trạng thái ở S.ups[pid:sid], chỉ có trên máy đang tải:
+   tải lại trang là mất, phải chọn file lại (file trùng tên trong cùng folder bản nộp được thay, không bị nhân đôi). */
+const UP_CHUNK = 8 * 1024 * 1024, UP_MAX = 50 * 1024 * 1024 * 1024, UP_FILES = 100;
+const fBytes = n => n >= 1073741824 ? (n / 1073741824).toFixed(n >= 10737418240 ? 0 : 1).replace('.', ',')+' GB' : n >= 1048576 ? Math.round(n / 1048576)+' MB' : n >= 1024 ? Math.round(n / 1024)+' KB' : n+' B';
+/* tên file trên Drive: bỏ dấu, khoảng trắng thành gạch ngang, chỉ giữ chữ, số, chấm, gạch; trùng tên trong một lần nộp thì thêm -2, -3 */
+function upName(n, used){
+  const t = unaccent(n).replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '').replace(/-{2,}/g, '-').replace(/\.{2,}/g, '.').replace(/^[^A-Za-z0-9]+/, '');
+  const m = /^(.*?)(\.[A-Za-z0-9]{1,8})?$/.exec(t), base = ((m[1] || '').replace(/[.-]+$/, '') || 'file').slice(0, 120), ext = m[2] || '';
+  let out = base+ext, i = 2;
+  while(used && used[out.toLowerCase()]) out = base+'-'+(i++)+ext;
+  if(used) used[out.toLowerCase()] = 1;
+  return out;
+}
+const upKey = (pid, sid) => pid+':'+sid;
+const upSubs = new Set();
+let upAt = 0, upLate = 0;
+/* tiến độ chỉ vẽ lại khung tải lên (UpPanel), không tính lại cả bảng; tối đa 5 lần mỗi giây, lần cuối luôn được vẽ */
+const upTick = now => { clearTimeout(upLate); if(now || Date.now() - upAt > 200){ upAt = Date.now(); upSubs.forEach(f => f()); } else upLate = setTimeout(() => upTick(true), 220); };
+function useUps(){ const [, force] = useState(0); useEffect(() => { const f = () => force(x => x + 1); upSubs.add(f); return () => upSubs.delete(f); }, []); }
+const upSleep = (u, ms) => new Promise(ok => { u.wake = ok; u.timer = setTimeout(ok, ms); });
+const upDrop = k => { const o = Object.assign({}, S.ups); delete o[k]; S.ups = o; emit(); };
+/* gửi một khúc (blob) hoặc hỏi Drive đã nhận tới đâu (blob = null) */
+function upPut(u, url, range, blob, onProg){
+  return new Promise(ok => {
+    const x = new XMLHttpRequest(), h = regHead(); u.xhr = x;
+    x.open('PUT', '/api/register');
+    Object.keys(h).forEach(k => { if(k !== 'content-type') x.setRequestHeader(k, h[k]); });
+    x.setRequestHeader('x-up-url', url); x.setRequestHeader('content-range', range);
+    x.timeout = 600000;
+    if(onProg) x.upload.onprogress = e => onProg(e.loaded);
+    const end = () => { u.xhr = null; let o = null; try { o = JSON.parse(x.responseText); } catch(e){} ok(o && typeof o === 'object' ? Object.assign(o, {_s: x.status}) : {ok: false, retry: x.status === 0 || x.status >= 500, _s: x.status, error: 'Mất kết nối khi đang tải lên.'}); };
+    x.onload = end; x.onerror = end; x.ontimeout = end;
+    x.onabort = () => { u.xhr = null; ok({ok: false, cancel: true}); };
+    x.send(blob || null);
+  });
+}
+async function upFile(u, f){
+  const dead = () => u.state !== 'run';
+  const fin = id => { f.sent = f.size; f.id = id; f.state = 'done'; upTick(true); return {ok: true}; };
+  for(let turn = 0; turn < 2; turn++){
+    f.sent = 0; f.state = 'up'; upTick(true);
+    const s = await regPost({op: 'up', id: u.code, step: u.folder, sub: u.sub, name: f.name, size: f.size, mime: f.file.type || ''});
+    if(dead()) return {cancel: true};
+    /* job chưa có dòng trong sheet: thêm dòng (một lần) rồi mở phiên lại; folder job do Apps Script tự tạo khi mở phiên */
+    if(s.missing && !u.added){ u.added = true; u.note = 'Đang thêm job vào Job Register…'; upTick(true); const a = await regAdd(u.pid); u.note = ''; if(dead()) return {cancel: true}; if(a.ok || a.exists){ turn--; continue; } return {error: a.error || 'Chưa thêm được job vào Job Register.'}; }
+    if(!s.ok || !s.u) return {error: s.full ? 'Drive của tài khoản nhận file đã hết dung lượng. Báo Hào để dọn hoặc mua thêm.' : s.error || 'Không mở được phiên tải lên.', auth: !!s.auth};
+    if(s.jobUrl) u.jobUrl = s.jobUrl;
+    let pos = 0, fails = 0, gone = false;
+    while(!gone){
+      const end = Math.min(pos + UP_CHUNK, f.size) - 1, from = pos;
+      const r = await upPut(u, s.u, 'bytes '+pos+'-'+end+'/'+f.size, f.file.slice(pos, end + 1), n => { f.sent = Math.min(f.size, from + n); upTick(); });
+      if(r.cancel || dead()) return {cancel: true};
+      if(r.ok && r.done) return fin(r.file);
+      if(r.ok){ pos = +r.next || 0; f.sent = pos; fails = 0; upTick(); continue; }
+      if(r.auth) return {error: r.error || 'Phiên đăng nhập đã hết hạn.', auth: true};
+      if(r.gone){ gone = true; break; }
+      if(!r.retry) return {error: r.error || 'Drive từ chối file này.'};
+      /* lỗi tạm (rớt mạng, Drive bận): chờ rồi hỏi Drive đã nhận tới đâu, tải tiếp từ đó */
+      let q = null;
+      while(!q && !gone){
+        if(++fails > 6){ u.note = ''; return {error: 'Mạng chập chờn, đã thử lại nhiều lần mà chưa được. Kiểm tra mạng rồi bấm Thử lại.'}; }
+        u.note = 'Mất kết nối, đang thử lại (lần '+fails+')…'; upTick(true);
+        await upSleep(u, Math.min(30000, 1500 * Math.pow(2, fails - 1)));
+        if(dead()) return {cancel: true};
+        const a = await upPut(u, s.u, 'bytes */'+f.size, null);
+        if(a.cancel || dead()) return {cancel: true};
+        if(a.ok) q = a; else if(a.gone) gone = true; else if(a.auth) return {error: a.error || 'Phiên đăng nhập đã hết hạn.', auth: true}; else if(!a.retry) return {error: a.error || 'Drive từ chối file này.'};
+      }
+      u.note = ''; upTick(true);
+      if(gone) break;
+      if(q.done) return fin(q.file);
+      pos = +q.next || 0; f.sent = pos;
+    }
+    /* phiên tải lên hết hạn giữa chừng: mở phiên mới, tải lại file này từ đầu (một lần) */
+  }
+  return {error: 'Phiên tải lên hết hạn giữa chừng. Bấm Thử lại.'};
+}
+async function upRun(u){
+  const stop = (msg, auth) => { u.state = 'err'; u.err = msg; u.auth = !!auth; u.note = ''; upTick(true); };
+  u.state = 'run'; u.err = ''; u.note = ''; upTick(true);
+  for(const f of u.files){
+    if(f.state === 'done') continue;
+    const r = await upFile(u, f);
+    if(r.cancel) return;
+    if(!r.ok){ f.state = 'err'; return stop(r.error || 'Không tải lên được.', r.auth); }
+  }
+  u.note = 'File đã lên Drive, đang nộp…'; upTick(true);
+  const d = await regPost(u.files.length === 1 ? {op: 'done', id: u.code, file: u.files[0].id} : {op: 'done', id: u.code, step: u.folder, sub: u.sub});
+  if(u.state !== 'run') return;
+  if(!d.ok || !d.link) return stop(d.error || 'File đã lên Drive nhưng chưa lấy được link. Bấm Thử lại.', d.auth);
+  if(meId() !== u.by) return stop('Tài khoản đăng nhập đã đổi trong lúc tải. File đã lên Drive nhưng chưa nộp: đăng nhập lại đúng tài khoản rồi bấm Thử lại.');
+  const p = S.projects[u.pid] || {}, raw = ((p.steps || {})[u.sid]) || {}, hist = raw.vh || {};
+  const ver = +raw.ver || 0, nv = ver + 1, now = Date.now(), n = u.files.length, total = u.files.reduce((a, f) => a + f.size, 0);
+  const name = n === 1 ? u.files[0].name : u.sub+' ('+n+' file)';
+  const vh = {['v'+nv]: {at: now, by: u.by, link: d.link, name, up: {n, b: total}}};
+  /* bản đang có mà chưa ghi lịch sử thì ghi bù trước khi bị thay (giống nộp bằng link) */
+  if(ver >= 1 && raw.link && !hist['v'+ver]) vh['v'+ver] = {at: raw.subAt || null, by: raw.subBy || null, link: raw.link, name: raw.lname || null};
+  else if(ver >= 1 && raw.lname && hist['v'+ver] && !hist['v'+ver].name) vh['v'+ver] = {name: raw.lname};
+  const patch = {steps: {[u.sid]: {link: d.link, lname: name, ver: nv, subAt: now, subBy: u.by, vh}}};
+  if(u.jobUrl && !safeUrl(p.folder)) patch.folder = u.jobUrl;
+  const saved = await W.project(u.pid, patch);
+  if(saved === false) return stop('File đã lên Drive nhưng bảng chưa ghi được bản nộp. Bấm Thử lại.');
+  upDrop(upKey(u.pid, u.sid));
+  if(d.shared === false) toast('Đã nộp '+vTag(nv)+'. Drive không cho bật xem theo link nên player có thể chưa phát được file này.', 'warn');
+  else toast('Đã tải lên Drive và nộp '+vTag(nv)+', đang chờ duyệt');
+}
+function upStart(pid, sid, list){
+  const p = S.projects[pid], def = STEP[sid], me = meId(), k = upKey(pid, sid);
+  if(!p || !def || !me || !list.length || (S.ups[k] && S.ups[k].state === 'run')) return;
+  if(list.length > UP_FILES){ toast('Mỗi lần nộp tối đa '+UP_FILES+' file. Nhiều hơn thì nén lại thành một file.', 'warn'); return; }
+  const empty = list.find(f => !f.size), big = list.find(f => f.size > UP_MAX);
+  if(empty){ toast('File "'+empty.name+'" rỗng (0 byte) nên không tải lên được.', 'warn'); return; }
+  if(big){ toast('File "'+big.name+'" lớn hơn 50 GB.', 'warn'); return; }
+  const raw = ((p.steps || {})[sid]) || {}, used = {};
+  const u = {pid, sid, code: p.code, folder: def.folder, sub: 'V'+String((+raw.ver || 0) + 1).padStart(2, '0'), by: me, state: 'run', err: '', note: '', jobUrl: '',
+    files: list.map(f => ({file: f, name: upName(f.name, used), size: f.size, sent: 0, state: 'wait', id: ''}))};
+  S.ups = Object.assign({}, S.ups, {[k]: u}); emit();
+  upRun(u);
+}
+function upCancel(pid, sid){
+  const k = upKey(pid, sid), u = S.ups[k]; if(!u) return;
+  u.state = 'cancel';
+  if(u.xhr) try { u.xhr.abort(); } catch(e){}
+  clearTimeout(u.timer); if(u.wake) u.wake();
+  upDrop(k);
+}
+function upRetry(pid, sid){ const u = S.ups[upKey(pid, sid)]; if(!u || u.state !== 'err') return; u.files.forEach(f => { if(f.state === 'err') f.state = 'wait'; }); upRun(u); }
+window.addEventListener('beforeunload', e => { if(Object.keys(S.ups).some(k => S.ups[k].state === 'run')){ e.preventDefault(); e.returnValue = ''; } });
+/* Khung tiến độ tải lên của một bước (thay ô nộp bản trong lúc đang tải) */
+function UpPanel({pid, sid}){
+  useUps();
+  const u = S.ups[upKey(pid, sid)]; if(!u) return null;
+  const n = u.files.length, total = u.files.reduce((a, f) => a + f.size, 0), sent = u.files.reduce((a, f) => a + Math.min(f.sent, f.size), 0);
+  const pct = total ? Math.min(100, Math.floor(sent / total * 100)) : 0, nDone = u.files.filter(f => f.state === 'done').length, err = u.state === 'err';
+  const cur = u.files.find(f => f.state === 'up' || f.state === 'err') || u.files[Math.min(nDone, n - 1)];
+  return html`<div class=${'upbox'+(err ? ' err' : '')} role="group" aria-label=${'Tải file lên Drive, '+u.sub}>
+    <div class="up-h"><${Ic} n=${err ? 'alert' : 'upload'} s=${16}/><b>${err ? 'Tải lên bị dừng' : nDone === n ? 'Đang nộp '+vTag(+u.sub.slice(1)) : 'Đang tải lên Drive'}</b><span class="meta code">${u.folder}/${u.sub}</span></div>
+    <div class="up-bar" role="progressbar" aria-label="Tiến độ tải lên" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><i style=${'width:'+pct+'%'}></i></div>
+    <div class="up-meta"><b>${n > 1 ? 'File '+Math.min(nDone + 1, n)+' trên '+n+': ' : ''}${cur.name}</b><span class="num">${fBytes(sent)} trên ${fBytes(total)} (${pct}%)</span></div>
+    ${err ? html`<p class="bad-t" role="alert">${u.err}</p>` : html`<p class="meta">${u.note || 'Giữ trang này mở tới khi xong. Xong thì bảng tự nộp '+vTag(+u.sub.slice(1))+'.'}${S.reg.demo ? ' Bản chạy thử: file không được gửi đi đâu.' : ''}</p>`}
+    <div class="acts">${err ? html`<button type="button" class="btn sm primary" onClick=${() => upRetry(pid, sid)}>Thử lại</button>` : null}<button type="button" class="btn sm" onClick=${() => upCancel(pid, sid)}>${err ? 'Bỏ lần tải này' : 'Hủy tải lên'}</button></div>
+  </div>`;
 }
 
 /* Credit đã log của mỗi job ghi ngược sang cột Credits Higgsfield của Job Register: tổng credit log thật (mọi kỳ, mọi account),
@@ -3281,6 +3468,12 @@ function StepBody({p, st, D, me}){
   const myReview = !!(me && st.qcBy.indexOf(me) >= 0);
   const nextV = vTag(st.ver + 1), curV = vTag(st.ver);
   const okLink = v => { if(!/^https?:\/\//i.test(v)){ toast('Link cần bắt đầu bằng http:// hoặc https://', 'warn'); return false; } return true; };
+  /* tải file từ máy lên Drive rồi nộp luôn (chỉ khi bảng đã nối Drive, xem regCap) */
+  const fileRef = useRef(null);
+  const up = S.ups[upKey(p.id, st.id)];
+  const canUp = w && regCap('up') && p.jobOk && !!st.def.folder;
+  const subNext = 'V'+String(st.ver + 1).padStart(2, '0');
+  const pick = e => { const fl = Array.from(e.target.files || []); e.target.value = ''; if(fl.length){ upStart(p.id, st.id, fl); setLink(''); setSubmitOpen(false); } };
   const submit = async () => {
     const v = link.trim(); if(!v || busy || !okLink(v)) return;
     setBusy(true);
@@ -3337,13 +3530,16 @@ function StepBody({p, st, D, me}){
   const decCur = st.cdec && (+st.cdec.ver || 0) === st.ver ? st.cdec : null;
   const liveShares = st.shares.filter(x => x.on !== false && !(x.exp && x.exp < Date.now()) && (+x.ver || 0) === st.ver);
 
-  const submitBar = !w ? (st.link ? null : html`<p class="meta">Chưa nộp kết quả.</p>`)
+  const upRow = canUp ? html`<div class="up-or"><span class="meta">hoặc</span><button type="button" class="btn sm" disabled=${busy} onClick=${() => { if(fileRef.current) fileRef.current.click(); }}><${Ic} n="upload" s=${16}/>Tải file lên Drive</button><${Help} label="Tải file lên Drive" text=${'Chọn file trên máy, bảng đưa thẳng vào folder '+st.def.folder+'/'+subNext+' của job trên Drive rồi nộp luôn thành '+nextV+'. Không cần mở Drive. Chọn nhiều file thì nộp cả folder '+subNext+'. Tên file được bỏ dấu, khoảng trắng đổi thành gạch ngang.'}/><input ref=${fileRef} type="file" multiple hidden onChange=${pick}/></div>` : null;
+  const submitBar = up ? html`<${UpPanel} pid=${p.id} sid=${st.id}/>`
+    : !w ? (st.link ? null : html`<p class="meta">Chưa nộp kết quả.</p>`)
     : !st.link || submitOpen
       ? html`<div class=${'vsubmit open'+(st.link ? '' : ' first')}>
           <div class="vsubmit-h"><${Ic} n="upload" s=${16}/><b>${st.link ? 'Nộp '+nextV+' (bản sửa mới)' : 'Nộp kết quả '+nextV}</b></div>
           <div class="slot"><${LinkInput} value=${link} onInput=${setLink} onEnter=${x => { if(x === 'cancel'){ if(st.link){ setSubmitOpen(false); setLink(''); } } else submit(); }} label=${'Link kết quả '+nextV} placeholder="Dán link file hoặc folder Google Drive, Frame.io, Higgsfield"/>
             <button type="button" class="btn primary sm" disabled=${!link.trim() || busy} onClick=${submit}><${Ic} n="send" s=${16}/>${busy ? 'Đang nộp…' : 'Nộp '+nextV}</button>
             ${st.link ? html`<button type="button" class="btn sm" onClick=${() => { setSubmitOpen(false); setLink(''); }}>Hủy</button>` : null}</div>
+          ${upRow}
           ${st.link ? html`<span class="hint">${curV} chuyển xuống "Các bản trước". Người duyệt duyệt lại từ đầu với ${nextV}.</span>` : null}
         </div>`
       : html`<div class="vsubmit"><button type="button" class="btn sm" onClick=${() => setSubmitOpen(true)}><${Ic} n="upload" s=${16}/>Nộp ${nextV}</button><span class="meta">Có bản sửa thì nộp ở đây.</span></div>`;
@@ -3644,7 +3840,9 @@ function RevCard({p, me}){
   </section>`;
 }
 function NamingCard({p, D}){
-  const path = drivePath(D, p);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  const path = drivePath(D, p), folder = jobFolder(p), w = canW();
+  const make = () => { setBusy(true); setErr(''); regFolder(p.id).then(o => { setBusy(false); if(o.ok) toast(o.created ? 'Đã tạo folder '+p.code+' trên Drive' : 'Đã gắn folder '+p.code+' có sẵn trên Drive'); else setErr(o.error || 'Chưa tạo được folder.'); }); };
   if(!p.jobOk) return html`<section class="panel" aria-label="Folder trên Drive"><h3>Folder trên Drive</h3>
     <p class="meta">${p.code ? html`Mã <span class="code">${p.code}</span> là mã cũ, chưa theo Job Register (YYMM_CLIENTCODE_Project-Name).` : 'Dự án chưa có Job ID.'}</p>
     ${canW() ? html`<div><button type="button" class="btn sm" onClick=${() => openModal({type:'project', pid: p.id})}><${Ic} n="edit" s=${16}/>${p.code ? 'Sửa Job ID' : 'Đặt Job ID'}</button></div>` : null}</section>`;
@@ -3653,9 +3851,12 @@ function NamingCard({p, D}){
     <${RegBox} p=${p} D=${D}/>
     <div class="nm-path"><span class="meta">Đường dẫn</span><span class="code">${path}</span></div>
     <div class="acts">
-      ${safeUrl(p.folder) ? html`<a class="btn xs" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder" s=${14}/>Mở folder</a>` : html`<span class="meta">Chưa có link folder. Tạo bằng menu MagentX trong Job Register rồi dán link vào thông tin dự án.</span>`}
+      ${folder ? html`<a class="btn xs" href=${folder} target="_blank" rel="noopener"><${Ic} n="folder" s=${14}/>Mở folder</a>`
+        : w && regCap('folder') ? html`<button type="button" class="btn xs" disabled=${busy} onClick=${make}><${Ic} n="folder" s=${14}/>${busy ? 'Đang tạo folder…' : 'Tạo folder trên Drive'}</button><${Help} label="Tạo folder trên Drive" text="Bảng tạo folder job đúng chỗ trên Drive, kèm các folder con 01_Brief tới 99_Admin, rồi ghi link vào Job Register. Job chưa có trong Job Register thì bảng thêm dòng trước. Đã có folder trùng tên thì dùng lại, không tạo thêm."/>`
+        : html`<span class="meta">${regCap('folder') ? 'Chưa có folder trên Drive.' : 'Chưa có link folder. Bảng chưa nối được Drive nên chưa tự tạo: tạo bằng menu MagentX trong Job Register rồi dán link vào thông tin dự án.'}</span>`}
       ${D.cfg.registerUrl ? html`<a class="btn xs" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${14}/>Job Register</a>` : null}
     </div>
+    ${err ? html`<p class="bad-t" role="alert">Chưa tạo được folder: ${err}</p>` : null}
   </section>`;
 }
 function NoteCard({p}){
@@ -4170,6 +4371,14 @@ function RegSync({D}){
     <div class="acts">${miss.length ? html`<button type="button" class="btn sm primary" disabled=${!!busy} onClick=${addAll}>${busy ? 'Đang thêm '+busy.i+'/'+busy.n+'…' : 'Thêm '+miss.length+' job vào Job Register'}</button>` : null}<button type="button" class="btn sm" disabled=${!!busy} onClick=${() => regCreditAll(D)}><${Ic} n="upload" s=${16}/>Ghi credit đã dùng sang Job Register</button></div>
   </div>`;
 }
+/* Tình trạng nối Drive (tự tạo folder job, tải file lên): đi chung đường với Job Register nên chỉ hiện khi đã nối sheet */
+function DriveConn({cls}){
+  if(S.reg.state !== 'ok' && !(S.reg.state === 'loading' && S.reg.caps)) return null;
+  const c = S.reg.caps || {};
+  return html`<div class=${'reg-conn '+(cls || '')+(c.folder && c.up ? ' ok' : '')}><span>${!c.script ? html`<b>Chưa nối Drive: script trong sheet là bản cũ.</b> Bảng chưa tự tạo folder job và chưa tải file lên Drive được. Dán lại <span class="code">MagentX_BoardSync.gs</span>, chạy hàm <span class="code">mxbSetup</span> một lần rồi deploy bản mới (các bước ở <span class="code">docs/register-sync.md</span>).`
+    : c.up ? html`<b>Đã nối Drive.</b> Tạo dự án là có folder job. Nhân sự tải file lên ngay ở từng bước, không cần vào folder. Folder và file thuộc tài khoản Google đã deploy script trong sheet, dung lượng tính vào tài khoản đó.`
+    : html`<b>Đã nối Drive một phần.</b> Tạo dự án là có folder job. Tải file lên Drive chỉ chạy trên app công ty vì cần biết ai đang đăng nhập.`}${S.reg.demo ? ' Đây là bản chạy thử: sheet và Drive là giả lập, file không được gửi đi đâu.' : ''}</span></div>`;
+}
 function ClientsPanel({D, me}){
   const c = D.cfg, lead = canW() && isLead(D, me);
   const list = clientList(D);
@@ -4194,6 +4403,7 @@ function ClientsPanel({D, me}){
         : html`<span><b>Chưa kết nối Job Register</b>, bảng đang ở chế độ nhập tay.${(S.reg.missing || []).length ? html` Cloudflare đang thiếu ${S.reg.missing.map((m, i) => html`${i ? ', ' : ''}<span class="code">${m}</span>`)}: thêm ở Cloudflare › Workers & Pages › board › Settings › Variables and secrets (Production), rồi Deployments › Retry deployment. Cách lấy hai giá trị: <span class="code">docs/register-sync.md</span>.` : html` Kết nối theo <span class="code">docs/register-sync.md</span>.`}</span>`}
       <button type="button" class="btn xs" onClick=${() => regLoad(true)}>Kiểm tra lại</button>
     </div>
+    <${DriveConn}/>
     <${RegSync} D=${D}/>
     <div class="cl-links">
       <div class="field"><span class="lab">Link Job Register</span><${InlineText} value=${c.registerUrl || ''} placeholder="https://docs.google.com/spreadsheets/…" label="Link Job Register" disabled=${!lead} onSave=${v => W.config({registerUrl: safeUrl(v) ? v.trim() : ''})}/></div>
@@ -4731,7 +4941,10 @@ function ProjectForm({D, pid, pre}){
     W.newProject(id, doc).then(ok => {
       if(!ok) return;
       if(f.intake) intakeSave(f.intake, {status: 'assigned', pid: id, aBy: meId() || null, aAt: Date.now(), code: doc.code || '', team: members.map(w => nameOf(D, w)).join(', '), deadline: doc.deadline}, 'nhận booking nội bộ "'+doc.name+'" và lập dự án');
-      if(wantReg) regAdd(id, doc).then(o => toast(o.ok ? 'Đã thêm '+code+' vào Job Register' : o.exists ? code+' đã có trong Job Register' : 'Chưa thêm được vào Job Register: '+(o.error || 'lỗi'), o.ok || o.exists ? '' : 'warn'));
+      /* tạo dự án là có folder job trên Drive (khi bảng đã nối Drive và người tạo không dán sẵn link folder) */
+      const autoFolder = () => { if(doc.folder || !regCap('folder') || !JOB_RE.test(code)) return; regFolder(id).then(o => toast(o.ok ? (o.created ? 'Đã tạo folder '+code+' trên Drive' : 'Đã gắn folder '+code+' có sẵn trên Drive') : 'Chưa tạo được folder trên Drive: '+(o.error || 'lỗi')+'. Thử lại bằng nút Tạo folder trên Drive trong trang dự án.', o.ok ? '' : 'warn')); };
+      if(wantReg) regAdd(id, doc).then(o => { toast(o.ok ? 'Đã thêm '+code+' vào Job Register' : o.exists ? code+' đã có trong Job Register' : 'Chưa thêm được vào Job Register: '+(o.error || 'lỗi'), o.ok || o.exists ? '' : 'warn'); if(o.ok || o.exists) autoFolder(); });
+      else if(regMode) autoFolder();
     });
     closeModal(); S.focus = {pid: id, step: null}; location.hash = 'job-'+id;
     toast('Đã tạo dự án '+(code || doc.name));
@@ -4797,7 +5010,7 @@ function ProjectForm({D, pid, pre}){
         </div>
         <div class="field"><label class="lab" for="pf-type">Type trong Job Register${optTag}</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
         ${editing ? html`<div class="field"><label class="lab" for="pf-status">Trạng thái</label><select id="pf-status" class="sel" value=${f.status} disabled=${p0 && p0.status === 'done' && !canFinish(p0)} onChange=${e => set('status', e.target.value)}>${Object.keys(P_STATUS).map(k => html`<option key=${k} value=${k} disabled=${k === 'done' && p0 && p0.status !== 'done' && !canFinish(p0)}>${P_STATUS[k]}</option>`)}</select>${p0 && !canFinish(p0) ? html`<span class="hint">Chỉ ${leadNames(D, p0)} (chủ trì) hoặc Hào hoàn tất hay mở lại dự án.</span>` : null}</div>` : null}
-        <div class="field"><label class="lab" for="pf-folder">Link folder dự án (Google Drive)${optTag}</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder="https://drive.google.com/drive/folders/…" onInput=${e => set('folder', e.target.value)}/></div>
+        <div class="field"><label class="lab" for="pf-folder">Link folder dự án (Google Drive)${optTag}</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder="https://drive.google.com/drive/folders/…" onInput=${e => set('folder', e.target.value)}/>${!editing && regCap('folder') ? html`<span class="hint">Để trống thì bảng tự tạo folder trên Drive khi tạo dự án.</span>` : null}</div>
       <//>
       <${FormSec} n="2" title="Quy trình và thời gian" desc="Chọn quy trình, rồi chọn ngày bắt đầu và deadline." done=${okTime}>
         <div class="field"><span class="lab">Quy trình</span><div class="opts c4">${['A','B','C',''].map(k => html`<label key=${k || 'none'} class=${'opt'+(f.tier === k ? ' on' : '')}><input type="radio" name="pf-tier" checked=${f.tier === k} onChange=${() => set('tier', k)}/><span><b>${k ? TIERS[k].label : 'Job nhanh'}</b><small>${k ? TIERS[k].steps.length+' bước' : 'không pipeline'}</small></span></label>`)}</div><span class="tier-hint">${TIER_HINT[f.tier || '']}</span>${editing && f.tier !== p0.tier ? html`<span class="hint warn-t">Đổi quy trình sẽ bật hoặc tắt các bước theo mẫu mới.</span>` : null}</div>
@@ -5562,6 +5775,7 @@ function SjSheet({D}){
       : st === 'error' ? html`<span><b>Không đọc được sheet:</b> ${S.reg.error}</span>`
       : st === 'loading' ? html`<span>Đang kiểm tra kết nối với sheet…</span>`
       : html`<span><b>Chưa nối với sheet.</b> Job tạo trên web chưa tự sang sheet. Cách nối ở <a href="#cai-dat">Cài đặt</a>, mục Khách hàng và Job Register.</span>`}</div>
+    <${DriveConn} cls="sj-conn"/>
     ${st === 'ok' ? html`<${RegSync} D=${D}/>` : null}
     <${RegJobsPanel} D=${D} every=${true}/>
   </section>`;

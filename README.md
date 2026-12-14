@@ -1,12 +1,14 @@
 # MagentX Production Board
 
-Bảng sản xuất dùng chung cho phòng: lịch, dự án, duyệt QC, credit Higgsfield, đặt tên file.
+Bảng sản xuất dùng chung cho phòng: lịch, dự án, duyệt QC, credit Higgsfield, sổ job, khách hàng.
 Web tĩnh trên Cloudflare Pages (https://board.tieuchankiet.id.vn), dữ liệu lưu ở Firebase Firestore. Không cần đăng nhập.
 
 - `public/index.html`: toàn bộ app
 - `firestore.rules`: quyền đọc/ghi database
 - `api/drive.js`: hàm trung chuyển video Google Drive cho player duyệt (chạy trên Cloudflare qua `functions/api/`)
 - `api/review.js`: API cho trang duyệt của khách (đọc/ghi qua Firestore REST, chỉ trả phần khách được xem)
+- `api/register.js`: nối với sheet Job Register và Google Drive (danh sách job, thêm dòng, ghi credit, tạo folder job, nhận file tải lên)
+- `apps-script/MagentX_BoardSync.gs`: script dán vào sheet Job Register, làm việc với sheet và Drive dưới tài khoản chủ sheet
 - `public/review.html`: trang duyệt video của khách, mở bằng link `/r/<dự án>/<mã link>`
 - `public/rv-core.js`: bộ tải sẵn video theo khúc, dùng chung cho player nội bộ và trang khách
 - `public/logo.svg`, `public/favicon.svg`: logo MagentX (vector) và icon trên tab trình duyệt
@@ -97,7 +99,9 @@ Cloudflare Pages (dự án `board`) nối với repo này: đẩy hoặc merge v
 ## Quy trình tạo job
 - **Job khách:** thêm dòng trong Job Register trước, lấy Job ID ở cột A. Trên bảng bấm **Tạo dự án**, để mặc định "Đã có trong Job Register", dán Job ID (hoặc chọn trong danh sách khi đã nối sheet); bảng tự tách kick-off, client code, project và điền khách. Dán Job ID nhầm vào ô Tên dự án thì bảng tự chuyển sang ô Job ID. Job chưa có trong Register thì chọn "Chưa có, tạo mới": bảng ghép Job ID và thêm dòng vào sheet (hoặc đưa ba khối ô để copy).
 - **Job nội bộ:** tab **Booking nội bộ**. Ai cũng gửi yêu cầu được (tên việc, loại, người yêu cầu, brief, hạn xong, bản giao, credit dự kiến, mức gấp). Hào hoặc Hiếu bấm **Nhận và giao việc**: form dự án mở sẵn thông tin, chọn quy trình, người làm, thời gian; bảng tạo job `YYMM_MX_…`, đánh dấu yêu cầu đã giao và đưa vào Job Register. Có thể hoãn hoặc từ chối kèm lý do.
-- **Nối với Job Register:** làm một lần theo [`docs/register-sync.md`](docs/register-sync.md) (Apps Script trong sheet + hai biến môi trường trên Cloudflare). Khi đã nối: trang Dự án liệt kê job đang chạy trong Register mà bảng chưa có, form tạo dự án có danh sách chọn, danh sách khách lấy từ tab Clients, và thẻ "Folder và tên file" cho biết job đã có trong Register chưa. Chưa nối: thẻ đó có nút copy ba khối ô (B, E, P) để dán vào sheet, vì cột A, D, N là công thức.
+- **Nối với Job Register:** làm một lần theo [`docs/register-sync.md`](docs/register-sync.md) (Apps Script trong sheet + hai biến môi trường trên Cloudflare). Khi đã nối: trang Dự án liệt kê job đang chạy trong Register mà bảng chưa có, form tạo dự án có danh sách chọn, danh sách khách lấy từ tab Clients, và thẻ "Folder trên Drive" cho biết job đã có trong Register chưa. Chưa nối: thẻ đó có nút copy ba khối ô (B, E, P) để dán vào sheet, vì cột A, D, N là công thức.
+- **Folder job tự tạo:** khi đã nối, tạo dự án là bảng tạo folder job trên Drive (đúng chỗ theo `docs/naming-convention.md`, kèm 12 folder con) và ghi link vào sheet lẫn dự án. Dự án cũ chưa có folder: nút **Tạo folder trên Drive** ở khung "Folder trên Drive" trong trang dự án.
+- **Tải file lên Drive:** ở từng bước có nút **Tải file lên Drive** cạnh ô dán link. File vào `<Job ID>/<folder bước>/V01/` (V02…) rồi nộp luôn thành bản mới; nhân sự không cần quyền vào folder job. Dung lượng tính vào tài khoản Google đã deploy script trong sheet. Chỉ chạy trong app công ty (production.magentx.ai/board) vì máy chủ phải biết ai đang đăng nhập; bảng cũ này chỉ tạo folder.
 
 ## Job ID, folder và tên file
 - Quy tắc nằm ở [`docs/naming-convention.md`](docs/naming-convention.md) (bản rút gọn; bản đầy đủ có danh sách khách và Drive ID nằm trong Drive của phòng).
