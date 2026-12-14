@@ -105,11 +105,18 @@ p{margin:0}
 .logo{--lh:26px;display:block;height:var(--lh);width:calc(var(--lh) * 756 / 173);flex:none;fill:var(--brand)}
 .tb .logo{--lh:20px}
 .boot-logo{--lh:34px;margin-bottom:12px}
-.tb-tabs{display:flex;align-items:center;gap:4px;height:100%}
-.tab{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:clamp(54px,6.6vw,100px);height:46px;border-radius:10px;color:var(--ink-3);--hole:var(--surface)}
-.tab:hover{background:var(--hover);text-decoration:none}
-.tab.on{background:var(--action-soft);color:var(--action);--hole:var(--action-soft)}
-.tab-n{position:absolute;top:2px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--badge);color:#fff;font:700 12px/19px var(--f);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+/* tab trang kiểu Facebook trên web: icon viền mảnh màu xám, cách đều; trang đang mở là icon xanh tô đặc và gạch chân xanh sát đáy thanh.
+   Nền xám khi rê chuột nằm ở ::before vì ::after đã dùng cho nhãn tên trang (.tip-b). */
+.tb-tabs{display:flex;align-items:stretch;gap:4px;height:100%}
+.tab{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:clamp(54px,6.6vw,112px);height:100%;color:var(--ink-3);--hole:var(--surface)}
+.tab::before{content:"";position:absolute;inset:5px 0;border-radius:8px}
+.tab:hover{text-decoration:none}
+.tab:not(.on):hover::before{background:var(--hover)}
+.tab svg{position:relative}
+.tab:not(.on) svg{stroke-width:1.7}
+.tab.on{color:var(--action);box-shadow:inset 0 -3px 0 var(--action)}
+.tab:focus-visible{outline-offset:-3px;border-radius:8px}
+.tab-n{position:absolute;top:6px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--badge);color:#fff;font:700 12px/19px var(--f);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface);pointer-events:none}
 .tb-r{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .rbtn{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer;--hole:var(--tint)}
 .rbtn:hover{background:var(--tint-2);text-decoration:none}
@@ -670,10 +677,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .mini td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .revs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
 .revs li{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stepper{display:flex;align-items:center;height:44px;border:1.5px solid var(--field);border-radius:8px;overflow:hidden;background:var(--surface)}
-.stepper button{width:40px;height:100%;border:0;background:var(--tint);cursor:pointer;font-size:18px;font-weight:700;color:var(--ink)}
-.stepper button:hover{background:var(--rule)}
-.stepper span{flex:1;text-align:center;font:600 15px var(--f-code);color:var(--ink)}
 .out{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .out code{flex:1 1 220px;min-width:0;font:600 14.5px var(--f-code);padding:11px 13px;border-radius:8px;background:var(--tint);overflow-wrap:anywhere;color:var(--ink)}
 
@@ -713,7 +716,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .rules ol{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:88ch}
 
 /* naming */
-.nm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;align-items:start}
 .codebox{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
 .codebox > div{display:flex;flex-direction:column;align-items:center;gap:6px}
 .codebox .fixed{height:46px;display:flex;align-items:center;padding:0 16px;border-radius:8px;background:var(--action-soft);color:var(--action);font:700 16px var(--f-code)}
@@ -721,8 +723,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .codebox small{font-size:13px;color:var(--ink-2)}
 .names{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:260px;overflow:auto;font:500 14px var(--f-code)}
 .names li{padding:6px 10px;border-radius:7px;background:var(--tint)}
-.folders{columns:2;list-style:none;margin:0;padding:0;font:500 14px var(--f-code)}
-.folders li{padding:3px 0}
 
 /* pattern: sectioned form (numbered groups, required by default, optional marked) */
 .fs{position:relative;padding:0 0 28px 54px}
@@ -1030,45 +1030,10 @@ a.lg-pn:hover{color:var(--action)}
 .cl-add .inp{width:auto;flex:1 1 160px}
 .cl-add .inp.code{flex:0 0 96px}
 .cl-bulk{display:flex;flex-direction:column;gap:10px;padding:12px 22px 0}
-.cl-models{display:flex;flex-direction:column;gap:10px;padding:18px 22px 20px;border-top:1px solid var(--rule);margin-top:16px}
-.cl-models h3{font-size:15px}
-.cl-models .cl-add{padding:0}
-.mc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.mc-list li{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 11px;border-radius:9px;background:var(--tint);font-size:14px}
-/* trang Đặt tên file */
-.nm-job-pick{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:16px 24px;align-items:start}
-.nm-job-pick .field .inp{margin-top:8px}
-.nm-job-info{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:26px}
+/* đường dẫn folder trong khung Folder của dự án */
 .nm-path{display:flex;flex-direction:column;gap:2px;min-width:0}
 .nm-path .code{font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
-.nm-rail{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
-.nm-f{flex:none;height:40px;padding:0 13px;border:1.5px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;cursor:pointer}
-.nm-f .code{font-size:14px}
-.nm-f:hover{border-color:var(--field-hover);color:var(--ink)}
-.nm-f[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
-.nm-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-@media (min-width:1001px){.nm-grid2 > section:last-child{position:sticky;top:calc(var(--headh) + 16px)}}
-.nm-fmt{display:flex;flex-direction:column;gap:6px}
-.nm-fmt code{font:600 14px var(--f-code);padding:10px 12px;border-radius:8px;background:var(--action-soft);color:var(--action);overflow-wrap:anywhere}
-.nm-chips{display:flex;flex-wrap:wrap;gap:6px}
-.nm-chip{display:flex;align-items:baseline;gap:6px;min-height:36px;padding:6px 11px;border:1.5px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
-.nm-chip small{font-size:12.5px;color:var(--ink-2)}
-.nm-chip[aria-pressed="true"]{border-color:var(--action);background:var(--action-soft)}
-.nm-out{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:auto}
-.nm-out li{display:flex;align-items:center;gap:8px;min-width:0}
-.nm-out code{flex:1 1 auto;min-width:0;padding:7px 10px;border-radius:8px;background:var(--tint);font:600 13.5px var(--f-code);color:var(--ink);overflow-wrap:anywhere}
-.nm-out.dirs code{font-weight:500}
-.nm-chk{min-height:96px;height:auto;padding:10px 12px;font:500 14px var(--f-code);resize:vertical}
-.nm-res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
-.nm-res li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;background:var(--subtle)}
-.nm-res li.ok svg{color:var(--ok)}
-.nm-res li.bad{background:var(--bad-soft)}
-.nm-res li.bad svg{color:var(--bad)}
-.nm-res li > div{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px}
-.nm-res code{font:600 13.5px var(--f-code);overflow-wrap:anywhere}
-.nm-rules ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:90ch}
 .sb-folder{display:block;margin-top:4px}
-@media (max-width:900px){.nm-grid2,.nm-job-pick{grid-template-columns:minmax(0,1fr)}.nm-job-info{padding-top:0}}
 /* Job ID từ Job Register trong form, khối Job Register */
 .jid-src .seg{align-self:flex-start;margin-bottom:6px}
 .jid-src > .sel, .jid-src > .inp{margin-top:6px}
@@ -1388,11 +1353,8 @@ const KINDS = [
   {id:'other', name:'Khác', code:''},
 ];
 function kindSelOf(k){ return k === 'Content ads' ? 'ads' : k === 'TVC khóa học' ? 'course' : 'other'; }
-/* Folder, Job ID và tên file theo docs/naming-convention.md (bản đầy đủ nằm trong Drive của phòng). */
+/* Folder và Job ID theo docs/naming-convention.md (bản đầy đủ nằm trong Drive của phòng). */
 const FOLDERS = ['01_Brief','02_Treatment','03_Board','04_Asset','04B_Shoot','05_Gen','06_Comp','07_Edit','08_QC','09_Finish','10_Giao','99_Admin'];
-/* Model code trong tên file 05_Gen. Model mới phải được thêm (Cài đặt) trước khi dùng, không tự đặt code. */
-const MODELS = {GPTI: 'GPT Image 2.5', SDR5: 'Seedream 5.0 Pro', NB2: 'Nano Banana 2.1', SD25: 'Seedance 2.5'};
-function modelList(D){ const m = Object.assign({}, MODELS), c = (D && D.cfg && D.cfg.models) || {}; Object.keys(c).forEach(k => { if(c[k]) m[k] = c[k]; }); return m; }
 const JOB_RE = /^\d{4}_[A-Z0-9]{2,5}_[A-Za-z0-9-]+$/;
 const INT_CODE = 'MX';
 const unaccent = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
@@ -2541,7 +2503,7 @@ function teamText(D, p){
 function parseHash(){
   const hsh = (location.hash || '').replace(/^#/, '');
   if(hsh.indexOf('job-') === 0) return {view:'job', id: hsh.slice(4)};
-  if(['du-an','qc','credit','dat-ten','cai-dat','lich','nhat-ky','noi-bo','khach','so-job'].indexOf(hsh) >= 0) return {view: hsh};
+  if(['du-an','qc','credit','cai-dat','lich','nhat-ky','noi-bo','khach','so-job'].indexOf(hsh) >= 0) return {view: hsh};
   return {view:'lich'};
 }
 function useRoute(){
@@ -2777,7 +2739,7 @@ function TopBar({D, route, me}){
   const inNew = me && can(me, 'take') ? Object.keys(S.intake || {}).filter(k => S.intake[k] && S.intake[k].status === 'new').length : 0;
   const mine = me ? uniqSteps(D.qcPending.filter(q => q.reviewer === me)).length : 0;
   const badge = {qc: [mine, 'Chờ bạn duyệt'], 'noi-bo': [inNew, 'Yêu cầu nội bộ chờ nhận'], khach: [khN, 'Khách cần nhắc, tiền quá hạn'], 'du-an': [D.myNew.length, 'Dự án mới giao cho bạn']};
-  const act = route.view === 'job' || route.view === 'dat-ten' ? 'du-an' : route.view;
+  const act = route.view === 'job' ? 'du-an' : route.view;
   const s = me && D.staffMap[me];
   const ready = S.phase === 'ready';
   const showBell = known && !req && ready;
@@ -2802,7 +2764,7 @@ function TopBar({D, route, me}){
   const logo = html`<a class="tb-logo" href="#lich" aria-label="MagentX Production, về Lịch tháng"><${Logo}/></a>`;
   if(wide) return html`<header class="tb">
     <div class="tb-l">${logo}</div>
-    <nav class="tb-tabs" aria-label="Các trang">${list.map(k => html`<a key=${k} href=${'#'+k} class=${'tab tip-b'+(act === k ? ' on' : '')} data-tip=${NAV_LABEL[k]} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${24}/>${cnt(num(k))}</a>`)}</nav>
+    <nav class="tb-tabs" aria-label="Các trang">${list.map(k => html`<a key=${k} href=${'#'+k} class=${'tab tip-b'+(act === k ? ' on' : '')} data-tip=${NAV_LABEL[k]} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${26}/>${cnt(num(k))}</a>`)}</nav>
     <div class="tb-r">
       ${newBtn}
       ${showBell ? html`<${NotifBell} D=${D} me=${me}/>` : null}
@@ -3410,7 +3372,7 @@ function StepBody({p, st, D, me}){
 
   const prev = st.prev;
   return html`<div class="sbody">
-    <div class="sb-head"><p class="meta">${st.def.out}${st.def.folder ? html`<span class="sb-folder">Lưu trong <span class="code">${st.def.folder}</span>. <a href="#dat-ten" onClick=${e => { e.preventDefault(); goNaming(p.id, st.def.folder); }}>Đặt tên file</a></span>` : null}</p>${w ? html`<button type="button" class="btn xs" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'check' : 'edit'} s=${14}/>${editing ? 'Xong' : 'Sửa bước'}</button>` : null}</div>
+    <div class="sb-head"><p class="meta">${st.def.out}${st.def.folder ? html`<span class="sb-folder">Lưu trong <span class="code">${st.def.folder}</span>.</span>` : null}</p>${w ? html`<button type="button" class="btn xs" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'check' : 'edit'} s=${14}/>${editing ? 'Xong' : 'Sửa bước'}</button>` : null}</div>
     ${editing ? html`<${StepEditor} p=${p} st=${st} D=${D}/>` : null}
     ${submitBar}
     ${card}
@@ -3683,18 +3645,17 @@ function RevCard({p, me}){
 }
 function NamingCard({p, D}){
   const path = drivePath(D, p);
-  if(!p.jobOk) return html`<section class="panel" aria-label="Folder và tên file"><h3>Folder và tên file</h3>
+  if(!p.jobOk) return html`<section class="panel" aria-label="Folder trên Drive"><h3>Folder trên Drive</h3>
     <p class="meta">${p.code ? html`Mã <span class="code">${p.code}</span> là mã cũ, chưa theo Job Register (YYMM_CLIENTCODE_Project-Name).` : 'Dự án chưa có Job ID.'}</p>
     ${canW() ? html`<div><button type="button" class="btn sm" onClick=${() => openModal({type:'project', pid: p.id})}><${Ic} n="edit" s=${16}/>${p.code ? 'Sửa Job ID' : 'Đặt Job ID'}</button></div>` : null}</section>`;
-  return html`<section class="panel" aria-label="Folder và tên file">
-    <h3>Folder và tên file</h3>
+  return html`<section class="panel" aria-label="Folder trên Drive">
+    <h3>Folder trên Drive</h3>
     <${RegBox} p=${p} D=${D}/>
-    <div class="nm-path"><span class="meta">Folder trên Drive</span><span class="code">${path}</span></div>
+    <div class="nm-path"><span class="meta">Đường dẫn</span><span class="code">${path}</span></div>
     <div class="acts">
       ${safeUrl(p.folder) ? html`<a class="btn xs" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder" s=${14}/>Mở folder</a>` : html`<span class="meta">Chưa có link folder. Tạo bằng menu MagentX trong Job Register rồi dán link vào thông tin dự án.</span>`}
       ${D.cfg.registerUrl ? html`<a class="btn xs" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${14}/>Job Register</a>` : null}
     </div>
-    <div><button type="button" class="btn sm" onClick=${() => goNaming(p.id, p.cur && p.cur.def ? p.cur.def.folder : '')}><${Ic} n="copy" s=${16}/>Đặt tên file cho job này</button></div>
   </section>`;
 }
 function NoteCard({p}){
@@ -3967,209 +3928,6 @@ function AccountForm({D, aid}){
   <//>`;
 }
 
-/* ---------- naming view ---------- */
-/* Quy tắc tên file theo từng folder (docs/naming-convention.md, mục 4). */
-const NM_BAN = ['final', 'final2', 'new', 'sua', 'latest', 'copy'];
-const NM_KIND = {KF: 'Keyframe, frame đầu', EF: 'Frame cuối', VID: 'Video', PLT: 'Plate nền'};
-const NM_ATYPE = {CHR: 'Nhân vật', LOC: 'Bối cảnh', PRD: 'Sản phẩm', PRP: 'Đạo cụ'};
-const NM_SUF = {UPS: 'Upscale', RF: 'Reframe', EXT: 'Extend', FIX: 'Sửa cục bộ'};
-const NM_RATIO = ['16x9', '9x16', '1x1', '4x5'];
-const NM_LANG = ['VN', 'EN'];
-const NM_J = '\\d{4}_[A-Z0-9]{2,5}_[A-Za-z0-9-]+', NM_W = '[A-Za-z0-9-]+', NM_X = '\\.[a-z0-9]+$';
-const NM_STAGES = {
-  '01_Brief': {cap: 'Brief', fmt: 'YYMMDD_[Loại]_[Nguồn]', ext: 'pdf', exts: ['pdf', 'md', 'docx', 'png', 'mp4'], re: [new RegExp('^\\d{6}_'+NM_W+'(_'+NM_W+')?'+NM_X)], note: 'Ngày ở đầu để xếp theo thời gian. Nguồn có thể bỏ trống.'},
-  '02_Treatment': {cap: 'Treatment', fmt: '[JobID]_[Loại]_v[NN]', ext: 'pdf', exts: ['pdf', 'docx', 'pptx', 'key'], job: true, re: [new RegExp('^'+NM_J+'_'+NM_W+'_v\\d{2}'+NM_X)], note: 'Gửi ra ngoài nên bắt buộc có Job ID đầy đủ.'},
-  '03_Board': {cap: 'Board', fmt: '[ShotID]_BRD_v[NN], animatic: [JobID]_Animatic_v[NN]', ext: 'png', exts: ['png', 'jpg', 'pdf', 'mp4'], re: [/^(EP\d{2}_)?SH\d{3}_BRD_v\d{2}\.[a-z0-9]+$/, new RegExp('^'+NM_J+'_Animatic_v\\d{2}'+NM_X)], note: 'Frame board không cần Job ID. Animatic gửi khách nên có Job ID.'},
-  '04_Asset': {cap: 'Asset', fmt: '[Type]_[Tên]_[Góc]_v[NN]', ext: 'png', exts: ['png', 'jpg', 'psd', 'mp4'], re: [new RegExp('^(CHR|LOC|PRD|PRP)_'+NM_W+'_'+NM_W+'_v\\d{2}'+NM_X)], note: 'Asset dùng chung nhiều job của một khách để trong _BRAND_ASSETS của khách.'},
-  '04B_Shoot': {cap: 'Shoot', fmt: 'Giữ nguyên tên file camera, xếp theo DAYxx/CAM-x/', ext: '', exts: [], re: null, note: 'Không bao giờ đổi tên file camera gốc.'},
-  '05_Gen': {cap: 'Gen', fmt: '[EPxx_][ShotID]_[Kind]_[Model]_v[NN]_t[NN][_Suffix]', ext: 'mp4', exts: ['mp4', 'png', 'jpg', 'webp'], re: [/^(EP\d{2}_)?SH\d{3}_(KF|EF|VID|PLT)_[A-Z0-9]+_v\d{2}_t\d{2}(_(UPS|RF|EXT|FIX))*\.[a-z0-9]+$/, /^(EP\d{2}_)?SH\d{3}_(KF|EF|VID|PLT)_[A-Z0-9]+_v\d{2}\.(txt|json)$/], note: 'Version là mỗi lần đổi input, mỗi lần chỉ đổi 1 biến. Take là các lần gen từ cùng input. Take được duyệt copy vào _SELECTS, giữ nguyên tên.'},
-  '06_Comp': {cap: 'Comp', fmt: '[ShotID]_COMP_v[NN]', ext: 'aep', exts: ['aep', 'mov', 'nk', 'mp4'], re: [/^(EP\d{2}_)?SH\d{3}_COMP_v\d{2}\.[a-z0-9]+$/], note: 'Project và file render dùng chung tên, khác đuôi.'},
-  '07_Edit': {cap: 'Edit', fmt: '[JobID]_[Deliverable]_EDIT_v[NN]', ext: 'prproj', exts: ['prproj', 'mp4', 'mov', 'drp'], job: true, re: [new RegExp('^'+NM_J+'_'+NM_W+'_EDIT_v\\d{2}'+NM_X)], note: 'EDIT_v là version nội bộ, tách riêng với số round gửi khách.'},
-  '08_QC': {cap: 'QC', fmt: '[JobID]_[Deliverable]_R[N]', ext: 'mp4', exts: ['mp4', 'mov'], job: true, re: [new RegExp('^'+NM_J+'_'+NM_W+'_R\\d+'+NM_X)], note: 'R là round gửi khách: R1, R2… Vượt số vòng sửa trong HĐ là căn cứ tính phí thêm.'},
-  '09_Finish': {cap: 'Finish', fmt: '[JobID]_[Deliverable]_MASTER_v[NN]', ext: 'mov', exts: ['mov', 'mxf', 'wav'], job: true, re: [new RegExp('^'+NM_J+'_'+NM_W+'_MASTER_v\\d{2}'+NM_X)], note: 'Master đã grade và mix theo spec.'},
-  '10_Giao': {cap: 'Giao', fmt: '[JobID]_[Deliverable]_[Thời lượng]_[Tỉ lệ]_[Ngôn ngữ]', ext: 'mp4', exts: ['mp4', 'mov'], job: true, re: [new RegExp('^'+NM_J+'_'+NM_W+'_\\d+s_\\d+x\\d+_[A-Z]{2}(_v\\d{2})?'+NM_X)], note: 'Không có chữ final. Giao lại sau khi sửa thì thêm _v02 vào cuối.'},
-  '99_Admin': {cap: 'Admin', fmt: 'YYMMDD_[Loại]_[Đối tác]_v[NN]', ext: 'pdf', exts: ['pdf', 'docx', 'xlsx'], re: [new RegExp('^\\d{6}_'+NM_W+'_'+NM_W+'(_v\\d{2}|_Signed)?'+NM_X)], note: 'Báo giá, HĐ, PO, invoice. Bản đã ký thêm _Signed.'},
-};
-const nmWord = v => unaccent(v).trim().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-|-$/g, '');
-const nmV = n => 'v'+pad(Math.max(1, Math.min(99, +n || 1)));
-const nmShots = (start, n) => { const a = []; for(let i = 0; i < Math.max(1, Math.min(60, +n || 1)); i++) a.push('SH'+pad3(Math.max(0, +start || 0) + i * 10)); return a; };
-const yymmdd = d => String(d || '').slice(2, 4)+String(d || '').slice(5, 7)+String(d || '').slice(8, 10);
-/* Kiểm một tên file theo folder: lỗi chung (ký tự, chữ cấm), cấu trúc, model code, Job ID */
-function nmCheck(name, f, job, models){
-  const n = String(name || '').trim(); if(!n) return null;
-  const st = NM_STAGES[f], errs = [], warns = [];
-  if(f === '04B_Shoot') return {n, ok: true, errs, warns: ['04B_Shoot giữ nguyên tên file camera, không kiểm.']};
-  if(/\s/.test(n)) errs.push('có khoảng trắng');
-  if(/[^\x00-\x7F]/.test(n)) errs.push('có dấu tiếng Việt hoặc ký tự đặc biệt');
-  const parts = n.split('.');
-  if(parts.length < 2) errs.push('thiếu đuôi file');
-  if(parts.length > 2) errs.push('có dấu chấm ngoài phần đuôi file');
-  const stem = parts[0];
-  if(/[^A-Za-z0-9_-]/.test(stem.replace(/[^\x00-\x7F]|\s/g, ''))) errs.push('chỉ được dùng chữ không dấu, số, _ và -');
-  const toks = stem.toLowerCase().split(/[_-]/);
-  const ban = toks.filter(t => NM_BAN.indexOf(t) >= 0);
-  if(ban.length) errs.push('có chữ cấm: '+ban.join(', '));
-  if(toks.indexOf('fix') >= 0 && !(f === '05_Gen' && /_FIX(_|\.)/.test(n))) errs.push('"fix" chỉ dùng làm hậu tố _FIX ở 05_Gen');
-  if(!errs.length && st.re && !st.re.some(r => r.test(n))){
-    errs.push('sai cấu trúc '+st.fmt);
-    if(/(^|_)SH\d{1,2}(_|\.)|_[vtR]\d(_|\.)|(^|_)EP\d(_|\.)/.test(n) && !/_R\d+\./.test(n)) warns.push('Số cần đệm 0: SH010, v01, t01, EP03.');
-    const other = FOLDERS.filter(k => k !== f && NM_STAGES[k] && NM_STAGES[k].re && NM_STAGES[k].re.some(r => r.test(n)));
-    if(other.length) warns.push('Tên này khớp quy tắc của '+other.join(', ')+'. Kiểm tra lại folder.');
-  }
-  if(f === '05_Gen'){ const m = /_(KF|EF|VID|PLT)_([A-Z0-9]+)_v\d{2}/.exec(n); if(m && !models[m[2]]) errs.push('model code '+m[2]+' chưa có trong bảng'); }
-  if(job && st.job && !errs.length && n.indexOf(job+'_') !== 0) warns.push('Job ID khác job đang chọn ('+job+').');
-  if(job && f === '03_Board' && /_Animatic_/.test(n) && n.indexOf(job+'_') !== 0) warns.push('Job ID khác job đang chọn ('+job+').');
-  return {n, ok: !errs.length, errs, warns};
-}
-/* Dựng tên theo folder và các ô đang điền */
-function nmBuild(f, v, job, rev, client){
-  const J = job || 'YYMM_CODE_Project', st = NM_STAGES[f], ext = '.'+(v.ext && st.exts.indexOf(v.ext) >= 0 ? v.ext : st.ext);
-  const deliv = v.deliv === '_' ? (nmWord(v.delivOther) || 'Deliverable') : v.deliv;
-  const out = {names: [], side: [], dirs: [], warn: []};
-  if(f === '01_Brief') out.names.push([yymmdd(v.date), nmWord(v.kind) || 'Brief', nmWord(v.src)].filter(Boolean).join('_')+ext);
-  if(f === '02_Treatment') out.names.push(J+'_'+(nmWord(v.tkind) || 'Treatment')+'_'+nmV(v.ver)+ext);
-  if(f === '03_Board'){
-    if(v.anim) out.names.push(J+'_Animatic_'+nmV(v.ver)+(v.ext === 'mp4' || !v.ext ? '.mp4' : ext));
-    else nmShots(v.shot, v.n).forEach(sh => out.names.push((v.ep ? 'EP'+pad(v.ep)+'_' : '')+sh+'_BRD_'+nmV(v.ver)+ext));
-  }
-  if(f === '04_Asset') out.names.push(v.atype+'_'+(nmWord(v.aname) || 'Ten')+'_'+(nmWord(v.angle) || 'Sheet')+'_'+nmV(v.ver)+ext);
-  if(f === '04B_Shoot'){ for(let d = 1; d <= Math.max(1, Math.min(9, +v.days || 1)); d++) (v.cams || 'A').split('').forEach(c => out.dirs.push('04B_Shoot/DAY'+pad(d)+'/CAM-'+c+'/')); }
-  if(f === '05_Gen'){
-    const gext = v.ext && st.exts.indexOf(v.ext) >= 0 ? '.'+v.ext : (v.gk === 'VID' ? '.mp4' : '.png');
-    const suf = v.suf.map(x => '_'+x).join('');
-    nmShots(v.shot, v.n).forEach(sh => {
-      const base = (v.ep ? 'EP'+pad(v.ep)+'_' : '')+sh+'_'+v.gk+'_'+v.model+'_'+nmV(v.ver);
-      for(let t = 1; t <= Math.max(1, Math.min(20, +v.takes || 1)); t++) out.names.push(base+'_t'+pad(t)+suf+gext);
-      out.side.push(base+'.txt');
-      out.dirs.push('05_Gen/'+sh+'/');
-    });
-  }
-  if(f === '06_Comp') nmShots(v.shot, v.n).forEach(sh => out.names.push((v.ep ? 'EP'+pad(v.ep)+'_' : '')+sh+'_COMP_'+nmV(v.ver)+ext));
-  if(f === '07_Edit') out.names.push(J+'_'+deliv+'_EDIT_'+nmV(v.ver)+ext);
-  if(f === '08_QC'){
-    out.names.push(J+'_'+deliv+'_R'+Math.max(1, +v.r || 1)+ext);
-    if(rev !== null && rev !== undefined && v.r > rev) out.warn.push('HĐ có '+rev+' vòng sửa. R'+v.r+' vượt số vòng đã ký, là căn cứ tính phí thêm.');
-  }
-  if(f === '09_Finish') out.names.push(J+'_'+deliv+'_MASTER_'+nmV(v.ver)+ext);
-  if(f === '10_Giao'){
-    const dur = (String(v.dur).replace(/\D/g, '') || '30')+'s';
-    (v.ratios.length ? v.ratios : ['16x9']).forEach(r => (v.langs.length ? v.langs : ['VN']).forEach(l => out.names.push(J+'_'+deliv+'_'+dur+'_'+r+'_'+l+(v.redo > 1 ? '_'+nmV(v.redo) : '')+ext)));
-  }
-  if(f === '99_Admin') out.names.push(yymmdd(v.date)+'_'+(nmWord(v.akind) || 'Quote')+'_'+(nmWord(v.partner) || nmWord(client) || 'DoiTac')+(v.signed ? '_Signed' : '_'+nmV(v.ver))+ext);
-  if(st.job && !job) out.warn.push('Chọn job để có Job ID thật trong tên file.');
-  return out;
-}
-function NmStepper({value, onChange, fmt, label, min}){
-  const lo = min === undefined ? 1 : min;
-  return html`<div class="stepper"><button type="button" aria-label=${'Giảm '+label} onClick=${() => onChange(Math.max(lo, value - 1))}>−</button><span>${fmt ? fmt(value) : value}</span><button type="button" aria-label=${'Tăng '+label} onClick=${() => onChange(value + 1)}>+</button></div>`;
-}
-function NmChips({opts, value, multi, onChange, label}){
-  const keys = Array.isArray(opts) ? opts : Object.keys(opts);
-  const on = k => multi ? value.indexOf(k) >= 0 : value === k;
-  const tog = k => onChange(multi ? (on(k) ? value.filter(x => x !== k) : value.concat([k])) : k);
-  return html`<div class="nm-chips" role="group" aria-label=${label}>${keys.map(k => html`<button key=${k} type="button" class="nm-chip" aria-pressed=${on(k)} title=${Array.isArray(opts) ? '' : opts[k]} onClick=${() => tog(k)}><span class="code">${k}</span>${Array.isArray(opts) ? null : html`<small>${opts[k]}</small>`}</button>`)}</div>`;
-}
-function goNaming(pid, f){ S.nm = {pid: pid || '', f: f || ''}; location.hash = 'dat-ten'; }
-function NamingView({D}){
-  const pre = S.nm || {}; S.nm = null;
-  const jobs = D.projects.filter(p => p.code).sort((a, b) => b.code.localeCompare(a.code));
-  const [pid, setPid] = useState(pre.pid || (jobs.find(p => p.jobOk && !p.closed) || {}).id || '');
-  const [free, setFree] = useState('');
-  const [f, setF] = useState(pre.f && NM_STAGES[pre.f] ? pre.f : '05_Gen');
-  const [v, setV] = useState({date: D.t, kind: 'Brief', src: '', tkind: 'Treatment', ver: 1, shot: 10, n: 1, ep: 0, gk: 'VID', model: 'SD25', takes: 3, suf: [], ext: '', atype: 'CHR', aname: '', angle: 'Sheet', deliv: 'Main', delivOther: '', r: 1, dur: '30', ratios: ['16x9'], langs: ['VN'], redo: 1, akind: 'Quote', partner: '', signed: false, days: 1, cams: 'A', anim: false});
-  const [chk, setChk] = useState('');
-  const up = o => setV(x => Object.assign({}, x, o));
-  const p = pid ? D.pmap[pid] : null;
-  const jobRaw = p ? p.code : free.trim();
-  const job = JOB_RE.test(jobRaw) ? jobRaw : '';
-  const pj = parseJob(job);
-  const models = modelList(D);
-  const st = NM_STAGES[f];
-  const path = job ? (p ? drivePath(D, p) : 'MAGENTX_PRODUCTION/'+(pj.cc === INT_CODE ? '02_INTERNAL' : '01_CLIENTS/'+clientFolder(D, pj.cc))+'/'+job+'/') : '';
-  const client = pj && pj.cc !== INT_CODE ? clientFolder(D, pj.cc, p && p.client) : 'MagentX';
-  const res = nmBuild(f, v, job, p && p.revAllowed !== null && p.revAllowed !== undefined ? p.revAllowed : null, client);
-  const all = res.names.concat(res.side);
-  const checks = chk.split(/\r?\n/).map(x => nmCheck(x, f, job, models)).filter(Boolean);
-  const bad = checks.filter(x => !x.ok).length;
-  const field = (lab, body, hint) => html`<div class="field"><span class="lab">${lab}</span>${body}${hint ? html`<span class="hint">${hint}</span>` : null}</div>`;
-  const ver = lab => field(lab || 'Version', html`<${NmStepper} value=${v.ver} label="version" fmt=${nmV} onChange=${x => up({ver: x})}/>`);
-  const shots = () => html`<div class="grid3">
-      ${field('Shot đầu', html`<input class="inp code" inputmode="numeric" value=${'SH'+pad3(v.shot)} aria-label="Shot đầu" onInput=${e => up({shot: Math.min(999, toInt(e.target.value) || 0)})}/>`)}
-      ${field('Số shot', html`<input class="inp" inputmode="numeric" value=${v.n} aria-label="Số shot" onInput=${e => up({n: Math.max(1, Math.min(60, toInt(e.target.value) || 1))})}/>`)}
-      ${field('Tập (series)', html`<input class="inp code" inputmode="numeric" value=${v.ep ? 'EP'+pad(v.ep) : ''} placeholder="Không" aria-label="Số tập EP, bỏ trống nếu không phải series" onInput=${e => up({ep: Math.min(99, toInt(e.target.value) || 0)})}/>`)}
-    </div><span class="hint">Shot bước 10 (SH010, SH020). Chèn giữa thì dùng số lẻ, VD SH015. Shot phải có trong shot table.</span>`;
-  const delivField = () => html`${field('Deliverable', html`<${NmChips} opts=${['Main', 'Cutdown', 'Teaser', '_']} value=${v.deliv} label="Deliverable" onChange=${x => up({deliv: x})}/>`)}${v.deliv === '_' ? html`<input class="inp sm" value=${v.delivOther} placeholder="VD EP01, Bumper" aria-label="Tên deliverable khác" onInput=${e => up({delivOther: e.target.value})}/>` : null}`;
-  const extField = () => st.exts.length ? field('Đuôi file', html`<select class="sel sm auto" value=${v.ext && st.exts.indexOf(v.ext) >= 0 ? v.ext : (f === '05_Gen' ? (v.gk === 'VID' ? 'mp4' : 'png') : f === '03_Board' && v.anim ? 'mp4' : st.ext)} aria-label="Đuôi file" onChange=${e => up({ext: e.target.value})}>${st.exts.map(x => html`<option key=${x} value=${x}>.${x}</option>`)}</select>`) : null;
-  const form = {
-    '01_Brief': () => html`<div class="grid2">${field('Ngày', html`<input class="inp" type="date" value=${v.date} aria-label="Ngày" onInput=${e => up({date: e.target.value})}/>`)}${field('Loại', html`<input class="inp" value=${v.kind} list="nm-bk" aria-label="Loại" onInput=${e => up({kind: e.target.value})}/>`)}</div><datalist id="nm-bk"><option value="Brief"/><option value="Meeting-Notes"/><option value="Ref"/><option value="Feedback"/><option value="Spec"/></datalist>${field('Nguồn', html`<input class="inp" value=${v.src} placeholder=${client} aria-label="Nguồn" onInput=${e => up({src: e.target.value})}/>`, 'Ai gửi, VD tên khách. Bỏ trống nếu là ghi chú nội bộ.')}`,
-    '02_Treatment': () => html`<div class="grid2">${field('Loại', html`<input class="inp" value=${v.tkind} list="nm-tk" aria-label="Loại" onInput=${e => up({tkind: e.target.value})}/>`)}${ver()}</div><datalist id="nm-tk"><option value="Treatment"/><option value="Script"/><option value="Moodboard"/><option value="Deck"/></datalist>`,
-    '03_Board': () => html`${field('Loại', html`<${NmChips} opts=${{BRD: 'Frame board theo shot', Animatic: 'Animatic cả phim'}} value=${v.anim ? 'Animatic' : 'BRD'} label="Loại board" onChange=${x => up({anim: x === 'Animatic', ext: ''})}/>`)}${v.anim ? null : shots()}${ver()}`,
-    '04_Asset': () => html`${field('Loại asset', html`<${NmChips} opts=${NM_ATYPE} value=${v.atype} label="Loại asset" onChange=${x => up({atype: x})}/>`)}<div class="grid3">${field('Tên', html`<input class="inp" value=${v.aname} placeholder="VD Lan" aria-label="Tên asset" onInput=${e => up({aname: e.target.value})}/>`)}${field('Góc', html`<input class="inp" value=${v.angle} list="nm-ag" aria-label="Góc" onInput=${e => up({angle: e.target.value})}/>`)}${ver()}</div><datalist id="nm-ag"><option value="Sheet"/><option value="Front"/><option value="34Front"/><option value="Side"/><option value="Wide"/><option value="Close"/></datalist>`,
-    '04B_Shoot': () => html`<div class="grid2">${field('Số ngày quay', html`<input class="inp" inputmode="numeric" value=${v.days} aria-label="Số ngày quay" onInput=${e => up({days: Math.max(1, Math.min(9, toInt(e.target.value) || 1))})}/>`)}${field('Máy quay', html`<input class="inp code" value=${v.cams} aria-label="Ký hiệu máy, VD AB" onInput=${e => up({cams: e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) || 'A'})}/>`, 'Gõ AB nếu có hai máy A và B.')}</div>`,
-    '05_Gen': () => html`${shots()}
-      ${field('Kind', html`<${NmChips} opts=${NM_KIND} value=${v.gk} label="Kind" onChange=${x => up({gk: x, ext: ''})}/>`)}
-      ${field('Model', html`<${NmChips} opts=${models} value=${models[v.model] ? v.model : Object.keys(models)[0]} label="Model" onChange=${x => up({model: x})}/>`)}
-      <div class="grid2">${ver('Version (mỗi lần đổi input)')}${field('Số take', html`<${NmStepper} value=${v.takes} label="số take" fmt=${x => 't01'+(x > 1 ? '–t'+pad(x) : '')} onChange=${x => up({takes: Math.min(20, x)})}/>`)}</div>
-      ${field('File phái sinh', html`<${NmChips} opts=${NM_SUF} value=${v.suf} multi=${true} label="Hậu tố" onChange=${x => up({suf: x})}/>`, 'Hậu tố nối vào cuối theo thứ tự bấm, VD upscale rồi reframe là _UPS_RF.')}`,
-    '06_Comp': () => html`${shots()}${ver()}`,
-    '07_Edit': () => html`${delivField()}${ver('Version EDIT (nội bộ)')}`,
-    '08_QC': () => html`${delivField()}${field('Round gửi khách', html`<${NmStepper} value=${v.r} label="round" fmt=${x => 'R'+x} onChange=${x => up({r: x})}/>`, p && p.revAllowed !== null && p.revAllowed !== undefined ? 'HĐ của job này có '+p.revAllowed+' vòng sửa.' : null)}`,
-    '09_Finish': () => html`${delivField()}${ver()}`,
-    '10_Giao': () => html`${delivField()}<div class="grid2">${field('Thời lượng (giây)', html`<input class="inp" inputmode="numeric" value=${v.dur} aria-label="Thời lượng giây" onInput=${e => up({dur: e.target.value.replace(/\D/g, '').slice(0, 4)})}/>`)}${field('Lần giao', html`<${NmStepper} value=${v.redo} label="lần giao" fmt=${x => x > 1 ? 'Giao lại '+nmV(x) : 'Lần đầu'} onChange=${x => up({redo: x})}/>`)}</div>
-      ${field('Tỉ lệ', html`<${NmChips} opts=${NM_RATIO} value=${v.ratios} multi=${true} label="Tỉ lệ" onChange=${x => up({ratios: x})}/>`)}${field('Ngôn ngữ', html`<${NmChips} opts=${NM_LANG} value=${v.langs} multi=${true} label="Ngôn ngữ" onChange=${x => up({langs: x})}/>`)}`,
-    '99_Admin': () => html`<div class="grid2">${field('Ngày', html`<input class="inp" type="date" value=${v.date} aria-label="Ngày" onInput=${e => up({date: e.target.value})}/>`)}${field('Loại', html`<input class="inp" value=${v.akind} list="nm-ak" aria-label="Loại giấy tờ" onInput=${e => up({akind: e.target.value})}/>`)}</div><datalist id="nm-ak"><option value="Quote"/><option value="Contract"/><option value="PO"/><option value="Invoice"/><option value="Acceptance"/></datalist>
-      <div class="grid2">${field('Đối tác', html`<input class="inp" value=${v.partner} placeholder=${client} aria-label="Đối tác" onInput=${e => up({partner: e.target.value})}/>`)}${v.signed ? field('Bản', html`<span class="jid-fixed code">Signed</span>`) : ver()}</div>
-      <label class="check"><input type="checkbox" checked=${v.signed} onChange=${e => up({signed: e.target.checked})}/>Bản đã ký (thêm _Signed thay cho version)</label>`,
-  };
-  return html`
-    <div class="ph"><div class="ph-t"><h1>Đặt tên file</h1><${Help} label="trang Đặt tên file" text="Chọn job và folder, điền vài ô là ra tên đúng chuẩn. Dán tên file vào ô kiểm tra để soát trước khi đưa vào _SELECTS hay gửi khách."/></div>
-      <div class="acts"><a class="btn sm" href=${p ? '#job-'+p.id : '#du-an'}><${Ic} n="left" s=${16}/>${p ? 'Về dự án' : 'Về trang Dự án'}</a>${D.cfg.registerUrl ? html`<a class="btn sm" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${16}/>Mở Job Register</a>` : null}</div></div>
-    <section class="panel nm-job" aria-label="Job">
-      <div class="nm-job-pick">
-        <div class="field"><label class="lab" for="nm-job">Job</label><select id="nm-job" class="sel" value=${pid} onChange=${e => setPid(e.target.value)}><option value="">Nhập Job ID khác…</option>${jobs.map(x => html`<option key=${x.id} value=${x.id}>${x.code}${x.jobOk ? '' : ' (mã cũ)'}, ${x.name}</option>`)}</select>
-          ${!pid ? html`<input class="inp code" value=${free} placeholder="VD 2611_ACME_Demo-TVC" aria-label="Job ID" onInput=${e => setFree(e.target.value.trim())}/>` : null}</div>
-        <div class="nm-job-info">
-          ${job ? html`<div class="out"><code>${job}</code><${CopyBtn} text=${job} label="Copy Job ID"/></div><div class="nm-path"><span class="meta">Folder trên Drive</span><span class="code">${path}</span></div>`
-            : html`<p class=${jobRaw ? 'warn-t' : 'meta'}>${jobRaw ? (p ? 'Job này còn mã cũ ('+jobRaw+'), chưa theo Job Register. Sửa Job ID trong thông tin dự án.' : 'Job ID cần dạng YYMM_CLIENTCODE_Project-Name.') : 'Chọn job để tên file có Job ID và đường dẫn folder.'}</p>`}
-          <div class="acts">${p && safeUrl(p.folder) ? html`<a class="btn xs" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder" s=${14}/>Mở folder job</a>` : null}${p && !p.jobOk && canW() ? html`<button type="button" class="btn xs" onClick=${() => openModal({type: 'project', pid: p.id})}><${Ic} n="edit" s=${14}/>Sửa Job ID</button>` : null}</div>
-        </div>
-      </div>
-    </section>
-    <nav class="nm-rail" aria-label="Folder trong job">${FOLDERS.map(k => html`<button key=${k} type="button" class="nm-f" aria-pressed=${f === k} onClick=${() => { setF(k); up({ext: ''}); }}><span class="code">${k}</span></button>`)}</nav>
-    ${f === '99_Admin' || NM_STAGES[f] ? html`<div class="nm-grid2">
-      <section class="panel" aria-label=${'Tạo tên cho '+f}>
-        <div class="nm-fmt"><span class="meta">Cấu trúc</span><code>${st.fmt}</code></div>
-        ${form[f]()}
-        ${extField()}
-        <p class="meta">${st.note}</p>
-      </section>
-      <section class="panel" aria-label="Tên file">
-        <div class="panel-h"><h2>${f === '04B_Shoot' ? 'Folder' : 'Tên file'}</h2>${all.length > 1 || res.dirs.length > 1 ? html`<button type="button" class="btn sm" onClick=${() => copyText((res.dirs.length && !all.length ? res.dirs : all).join('\n'))}><${Ic} n="copy" s=${16}/>Copy ${(res.dirs.length && !all.length ? res.dirs : all).length} dòng</button>` : null}</div>
-        ${res.warn.map(x => html`<p key=${x} class="hint warn-t">${x}</p>`)}
-        ${res.names.length ? html`<ul class="nm-out">${res.names.slice(0, 200).map(x => html`<li key=${x}><code>${x}</code><${CopyBtn} text=${x} label=${'Copy '+x}/></li>`)}</ul>` : null}
-        ${res.side.length ? html`<div class="field"><span class="lab">Prompt sidecar (một file mỗi version)</span><ul class="nm-out">${res.side.map(x => html`<li key=${x}><code>${x}</code><${CopyBtn} text=${x} label=${'Copy '+x}/></li>`)}</ul></div>` : null}
-        ${res.dirs.length ? html`<div class="field"><span class="lab">${f === '04B_Shoot' ? 'Xếp file camera vào' : 'Lưu trong'}</span><ul class="nm-out dirs">${res.dirs.map(x => html`<li key=${x}><code>${x}</code></li>`)}</ul>${f === '05_Gen' ? html`<span class="hint">Take được duyệt copy sang <span class="code">05_Gen/_SELECTS/</span>, giữ nguyên tên. Editor chỉ import từ _SELECTS.</span>` : null}</div>` : null}
-        ${!res.dirs.length && f !== '04B_Shoot' ? html`<p class="meta">Lưu trong <span class="code">${f === '04_Asset' ? '04_Asset/ hoặc _BRAND_ASSETS/ của khách' : f+'/'}</span></p>` : null}
-      </section>
-    </div>` : null}
-    <section class="panel" aria-label="Kiểm tra tên file">
-      <div class="panel-h"><div><h2>Kiểm tra tên file</h2><p class="meta">Dán tên file (mỗi dòng một tên) để kiểm theo quy tắc của <span class="code">${f}</span>${job ? ' và Job ID '+job : ''}.</p></div>${checks.length ? html`<span class=${'badge-n'+(bad ? ' bad' : '')}>${bad ? bad+' lỗi' : 'Đạt'}</span>` : null}</div>
-      <textarea class="inp nm-chk" rows="4" value=${chk} placeholder=${'VD\nSH010_VID_SD25_v03_t01.mp4\nSH010 final.mp4'} aria-label="Danh sách tên file cần kiểm" onInput=${e => setChk(e.target.value)}></textarea>
-      ${checks.length ? html`<ul class="nm-res">${checks.slice(0, 300).map((x, i) => html`<li key=${i} class=${x.ok ? 'ok' : 'bad'}><${Ic} n=${x.ok ? 'check' : 'alert'} s=${16}/><div><code>${x.n}</code>${x.errs.length ? html`<span class="bad-t">${x.errs.join('; ')}.</span>` : null}${x.warns.map(w => html`<span key=${w} class="warn-t">${w}</span>`)}</div></li>`)}</ul>` : null}
-    </section>
-    <section class="panel nm-rules" aria-label="Quy tắc chung">
-      <h2>Quy tắc chung</h2>
-      <ul>
-        <li>Chỉ dùng chữ không dấu, số, gạch dưới và gạch ngang: gạch dưới <span class="code">_</span> ngăn các phần, gạch ngang <span class="code">-</span> nối chữ trong một phần. Không khoảng trắng, không dấu chấm ngoài đuôi file.</li>
-        <li>Số luôn đệm 0: <span class="code">SH010</span>, <span class="code">v01</span>, <span class="code">t01</span>, <span class="code">EP03</span>.</li>
-        <li>Không dùng chữ: <span class="code">final</span>, <span class="code">new</span>, <span class="code">fix</span>, <span class="code">sua</span>, <span class="code">latest</span>, <span class="code">copy</span>.</li>
-        <li>Ngày (YYMMDD) chỉ dùng ở 01_Brief và 99_Admin. File gửi ra ngoài công ty bắt buộc có Job ID đầy đủ.</li>
-        <li>Không đổi tên file camera gốc và file đã import vào Premiere/After Effects. Không xoá file: chuyển vào <span class="code">_to_delete/</span> và báo lại.</li>
-        <li>Không tạo folder job bằng tay: dùng menu MagentX trong Job Register. Job ID lấy từ cột A của Job Register.</li>
-      </ul>
-    </section>`;
-}
-
 /* ---------- settings ---------- */
 const BK_COLS = ['staff', 'accounts', 'projects', 'config', 'members'];
 function backupDocs(){
@@ -4414,11 +4172,10 @@ function RegSync({D}){
 }
 function ClientsPanel({D, me}){
   const c = D.cfg, lead = canW() && isLead(D, me);
-  const list = clientList(D), models = modelList(D), custom = c.models || {};
+  const list = clientList(D);
   const used = {}; D.projects.forEach(p => { const j = parseJob(p.code); if(j) used[j.cc] = (used[j.cc] || 0) + 1; });
   const [nc, setNc] = useState({code: '', name: '', note: ''});
   const [bulk, setBulk] = useState(null);
-  const [nm, setNm] = useState({code: '', name: ''});
   const add = () => {
     const k = cleanCC(nc.code);
     if(k.length < 2 || !nc.name.trim()){ toast('Cần client code 2–5 ký tự và tên folder khách.', 'warn'); return; }
@@ -4428,7 +4185,6 @@ function ClientsPanel({D, me}){
   const rows = (bulk || '').split(/\r?\n/).map(l => (l.indexOf('\t') >= 0 ? l.split('\t') : l.split(/\s*,\s*/)).map(x => x.trim()))
     .filter(a => a[0] && a[1] && /^[A-Za-z0-9]{2,5}$/.test(a[0]) && a[0].toUpperCase() !== INT_CODE && a[0].toUpperCase() !== 'CODE');
   const importBulk = () => { if(!rows.length) return; const o = {}; rows.forEach(a => { o[a[0].toUpperCase()] = {name: a[1], note: a[2] || ''}; }); W.config({clients: o}); setBulk(null); toast('Đã cập nhật '+rows.length+' khách'); };
-  const addModel = () => { const k = nm.code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); if(k.length < 2 || !nm.name.trim()){ toast('Cần code 2–6 ký tự và tên model.', 'warn'); return; } if(MODELS[k]){ toast('Code '+k+' đã có.', 'warn'); return; } W.config({models: {[k]: nm.name.trim()}}); setNm({code: '', name: ''}); };
   return html`<section class="panel flush" aria-label="Khách hàng và Job Register">
     <div class="panel-h"><div><h2>Khách hàng và Job Register</h2><p class="meta">Client code dùng trong Job ID. Giữ giống tab Clients của Job Register.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
     <div class=${'reg-conn '+(S.reg.state === 'ok' ? 'ok' : S.reg.state === 'error' ? 'bad' : '')}>
@@ -4465,12 +4221,6 @@ function ClientsPanel({D, me}){
         <textarea class="inp" rows="5" value=${bulk} placeholder=${'Copy các cột Code, Client, Ghi chú trong tab Clients rồi dán vào đây\nVD: ACME\tAcme_Corp\tghi chú'} aria-label="Dán danh sách khách" onInput=${e => setBulk(e.target.value)}></textarea>
         <div class="acts"><button type="button" class="btn sm primary" disabled=${!rows.length} onClick=${importBulk}>Cập nhật ${rows.length || ''} khách</button><span class="meta">${rows.length ? rows.map(a => a[0].toUpperCase()).join(', ') : 'Mỗi dòng một khách. Dòng tiêu đề và mã MX được bỏ qua.'}</span></div>
       </div>` : null}
-    <div class="cl-models">
-      <h3>Model code dùng trong tên file 05_Gen</h3>
-      <ul class="mc-list">${Object.keys(models).map(k => html`<li key=${k}><b class="code">${k}</b><span>${models[k]}</span>${lead && custom[k] && !MODELS[k] ? html`<button type="button" class="icon-btn sm bare" aria-label=${'Xóa model '+k} title="Xóa" onClick=${() => W.config({models: {[k]: null}})}><${Ic} n="trash" s=${14}/></button>` : null}</li>`)}</ul>
-      ${lead ? html`<div class="cl-add"><input class="inp sm code" value=${nm.code} maxlength="6" placeholder="Code" aria-label="Model code mới" onInput=${e => setNm(Object.assign({}, nm, {code: e.target.value.toUpperCase()}))}/><input class="inp sm" value=${nm.name} placeholder="Tên model, VD Kling 3.0" aria-label="Tên model mới" onInput=${e => setNm(Object.assign({}, nm, {name: e.target.value}))} onKeyDown=${e => { if(e.key === 'Enter') addModel(); }}/><button type="button" class="btn sm" onClick=${addModel}><${Ic} n="plus" s=${16}/>Thêm model</button></div>` : null}
-      <p class="meta">Thêm model mới vào đây và vào tài liệu chuẩn trước khi dùng. Không tự đặt code.</p>
-    </div>
   </section>`;
 }
 
@@ -5029,7 +4779,7 @@ function ProjectForm({D, pid, pre}){
                 ${dup ? html`<span class="hint bad-t">Đã có dự án trên bảng dùng Job ID này.</span>` : regOn && !rjIn ? html`<span class="hint warn-t">Chưa thấy Job ID này trong Job Register. Kiểm tra lại, hoặc chọn "Chưa có, tạo mới".</span>` : null}`
               : f.jobIn.trim() ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, VD 2611_ACME_Demo-TVC.</span>`
               : html`<span class="hint">Thêm dòng trong Job Register trước, rồi ${regOn ? 'chọn job ở trên hoặc dán' : 'copy'} Job ID ở cột A vào đây. Bảng tự điền khách, loại job${regOn ? ', PIC, deadline, folder, job gốc' : ''}.${D.cfg.registerUrl ? html` <a href=${D.cfg.registerUrl} target="_blank" rel="noopener">Mở Job Register</a>` : null}</span>`}`
-            : html`<span class="hint">Bảng ghép Job ID theo tên dự án ở mục 4. ${regOn ? 'Khi tạo dự án, bảng thêm dòng này vào Job Register.' : 'Sau khi tạo, copy các ô vào Job Register (thẻ Folder và tên file trong trang dự án).'}</span>`}
+            : html`<span class="hint">Bảng ghép Job ID theo tên dự án ở mục 4. ${regOn ? 'Khi tạo dự án, bảng thêm dòng này vào Job Register.' : 'Sau khi tạo, copy các ô vào Job Register (thẻ Folder trên Drive trong trang dự án).'}</span>`}
         </div>` : null}
         <div class="field"><label class="lab" for="pf-name">Tên dự án</label><input id="pf-name" class="inp" value=${f.name} placeholder="VD: MoMo - Quỹ - VDO2 (couple sống thử)" onInput=${e => { const v = e.target.value; if(!editing && JOB_RE.test(v.trim()) && !pjIn){ setF(x => Object.assign({}, x, {src: 'reg', name: ''})); pasteJob(v.trim()); toast('Đã chuyển Job ID sang ô Job ID. Đặt tên dễ đọc cho dự án.'); } else set('name', v); }}/></div>
         <div class="grid2 al-top">
@@ -5074,7 +4824,7 @@ function ProjectForm({D, pid, pre}){
               ${sibs.length ? html`<span class="hint">Tháng ${f.yymm} đã có: ${sibs.map(c => html`<span key=${c} class="code">${c.slice(baseCode.length) || '(không số)'}</span>`).reduce((a, x, i) => i ? a.concat([', ', x]) : [x], [])}</span>` : useSeq ? html`<span class="hint">Chưa có job cùng tên trong tháng ${f.yymm}, bắt đầu từ -01.</span>` : null}
             </div>` : null}
             <span class="hint">Kick-off là tháng ký quote hoặc confirm job, không lấy tháng giao. Thêm dòng Job Register với đúng ba giá trị này để cột A ra cùng Job ID.${editing && p0.code && p0.code !== code ? html` <span class="warn-t">Folder đã tạo theo Job ID cũ thì chạy Đồng bộ trong Job Register.</span>` : null}</span>
-            ${!editing ? (regOn ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm dòng này vào Job Register khi tạo dự án</label>` : html`<span class="hint">Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ "Folder và tên file" trong trang dự án.</span>`) : null}
+            ${!editing ? (regOn ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm dòng này vào Job Register khi tạo dự án</label>` : html`<span class="hint">Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ "Folder trên Drive" trong trang dự án.</span>`) : null}
             <div><button type="button" class="btn xs" onClick=${() => editing ? setF(x => Object.assign({}, x, {jidMode: 'manual', jidText: code || x.jidText})) : setF(x => Object.assign({}, x, {src: 'reg'}))}><${Ic} n="edit" s=${14}/>${editing ? 'Dán Job ID có sẵn' : 'Đã có Job ID trong Register'}</button></div>
           </div>`
           : html`<div class="field"><label class="lab" for="pf-jid">Job ID</label>
@@ -5948,7 +5698,7 @@ function SoJobView({D, me}){
 
 /* ---------- app ---------- */
 function NoDb(){
-  return html`<div class="empty"><b>Chưa kết nối được database.</b><span>${window.__mxDbError === 'config' ? 'Chưa dán cấu hình Firebase (FIREBASE_CONFIG) vào file index.html.' : 'Kiểm tra kết nối mạng rồi tải lại trang. Nếu vẫn lỗi, báo người quản lý bảng.'}</span><a class="btn" href="#dat-ten">Mở trang Đặt tên file</a></div>`;
+  return html`<div class="empty"><b>Chưa kết nối được database.</b><span>${window.__mxDbError === 'config' ? 'Chưa dán cấu hình Firebase (FIREBASE_CONFIG) vào file index.html.' : 'Kiểm tra kết nối mạng rồi tải lại trang. Nếu vẫn lỗi, báo người quản lý bảng.'}</span></div>`;
 }
 function ModalHost({D, me}){
   const m = S.modal; if(!m) return null;
@@ -5979,7 +5729,7 @@ function App(){
   useEffect(() => { if(route.view !== 'job') window.scrollTo(0, 0); }, [route.view]);
   const req = isReq(me), known = !!me && (me === 'hao' || !!S.staff[me]);
   const pages = known ? pagesOf(me) : [], only = known && bookOnly(me);
-  const okRoute = v => !known || (v === 'job' || v === 'dat-ten' ? pages.indexOf('du-an') >= 0 : pages.indexOf(v) >= 0);
+  const okRoute = v => !known || (v === 'job' ? pages.indexOf('du-an') >= 0 : pages.indexOf(v) >= 0);
   useEffect(() => { if(me && !req && S.phase === 'ready') regLoad(); }, [me, route.view, S.phase]);
   useEffect(() => { if(known && pages.length && !okRoute(route.view)) location.hash = pages[0]; }, [known, pages.join(), route.view]);
   useEffect(() => {
@@ -5996,18 +5746,16 @@ function App(){
     if(old.length){ const prev = (S.pops || []).find(x => x.k === 'sum'); const keys = (prev ? prev.keys : []).concat(old.map(x => x.k)), counts = {}; items.filter(x => keys.indexOf(x.k) >= 0).forEach(x => { counts[x.kind] = (counts[x.kind] || 0) + 1; }); popPush({k: 'sum', kind: 'sum', keys, counts}); }
     now.forEach(x => { popPush({k: x.k, kind: x.kind, text: x.text, go: x.go}); notifyOS(NK[x.kind][1], x.text, x.k, x.go); });
   });
-  const free = route.view === 'dat-ten';
   let view;
-  if(!free && S.phase === 'nodb') view = html`<${NoDb}/>`;
-  else if(!free && S.phase === 'ready' && !me) view = html`<div class="boot"><div class="boot-card"><${Logo} cls="boot-logo"/><b>Đăng nhập để xem bảng</b><span>Chọn tên của bạn và nhập mã PIN 4 số. Phòng ban khác cần đặt việc nội bộ thì tạo tài khoản mới.</span><button type="button" class="btn primary" onClick=${() => openModal({type:'identity'})}><${Ic} n="user" s=${16}/>Đăng nhập</button></div></div>`;
+  if(S.phase === 'nodb') view = html`<${NoDb}/>`;
+  else if(S.phase === 'ready' && !me) view = html`<div class="boot"><div class="boot-card"><${Logo} cls="boot-logo"/><b>Đăng nhập để xem bảng</b><span>Chọn tên của bạn và nhập mã PIN 4 số. Phòng ban khác cần đặt việc nội bộ thì tạo tài khoản mới.</span><button type="button" class="btn primary" onClick=${() => openModal({type:'identity'})}><${Ic} n="user" s=${16}/>Đăng nhập</button></div></div>`;
   else if(known && !pages.length) view = html`<div class="boot"><div class="boot-card"><b>Tài khoản chưa được mở trang nào</b><span>Hỏi Hào cấp quyền ở Cài đặt › Phân quyền.</span></div></div>`;
   else if(only) view = html`<${IntakeView} D=${D} me=${me}/>`;
   else if(known && !okRoute(route.view)) view = html`<div class="boot"><div class="boot-card"><span>Đang chuyển trang…</span></div></div>`;
-  else if(!free && (S.phase === 'boot' || !S.firstData)) view = html`<div class="boot"><div class="boot-card"><b>Đang tải dữ liệu phòng…</b><span>Lịch, dự án và credit Higgsfield.</span></div></div>`;
+  else if(S.phase === 'boot' || !S.firstData) view = html`<div class="boot"><div class="boot-card"><b>Đang tải dữ liệu phòng…</b><span>Lịch, dự án và credit Higgsfield.</span></div></div>`;
   else if(route.view === 'du-an') view = html`<${ProjectsView} D=${D}/>`;
   else if(route.view === 'qc') view = html`<${QCView} D=${D} me=${me}/>`;
   else if(route.view === 'credit') view = html`<${CreditView} D=${D} me=${me}/>`;
-  else if(route.view === 'dat-ten') view = html`<${NamingView} D=${D}/>`;
   else if(route.view === 'cai-dat') view = html`<${SettingsView} D=${D} me=${me}/>`;
   else if(route.view === 'nhat-ky') view = html`<${LogView} D=${D} me=${me}/>`;
   else if(route.view === 'noi-bo') view = html`<${IntakeView} D=${D} me=${me}/>`;

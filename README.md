@@ -48,7 +48,7 @@ Cloudflare Pages (dự án `board`) nối với repo này: đẩy hoặc merge v
 - Khung "Job Register có N job chưa lên bảng" chỉ hiện với tài khoản Hào.
 
 ## Phân quyền từng tài khoản
-- Cài đặt › **Phân quyền từng tài khoản** (chỉ Hào sửa): mỗi tài khoản một dòng, tick để mở hoặc tắt từng trang (Lịch tháng, Dự án, Booking nội bộ, Duyệt QC, Credit, Đặt tên file, Cài đặt, Nhật ký) và từng thao tác (Sửa, làm dự án; Gửi booking; Nhận booking).
+- Cài đặt › **Phân quyền từng tài khoản** (chỉ Hào sửa): mỗi tài khoản một dòng, tick để mở hoặc tắt từng trang (Lịch tháng, Dự án, Booking nội bộ, Duyệt QC, Credit, Khách hàng, Sổ job, Cài đặt, Nhật ký) và từng thao tác (Sửa, làm dự án; Gửi booking; Nhận booking).
 - Cột **Mẫu** đặt nhanh: Làm dự án, Lead, Xem lịch, dự án, Chỉ đặt booking; **Mặc định** bỏ mọi tùy chỉnh. Ô có chấm là khác mặc định.
 - Mặc định: team Production xem mọi trang trừ Nhật ký và được sửa, làm dự án; Lead được nhận booking; phòng ban khác chỉ Booking nội bộ (hoặc thêm Lịch, Dự án với quyền "Xem lịch, dự án").
 - Đổi quyền có hiệu lực ngay trên máy người đó; mở trang bị tắt thì bảng chuyển về trang đầu tiên được phép. Duyệt booking credit, sửa account và số dư, đặt lại mã PIN luôn chỉ Hào. Người duyệt QC và Lead vẫn đặt ở bảng Nhân sự.
@@ -59,7 +59,7 @@ Cloudflare Pages (dự án `board`) nối với repo này: đẩy hoặc merge v
 - **Hào hoặc Hiếu tạo hộ:** Cài đặt › **Người dùng phòng ban khác** › nhập họ tên và bộ phận. Lần đầu đăng nhập họ tự tạo mã PIN. Ở đây cũng sửa tên, bộ phận, khóa tài khoản (bỏ tick Đang dùng), xóa tài khoản chưa gửi yêu cầu nào, và Hào đặt lại mã PIN.
 - **Quyền** (Cài đặt › Người dùng phòng ban khác, cột Quyền):
   - **Đặt booking** (mặc định): chỉ tab Booking nội bộ, thấy yêu cầu của mình.
-  - **Xem lịch, dự án** (VD admin operation): thêm tab Lịch tháng và Dự án, mở được trang từng dự án và thấy mọi booking nội bộ để nắm tình hình, nhưng không sửa, nộp, duyệt hay giao việc; vẫn gửi yêu cầu được. Không thấy Duyệt QC, Credit, Đặt tên file, Cài đặt, Nhật ký.
+  - **Xem lịch, dự án** (VD admin operation): thêm tab Lịch tháng và Dự án, mở được trang từng dự án và thấy mọi booking nội bộ để nắm tình hình, nhưng không sửa, nộp, duyệt hay giao việc; vẫn gửi yêu cầu được. Không thấy Duyệt QC, Credit, Cài đặt, Nhật ký.
 - Tên tài khoản không được trùng. Mã PIN của Hào vẫn vào được mọi tài khoản.
 
 ## Duyệt
@@ -104,9 +104,8 @@ Cloudflare Pages (dự án `board`) nối với repo này: đẩy hoặc merge v
 - **Job ID** dạng `YYMM_CLIENTCODE_Project-Name`, ví dụ `2611_ACME_Demo-TVC`, lấy từ cột A của Job Register. Job nội bộ dùng `MX`. Có PO hoặc báo giá mới thì tạo job mới và chọn **Job gốc**.
 - Dự án cũ giữ mã cũ (dạng `MX-2611-…`); sửa thông tin dự án để dán Job ID từ Job Register khi cần.
 - **Số thứ tự trong tháng:** job lặp lại (VD content ads cho từng người) dùng Project dạng `Loại-Người-NN`: `2611_MX_ContentAds-Kiet-01`, `-02`… Job từ Booking nội bộ tự đặt Project theo loại việc và phần còn lại của tên việc ("Content ads Trâm" thành `ContentAds-Tram`; tên việc chỉ có loại việc thì lấy tên người yêu cầu), và tự lấy số tiếp theo trong tháng (xét cả dự án trên bảng lẫn job trong Job Register khi đã nối). Tạo tay mà trùng Job ID thì bảng tự thêm số. Sang tháng mới YYMM đổi nên số lại bắt đầu từ -01.
-- **Cài đặt › Khách hàng và Job Register**: danh sách client code (giữ giống tab Clients, có nút dán cả bảng), link Job Register, link folder MAGENTX_PRODUCTION, model code cho tên file 05_Gen. Chỉ leader sửa.
+- **Cài đặt › Khách hàng và Job Register**: danh sách client code (giữ giống tab Clients, có nút dán cả bảng), link Job Register, link folder MAGENTX_PRODUCTION. Chỉ leader sửa.
 - Pipeline theo thứ tự folder: 07 Edit → **08 QC** (gửi khách R1, R2…) → **09 Finish** → 10 Giao. Dự án lập lịch theo thứ tự cũ có nút **Đổi lịch hai bước** trong trang dự án.
-- Trang **Đặt tên file**: chọn job và folder (01_Brief … 99_Admin), điền vài ô là ra tên đúng chuẩn, kèm prompt sidecar và folder shot ở 05_Gen, cảnh báo round vượt số vòng sửa trong HĐ ở 08_QC. Ô **Kiểm tra tên file** soát ký tự, chữ cấm, cấu trúc, model code và Job ID.
 
 ## Nhật ký thao tác
 - Đăng nhập là Hào sẽ thấy thêm tab **Nhật ký**. Trang này ghi lại ai làm gì, lúc nào: nộp bản, sửa link, duyệt, yêu cầu sửa, góp ý, ghi chú video, lịch và giao việc, gate, booking và log credit, số credit còn, link gửi khách, nhân sự, cài đặt, đăng nhập, đăng xuất, nhập sai và đổi mã PIN.
