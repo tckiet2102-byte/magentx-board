@@ -1204,6 +1204,42 @@ a.lg-pn:hover{color:var(--action)}
   .kh-log-add{flex-wrap:wrap}.kh-log-add .inp{flex:1 1 100%}
   .kh-empty{margin:14px 16px 16px}
 }
+/* ---------- Sổ job ---------- */
+.sj-stat{cursor:default}
+.sj-stat:hover{background:var(--surface)}
+.sj-stat small{font-size:12.5px;color:var(--ink-3)}
+.sj-by{font-weight:600}
+.sj-sort{display:none}
+.th-b{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.th-b:hover,.th-b.on{color:var(--ink)}
+.tbl th.n .th-b{flex-direction:row-reverse}
+.th-a{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:0}
+.th-b:hover .th-a{opacity:.4}
+.th-a.dn,.th-b:hover .th-a.dn{opacity:1}
+.th-a.up,.th-b:hover .th-a.up{opacity:1;transform:rotate(180deg)}
+.sj-tbl td{vertical-align:middle}
+.sj-tbl .sj-who{max-width:230px}
+.sj-m{margin:-4px -8px;padding:4px 8px;border:0;border-radius:6px;background:none;font:inherit;color:inherit;cursor:pointer}
+.sj-m:hover{background:var(--tint)}
+.sj-tbl td .inp.sm{width:104px;text-align:right}
+.sj-tbl tr.sj-none{cursor:default}
+.sj-tbl tr.sj-none:hover td{background:none}
+.sj-conn{margin-top:0}
+.sj-only{margin:0 22px 18px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.cl-move{grid-column:1 / -1}
+@media (max-width:640px){
+  .sj-f .sel{flex:1 1 42%;min-width:0}
+  .sj-by{display:none}
+  .sj-sort{display:flex;flex:1 1 100%;gap:8px}
+  .sj-sort .sel{flex:1 1 auto;min-width:0}
+  .sj-tbl.job tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
+  .sj-tbl.job td:first-child{grid-column:1 / -1}
+  .sj-tbl.job td[data-l]{flex-direction:column;gap:1px;align-items:flex-start}
+  .sj-tbl.job td[data-l]::before{flex:none;font-size:12.5px}
+  .sj-tbl .sj-who{max-width:none}
+  .sj-m{margin:-4px 0;padding:4px 0}
+  .sj-only{margin:0 16px 16px}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -1457,14 +1493,14 @@ function nameTaken(nm, except){ const f = logFold(nm); const k = Object.keys(S.s
 /* ---------- phân quyền từng tài khoản ----------
    staff.perm = {<khóa>: true|false} ghi đè mặc định; thiếu khóa thì theo loại tài khoản (permDefault).
    Hào luôn toàn quyền. Duyệt booking credit, sửa account và số dư, đặt lại mã PIN luôn chỉ Hào. */
-const PERM_PAGES = [['lich', 'Lịch tháng'], ['du-an', 'Dự án'], ['noi-bo', 'Booking nội bộ'], ['qc', 'Duyệt QC'], ['credit', 'Credit'], ['khach', 'Khách hàng'], ['dat-ten', 'Đặt tên file'], ['cai-dat', 'Cài đặt'], ['nhat-ky', 'Nhật ký']];
+const PERM_PAGES = [['lich', 'Lịch tháng'], ['du-an', 'Dự án'], ['noi-bo', 'Booking nội bộ'], ['qc', 'Duyệt QC'], ['credit', 'Credit'], ['khach', 'Khách hàng'], ['so-job', 'Sổ job'], ['cai-dat', 'Cài đặt'], ['nhat-ky', 'Nhật ký']];
 const PERM_ACTS = [['edit', 'Sửa, làm dự án', 'Tạo và sửa dự án, nộp bản, góp ý, duyệt nếu là người duyệt QC, ghi credit đã dùng'], ['book', 'Gửi booking', 'Gửi yêu cầu việc nội bộ'], ['take', 'Nhận booking', 'Nhận yêu cầu nội bộ, lập dự án và giao người làm']];
 const PERM_LABEL = {}; PERM_PAGES.concat(PERM_ACTS).forEach(x => { PERM_LABEL[x[0]] = x[1]; });
 const PERM_KEYS = PERM_PAGES.concat(PERM_ACTS).map(x => x[0]);
 const PERM_PRESETS = [
-  ['work', 'Làm dự án', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'dat-ten', 'cai-dat', 'edit', 'book']],
-  ['lead', 'Lead', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'dat-ten', 'cai-dat', 'edit', 'book', 'take']],
-  ['ae', 'Account Executive', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'khach', 'dat-ten', 'cai-dat', 'edit', 'book']],
+  ['work', 'Làm dự án', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'cai-dat', 'edit', 'book']],
+  ['lead', 'Lead', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'cai-dat', 'edit', 'book', 'take']],
+  ['ae', 'Account Executive', ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'khach', 'so-job', 'cai-dat', 'edit', 'book']],
   ['view', 'Xem lịch, dự án', ['lich', 'du-an', 'noi-bo', 'book']],
   ['book', 'Chỉ đặt booking', ['noi-bo', 'book']],
 ];
@@ -1472,6 +1508,8 @@ function permDefault(st, key){
   if(key === 'nhat-ky') return false;
   /* Khách hàng (lead, hợp đồng, tiền thu): chỉ Hào và người được tick, VD phòng Account Executive */
   if(key === 'khach') return false;
+  /* Sổ job (bảng tổng mọi job, có tiền job): chỉ Hào và người được tick */
+  if(key === 'so-job') return false;
   if(st.kind === 'req'){ if(key === 'noi-bo' || key === 'book') return true; return st.access === 'view' && (key === 'lich' || key === 'du-an'); }
   if(key === 'take') return !!st.lead;
   return true;
@@ -2503,7 +2541,7 @@ function teamText(D, p){
 function parseHash(){
   const hsh = (location.hash || '').replace(/^#/, '');
   if(hsh.indexOf('job-') === 0) return {view:'job', id: hsh.slice(4)};
-  if(['du-an','qc','credit','dat-ten','cai-dat','lich','nhat-ky','noi-bo','khach'].indexOf(hsh) >= 0) return {view: hsh};
+  if(['du-an','qc','credit','dat-ten','cai-dat','lich','nhat-ky','noi-bo','khach','so-job'].indexOf(hsh) >= 0) return {view: hsh};
   return {view:'lich'};
 }
 function useRoute(){
@@ -2552,7 +2590,7 @@ const ICONS = {
   checkc: 'M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3',
   zap: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
   brief: 'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
-  tag: 'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z M7 7h.01',
+  chart: 'M3 3v18h18 M8 17v-4 M13 17V8 M18 17v-6',
 };
 function Ic({n, s}){ return html`<svg width=${s || 18} height=${s || 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${ICONS[n]}/></svg>`; }
 /* Logo MagentX: path lấy từ logo gốc (tách nét vector), màu theo --brand */
@@ -2688,12 +2726,12 @@ function DateRange({start, end, onChange, labels}){
 /* ---------- khung: thanh bên & thanh trên ---------- */
 /* Từ 1200px: thanh bên luôn hiện (logo, Tạo dự án, Việc đang chờ, các trang theo nhóm, tài khoản).
    Màn hẹp hơn: thanh trên (☰, logo, chuông, Tạo); bấm ☰ thì thanh bên trượt ra đè lên trang. */
-const NAV_LABEL = {lich: 'Lịch tháng', 'du-an': 'Dự án', 'noi-bo': 'Booking nội bộ', qc: 'Duyệt QC', credit: 'Credit', khach: 'Khách hàng', 'dat-ten': 'Đặt tên file', 'nhat-ky': 'Nhật ký', 'cai-dat': 'Cài đặt'};
-const NAV_ICON = {lich: 'cal', 'du-an': 'layers', 'noi-bo': 'inbox', qc: 'checkc', credit: 'zap', khach: 'brief', 'dat-ten': 'tag', 'nhat-ky': 'history', 'cai-dat': 'gear'};
+const NAV_LABEL = {lich: 'Lịch tháng', 'du-an': 'Dự án', 'noi-bo': 'Booking nội bộ', qc: 'Duyệt QC', credit: 'Credit', khach: 'Khách hàng', 'so-job': 'Sổ job', 'nhat-ky': 'Nhật ký', 'cai-dat': 'Cài đặt'};
+const NAV_ICON = {lich: 'cal', 'du-an': 'layers', 'noi-bo': 'inbox', qc: 'checkc', credit: 'zap', khach: 'brief', 'so-job': 'chart', 'nhat-ky': 'history', 'cai-dat': 'gear'};
 /* thứ tự icon trên thanh trên (máy tính) và trong Menu (màn hẹp) */
-const NAV_ORDER = ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'khach', 'dat-ten', 'nhat-ky', 'cai-dat'];
+const NAV_ORDER = ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'khach', 'so-job', 'nhat-ky', 'cai-dat'];
 /* màn hẹp: thanh dưới có các trang đầu tiên theo thứ tự này mà người đó được xem (4 trang nếu có chuông), còn lại nằm trong Menu */
-const BAR_ORDER = ['lich', 'du-an', 'qc', 'credit', 'noi-bo', 'khach', 'dat-ten', 'nhat-ky', 'cai-dat'];
+const BAR_ORDER = ['lich', 'du-an', 'qc', 'credit', 'noi-bo', 'khach', 'so-job', 'nhat-ky', 'cai-dat'];
 const WIDE_Q = '(min-width: 900px)';
 function useWide(){
   const [w, setW] = useState(() => window.matchMedia(WIDE_Q).matches);
@@ -2713,7 +2751,7 @@ const ICONS_ON = {
   checkc: {f: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', h: 'M8 12.5l2.8 2.8 5.2-5.6'},
   zap: {f: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z'},
   brief: {f: 'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z', s: 'M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2', h: 'M2.5 13h19'},
-  tag: {f: 'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z', h: 'M7 7h.01'},
+  chart: {f: 'M7 13h2v4H7z M12 8h2v9h-2z M17 11h2v6h-2z', s: 'M3 3v18h18'},
   history: {f: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', h: 'M12 7.5V12l3 2'},
   gear: {f: ICONS.gear},
   bell: {f: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9', s: 'M10.3 21a1.94 1.94 0 0 0 3.4 0'},
@@ -2734,12 +2772,12 @@ function TopBar({D, route, me}){
   const [menu, setMenu] = useState(false);
   const sheetRef = useRef(null), menuBtn = useRef(null);
   const req = isReq(me), known = !!me && (me === 'hao' || !!S.staff[me]);
-  const pages = known ? pagesOf(me) : ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'dat-ten', 'cai-dat'].concat(me === 'hao' ? ['nhat-ky'] : []);
+  const pages = known ? pagesOf(me) : ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'cai-dat'].concat(me === 'hao' ? ['nhat-ky'] : []);
   const khN = me && can(me, 'khach') ? khNotif(D, me).length : 0;
   const inNew = me && can(me, 'take') ? Object.keys(S.intake || {}).filter(k => S.intake[k] && S.intake[k].status === 'new').length : 0;
   const mine = me ? uniqSteps(D.qcPending.filter(q => q.reviewer === me)).length : 0;
   const badge = {qc: [mine, 'Chờ bạn duyệt'], 'noi-bo': [inNew, 'Yêu cầu nội bộ chờ nhận'], khach: [khN, 'Khách cần nhắc, tiền quá hạn'], 'du-an': [D.myNew.length, 'Dự án mới giao cho bạn']};
-  const act = route.view === 'job' ? 'du-an' : route.view;
+  const act = route.view === 'job' || route.view === 'dat-ten' ? 'du-an' : route.view;
   const s = me && D.staffMap[me];
   const ready = S.phase === 'ready';
   const showBell = known && !req && ready;
@@ -4085,7 +4123,7 @@ function NamingView({D}){
   };
   return html`
     <div class="ph"><div class="ph-t"><h1>Đặt tên file</h1><${Help} label="trang Đặt tên file" text="Chọn job và folder, điền vài ô là ra tên đúng chuẩn. Dán tên file vào ô kiểm tra để soát trước khi đưa vào _SELECTS hay gửi khách."/></div>
-      ${D.cfg.registerUrl ? html`<a class="btn sm" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${16}/>Mở Job Register</a>` : null}</div>
+      <div class="acts"><a class="btn sm" href=${p ? '#job-'+p.id : '#du-an'}><${Ic} n="left" s=${16}/>${p ? 'Về dự án' : 'Về trang Dự án'}</a>${D.cfg.registerUrl ? html`<a class="btn sm" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${16}/>Mở Job Register</a>` : null}</div></div>
     <section class="panel nm-job" aria-label="Job">
       <div class="nm-job-pick">
         <div class="field"><label class="lab" for="nm-job">Job</label><select id="nm-job" class="sel" value=${pid} onChange=${e => setPid(e.target.value)}><option value="">Nhập Job ID khác…</option>${jobs.map(x => html`<option key=${x.id} value=${x.id}>${x.code}${x.jobOk ? '' : ' (mã cũ)'}, ${x.name}</option>`)}</select>
@@ -4256,6 +4294,9 @@ function PermPanel({D, me}){
     if(val && k === 'take'){ if(!can(u.id, 'edit')) put('edit', true); if(!can(u.id, 'noi-bo')) put('noi-bo', true); }
     if(val && k === 'book' && !can(u.id, 'noi-bo')) put('noi-bo', true);
     if(!val && k === 'noi-bo'){ if(can(u.id, 'book')) put('book', false); if(can(u.id, 'take')) put('take', false); }
+    /* Sổ job mở từng job ở trang Dự án nên cần cả quyền xem Dự án */
+    if(val && k === 'so-job' && !can(u.id, 'du-an')) put('du-an', true);
+    if(!val && k === 'du-an' && can(u.id, 'so-job')) put('so-job', false);
     W.staff(u.id, {perm: o});
   };
   const preset = (u, key) => {
@@ -4282,7 +4323,7 @@ function PermPanel({D, me}){
         ${PERM_KEYS.map(k => cell(u, k))}
       </tr>`)}</tbody>
     </table></div>
-    <p class="meta pm-note">Mặc định: team Production xem mọi trang trừ Nhật ký, sửa và làm dự án; Lead nhận booking. Phòng ban khác chỉ Booking nội bộ, hoặc thêm Lịch và Dự án nếu chọn quyền "Xem lịch, dự án". Đổi quyền có hiệu lực ngay trên máy người đó.</p>
+    <p class="meta pm-note">Mặc định: team Production xem mọi trang trừ Khách hàng, Sổ job và Nhật ký, sửa và làm dự án; Lead nhận booking. Phòng ban khác chỉ Booking nội bộ, hoặc thêm Lịch và Dự án nếu chọn quyền "Xem lịch, dự án". Đổi quyền có hiệu lực ngay trên máy người đó.</p>
   </section>`;
 }
 function ReqUsersPanel({D, me}){
@@ -4401,6 +4442,7 @@ function ClientsPanel({D, me}){
     <div class="cl-links">
       <div class="field"><span class="lab">Link Job Register</span><${InlineText} value=${c.registerUrl || ''} placeholder="https://docs.google.com/spreadsheets/…" label="Link Job Register" disabled=${!lead} onSave=${v => W.config({registerUrl: safeUrl(v) ? v.trim() : ''})}/></div>
       <div class="field"><span class="lab">Link folder MAGENTX_PRODUCTION</span><${InlineText} value=${c.driveUrl || ''} placeholder="https://drive.google.com/drive/folders/…" label="Link folder MAGENTX_PRODUCTION" disabled=${!lead} onSave=${v => W.config({driveUrl: safeUrl(v) ? v.trim() : ''})}/></div>
+      <p class="meta cl-move">Khi chuyển sheet và folder sang Drive khác (ví dụ Drive chung của công ty), dán link mới vào hai ô này. Dữ liệu trên bảng và Sổ job nằm trên web nên không đổi.</p>
     </div>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>Tên folder khách</th><th>Ghi chú</th><th class="num">Job</th><th></th></tr></thead><tbody>
       <tr><td><b class="code">${INT_CODE}</b></td><td>MagentX, lưu trong <span class="code">02_INTERNAL</span></td><td class="meta">Job nội bộ, cố định</td><td class="num">${used[INT_CODE] || 0}</td><td></td></tr>
@@ -5223,16 +5265,18 @@ function NewForMe({D}){
   </section>`;
 }
 /* Trang Dự án: job trong Register đang chạy mà bảng chưa có */
-function RegJobsPanel({D}){
+function RegJobsPanel({D, every}){
   const [all, setAll] = useState(false);
   if(S.reg.state !== 'ok' || meId() !== 'hao') return null;
-  const list = S.reg.jobs.filter(j => REG_LIVE.indexOf(j.status) >= 0 && JOB_RE.test(j.id) && !D.projects.some(p => p.code === j.id)).sort((a, b) => b.id.localeCompare(a.id));
-  if(!list.length) return null;
+  const list = S.reg.jobs.filter(j => (every || REG_LIVE.indexOf(j.status) >= 0) && JOB_RE.test(j.id) && !D.projects.some(p => p.code === j.id)).sort((a, b) => b.id.localeCompare(a.id));
+  if(!list.length) return every ? html`<p class="meta sj-only">Mọi job trong sheet đều đã có trên web.</p>` : null;
   const shown = all ? list : list.slice(0, 4);
+  const items = html`<ul class="rj-list">${shown.map(j => html`<li key=${j.id}><div><b class="code">${j.id}</b><span class="meta">${[j.client, j.type, j.status, j.pic, j.deadline ? 'deadline '+fD(j.deadline) : ''].filter(Boolean).join(', ')}</span></div>${canW() ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'project', pre: {regJob: j, src: 'reg'}})}><${Ic} n="plus" s=${16}/>Tạo dự án</button>` : null}</li>`)}</ul>
+    ${list.length > 4 ? html`<div><button type="button" class="btn xs" onClick=${() => setAll(!all)}>${all ? 'Thu gọn' : 'Xem cả '+list.length+' job'}</button></div>` : null}`;
+  if(every) return html`<div class="sj-only"><div><b>${list.length} job chỉ có trong sheet, chưa có trên web</b><p class="meta">Bấm Tạo dự án để đưa job lên web; khách, PIC, deadline, folder lấy sẵn từ sheet.</p></div>${items}</div>`;
   return html`<section class="panel reg-jobs" aria-label="Job trong Job Register chưa có trên bảng">
     <div class="panel-h"><div><h2>Job Register có ${list.length} job chưa lên bảng</h2><p class="meta">Job từ Quoting tới Review. Bấm Tạo dự án để lập pipeline và giao người làm; khách, PIC, deadline, folder lấy sẵn từ sheet.</p></div></div>
-    <ul class="rj-list">${shown.map(j => html`<li key=${j.id}><div><b class="code">${j.id}</b><span class="meta">${[j.client, j.type, j.status, j.pic, j.deadline ? 'deadline '+fD(j.deadline) : ''].filter(Boolean).join(', ')}</span></div>${canW() ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'project', pre: {regJob: j, src: 'reg'}})}><${Ic} n="plus" s=${16}/>Tạo dự án</button>` : null}</li>`)}</ul>
-    ${list.length > 4 ? html`<div><button type="button" class="btn xs" onClick=${() => setAll(!all)}>${all ? 'Thu gọn' : 'Xem cả '+list.length+' job'}</button></div>` : null}
+    ${items}
   </section>`;
 }
 
@@ -5731,6 +5775,177 @@ function KhachView({D, me}){
     ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} me=${me}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q}/>`}`;
 }
 
+/* ---------- Sổ job: bảng tổng mọi job, vai trò như sheet Job Register ----------
+   Dữ liệu là chính các dự án lưu trên web (projects/*): không có kho riêng, không phụ thuộc sheet hay Drive của ai.
+   Sheet Job Register chạy song song qua regAdd / regCredit (mục Job Register). Trạng thái lọc, sắp xếp nhớ ở S.sj.
+   Cột Tiền job (p.value, triệu) chỉ hiện với Hào và người có quyền Khách hàng. */
+const SJ_ST = {active: 'Đang chạy', wait: 'Chờ hoàn tất', planned: 'Sắp tới', hold: 'Tạm dừng', done: 'Hoàn tất', cancelled: 'Hủy'};
+const SJ_ST_ORDER = ['active', 'wait', 'planned', 'hold', 'done', 'cancelled'];
+const SJ_SORT = [['job', 'Mã job'], ['client', 'Khách'], ['who', 'Người chủ trì'], ['st', 'Trạng thái'], ['dl', 'Deadline'], ['used', 'Credit đã dùng'], ['value', 'Tiền job']];
+const SJ_DESC = {job: 1, used: 1, value: 1};
+const sjYm = ym => ym ? ym.slice(2)+'/20'+ym.slice(0, 2) : 'Chưa rõ tháng';
+function sjRows(D){
+  return D.projects.map(p => {
+    const j = parseJob(p.code), cc0 = j ? j.cc : cleanCC(p.clientCode);
+    const int = p.useCase === 'INT' || cc0 === INT_CODE;
+    const cc = int ? INT_CODE : cc0;
+    const t = teamFromProject(p), ids = Object.keys(t);
+    p.steps.forEach(s => s.who.forEach(w => { if(ids.indexOf(w) < 0) ids.push(w); }));
+    if(p.pic){ const i = ids.indexOf(p.pic); if(i >= 0) ids.splice(i, 1); ids.unshift(p.pic); }
+    const by = {}; p.bookings.forEach(b => b.usage.forEach(u => { const k = u.by || ''; by[k] = (by[k] || 0) + (+u.n || 0); }));
+    return {p, cc, int, client: int ? 'Nội bộ'+(p.kind ? ', '+p.kind : '') : (p.client || (cc ? clientFolder(D, cc) : '') || 'Chưa ghi khách'),
+      ym: j ? j.yymm : ymOf(p.start || (p.createdAt ? ymd(new Date(p.createdAt)) : '')), ids, pic: p.pic || ids[0] || '',
+      st: !p.closed && p.allDone ? 'wait' : p.status, used: p.used, est: p.est, value: +p.value || 0, by};
+  });
+}
+function sjTSV(D, rows, money){
+  const head = ['Job ID', 'Kick-off', 'Client code', 'Khách', 'Tên dự án', 'Type', 'Trạng thái', 'PIC', 'Người làm', 'Deadline', 'Hoàn tất', 'Credit đã book', 'Credit đã dùng'].concat(money ? ['Tiền job (triệu)'] : []).concat(['Folder']);
+  return toTSV([head].concat(rows.map(r => { const p = r.p; return [p.code, r.ym, r.cc, r.client, p.name, p.type || '', SJ_ST[r.st], p.pic ? nameOf(D, p.pic) : '', r.ids.map(w => nameOf(D, w)).join(', '), fDY(p.deadline), p.status === 'done' && p.doneAt ? fDY(ymd(new Date(p.doneAt))) : '', r.est, r.used].concat(money ? [r.value || ''] : []).concat([p.folder || '']); })));
+}
+/* Hào: sheet Job Register chạy song song với Sổ job */
+function SjSheet({D}){
+  const st = S.reg.state, url = D.cfg.registerUrl;
+  return html`<section class="panel flush sj-sheet" aria-label="Sheet Job Register chạy song song">
+    <div class="panel-h"><div><h2>Sheet Job Register</h2><p class="meta">Sổ job lấy dữ liệu lưu trên web nên vẫn chạy khi sheet đổi chỗ hay chưa nối. Sheet chạy song song: job tạo trên web tự thêm một dòng, credit đã dùng tự ghi sang.</p></div>
+      <div class="acts">${url ? html`<a class="btn sm" href=${url} target="_blank" rel="noopener"><${Ic} n="ext" s=${16}/>Mở sheet</a>` : null}<button type="button" class="btn sm" onClick=${() => regLoad(true)}>Kiểm tra lại</button></div></div>
+    <div class=${'reg-conn sj-conn '+(st === 'ok' ? 'ok' : st === 'error' ? 'bad' : '')}>${st === 'ok' ? html`<span><b>Đang nối với sheet.</b> Sheet có ${S.reg.jobs.length} job, ${S.reg.clients.length} khách, đọc ${rel(S.reg.at)}.</span>`
+      : st === 'error' ? html`<span><b>Không đọc được sheet:</b> ${S.reg.error}</span>`
+      : st === 'loading' ? html`<span>Đang kiểm tra kết nối với sheet…</span>`
+      : html`<span><b>Chưa nối với sheet.</b> Job tạo trên web chưa tự sang sheet. Cách nối ở <a href="#cai-dat">Cài đặt</a>, mục Khách hàng và Job Register.</span>`}</div>
+    ${st === 'ok' ? html`<${RegSync} D=${D}/>` : null}
+    <${RegJobsPanel} D=${D} every=${true}/>
+  </section>`;
+}
+function SoJobView({D, me}){
+  const [f, setF] = useState(() => Object.assign({q: '', per: '', cl: '', who: '', st: '', by: 'job', sort: 'job', dir: -1}, S.sj || {}));
+  const up = o => setF(x => { const n = Object.assign({}, x, o); S.sj = n; return n; });
+  const [ed, setEd] = useState('');
+  const money = me === 'hao' || can(me, 'khach'), canEdit = money && canW();
+  const all = sjRows(D);
+  const k = norm(f.q);
+  const rows = all.filter(r => {
+    if(f.st ? r.st !== f.st : r.st === 'cancelled') return false;
+    if(f.per && (f.per[0] === 'y' ? r.ym.slice(0, 2) !== f.per.slice(1) : r.ym !== f.per.slice(1))) return false;
+    if(f.cl && (f.cl === '*ext' ? r.int : f.cl === '*int' ? !r.int : r.int || r.cc !== f.cl)) return false;
+    if(f.who && r.ids.indexOf(f.who) < 0) return false;
+    if(k && norm([r.p.name, r.p.code, r.cc, r.client, r.p.type || '', r.ids.map(w => nameOf(D, w)).join(' ')].join(' ')).indexOf(k) < 0) return false;
+    return true;
+  });
+  const live = r => r.st === 'active' || r.st === 'wait';
+  const yms = uniqArr(all.map(r => r.ym).filter(Boolean)).sort().reverse(), yrs = uniqArr(yms.map(x => x.slice(0, 2)));
+  const cls = {}; all.forEach(r => { if(!r.int && r.cc && !cls[r.cc]) cls[r.cc] = r.client; });
+  const whoIds = D.staffList.filter(s => s.active !== false || all.some(r => r.ids.indexOf(s.id) >= 0)).map(s => s.id);
+  const cmp = {
+    job: (a, b) => (a.ym || '').localeCompare(b.ym || '') || String(a.p.code || a.p.name).localeCompare(String(b.p.code || b.p.name)),
+    client: (a, b) => (a.int - b.int) || a.cc.localeCompare(b.cc),
+    who: (a, b) => nameOf(D, a.pic).localeCompare(nameOf(D, b.pic), 'vi'),
+    st: (a, b) => SJ_ST_ORDER.indexOf(a.st) - SJ_ST_ORDER.indexOf(b.st),
+    dl: (a, b) => (a.p.deadline || '9999').localeCompare(b.p.deadline || '9999'),
+    used: (a, b) => a.used - b.used,
+    value: (a, b) => a.value - b.value,
+  };
+  const sortKey = cmp[f.sort] && (money || f.sort !== 'value') ? f.sort : 'job';
+  const sorted = rows.slice().sort((a, b) => cmp[sortKey](a, b) * f.dir || cmp.job(b, a));
+  const sortBy = key => up(sortKey === key ? {sort: key, dir: -f.dir} : {sort: key, dir: SJ_DESC[key] ? -1 : 1});
+  const tot = {n: rows.length, run: rows.filter(live).length, done: rows.filter(r => r.st === 'done').length, used: sum(rows.map(r => r.used)), est: sum(rows.map(r => r.est)), value: sum(rows.map(r => r.value)),
+    cl: uniqArr(rows.filter(r => !r.int).map(r => r.cc || '?')).length, ext: rows.filter(r => !r.int).length, int: rows.filter(r => r.int).length, noVal: rows.filter(r => !r.int && !r.value).length};
+  const filtered = !!(f.q || f.per || f.cl || f.who || f.st);
+  const go = p => { location.hash = 'job-'+p.id; };
+  const onRow = fn => e => { if(e.target.closest('a,button,input')) return; fn(); };
+  const onRowKey = fn => e => { if(e.key === 'Enter' && e.target === e.currentTarget) fn(); };
+  const th = (key, lab, n) => html`<th class=${n ? 'n' : ''} aria-sort=${sortKey === key ? (f.dir > 0 ? 'ascending' : 'descending') : null}><button type="button" class=${'th-b'+(sortKey === key ? ' on' : '')} title=${'Sắp xếp theo '+lab.toLowerCase()} onClick=${() => sortBy(key)}>${lab}<span class=${'th-a'+(sortKey === key ? (f.dir > 0 ? ' up' : ' dn') : '')} aria-hidden="true"></span></button></th>`;
+  const names = r => { const a = r.ids.map(w => nameOf(D, w)); return a.length ? a.slice(0, 3).join(', ')+(a.length > 3 ? ' +'+(a.length - 3) : '') : '—'; };
+  const saveVal = (p, v) => { setEd(''); const n = Math.round(numM(v)); if(n !== (+p.value || 0)) W.project(p.id, {value: n || null}).then(ok => { if(ok) toast(n ? 'Đã ghi tiền job '+fM(n) : 'Đã xóa tiền job'); }); };
+  const valCell = r => {
+    const p = r.p;
+    if(ed === p.id) return html`<${InlineEdit} value=${p.value ? String(p.value) : ''} placeholder="Triệu" onDone=${v => saveVal(p, v)}/>`;
+    if(!canEdit || r.int) return r.value ? fM(r.value) : html`<span class="faint">—</span>`;
+    return html`<button type="button" class="sj-m" title="Bấm để sửa tiền job, tính bằng triệu" aria-label=${'Tiền job của '+p.name+': '+(r.value ? fM(r.value) : 'chưa ghi')+'. Bấm để sửa'} onClick=${() => setEd(p.id)}>${r.value ? fM(r.value) : html`<span class="faint">Ghi tiền</span>`}</button>`;
+  };
+  const credit = (used, est) => html`<span class="nw"><span class=${est > 0 && used > est ? 'bad-t' : ''}>${fN(used)}</span><span class="faint"> / ${fN(est)}</span></span>`;
+  /* gộp theo khách, theo tháng: mỗi nhóm một dòng, bấm thì lọc bảng job theo nhóm đó */
+  const group = keyOf => { const m = {}, out = []; rows.forEach(r => { const key = keyOf(r); let g = m[key]; if(!g){ g = m[key] = {k: key, r, n: 0, run: 0, done: 0, used: 0, est: 0, value: 0}; out.push(g); } g.n++; if(live(r)) g.run++; if(r.st === 'done') g.done++; g.used += r.used; g.est += r.est; g.value += r.value; }); return out; };
+  const people = () => {
+    const m = {}, get = id => m[id] || (m[id] = {id, n: 0, run: 0, lead: 0, logged: 0}); let none = 0;
+    rows.forEach(r => { r.ids.forEach(id => { const g = get(id); g.n++; if(live(r)) g.run++; if(r.p.pic === id) g.lead++; }); Object.keys(r.by).forEach(id => { if(id) get(id).logged += r.by[id]; else none += r.by[id]; }); });
+    const order = D.staffList.map(s => s.id);
+    const list = Object.keys(m).map(id => m[id]).sort((a, b) => { const x = order.indexOf(a.id), y = order.indexOf(b.id); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || nameOf(D, a.id).localeCompare(nameOf(D, b.id), 'vi'); });
+    return {list, none};
+  };
+  const empty = html`<div class="empty kh-empty">${all.length ? 'Không có job khớp bộ lọc.' : 'Chưa có job nào. Bấm nút + ở thanh trên để tạo dự án đầu tiên.'}${filtered ? html`<button type="button" class="btn sm" onClick=${() => up({q: '', per: '', cl: '', who: '', st: ''})}>Xóa bộ lọc</button>` : null}</div>`;
+  let body;
+  if(!rows.length) body = empty;
+  else if(f.by === 'client'){
+    const gs = group(r => r.int ? '*int' : (r.cc || '')).sort((a, b) => (a.k === '*int') - (b.k === '*int') || b.value - a.value || b.n - a.n || a.k.localeCompare(b.k));
+    body = html`<div class="tbl-wrap"><table class="tbl kh-tbl sj-tbl"><thead><tr><th>Khách</th><th class="n">Số job</th><th class="n">Đang chạy</th><th class="n">Credit đã dùng / đã book</th>${money ? html`<th class="n">Tiền job</th>` : null}</tr></thead><tbody>
+      ${gs.map(g => html`<tr key=${g.k} tabindex="0" onClick=${onRow(() => up({by: 'job', cl: g.k === '*int' ? '*int' : g.k || '*ext'}))} onKeyDown=${onRowKey(() => up({by: 'job', cl: g.k === '*int' ? '*int' : g.k || '*ext'}))}>
+        <td>${g.k === '*int' ? html`<b class="kh-name">Nội bộ</b><div class="meta"><span class="code">${INT_CODE}</span></div>` : html`<b class="kh-name">${g.r.client}</b>${g.k ? html`<div class="meta"><span class="code">${g.k}</span></div>` : null}`}</td>
+        <td class="n" data-l="Số job">${g.n}</td>
+        <td class="n" data-l="Đang chạy">${g.run || html`<span class="faint">0</span>`}</td>
+        <td class="n nw" data-l="Credit">${credit(g.used, g.est)}</td>
+        ${money ? html`<td class="n nw" data-l="Tiền job">${g.value ? fM(g.value) : html`<span class="faint">—</span>`}</td>` : null}
+      </tr>`)}</tbody></table></div>`;
+  } else if(f.by === 'month'){
+    const gs = group(r => r.ym || '').sort((a, b) => b.k.localeCompare(a.k));
+    body = html`<div class="tbl-wrap"><table class="tbl kh-tbl sj-tbl"><thead><tr><th>Tháng kick-off</th><th class="n">Số job</th><th class="n">Đang chạy</th><th class="n">Hoàn tất</th><th class="n">Credit đã dùng / đã book</th>${money ? html`<th class="n">Tiền job</th>` : null}</tr></thead><tbody>
+      ${gs.map(g => html`<tr key=${g.k || 'none'} tabindex="0" onClick=${onRow(() => { if(g.k) up({by: 'job', per: 'm'+g.k}); else up({by: 'job'}); })} onKeyDown=${onRowKey(() => { if(g.k) up({by: 'job', per: 'm'+g.k}); else up({by: 'job'}); })}>
+        <td><b class="kh-name">${sjYm(g.k)}</b></td>
+        <td class="n" data-l="Số job">${g.n}</td>
+        <td class="n" data-l="Đang chạy">${g.run || html`<span class="faint">0</span>`}</td>
+        <td class="n" data-l="Hoàn tất">${g.done || html`<span class="faint">0</span>`}</td>
+        <td class="n nw" data-l="Credit">${credit(g.used, g.est)}</td>
+        ${money ? html`<td class="n nw" data-l="Tiền job">${g.value ? fM(g.value) : html`<span class="faint">—</span>`}</td>` : null}
+      </tr>`)}</tbody></table></div>`;
+  } else if(f.by === 'who'){
+    const pe = people();
+    body = html`<div class="tbl-wrap"><table class="tbl kh-tbl sj-tbl"><thead><tr><th>Người làm</th><th class="n">Job tham gia</th><th class="n">Đang chạy</th><th class="n">Chủ trì</th><th class="n">Credit đã ghi</th></tr></thead><tbody>
+      ${pe.list.map(g => html`<tr key=${g.id} tabindex="0" onClick=${onRow(() => up({by: 'job', who: g.id}))} onKeyDown=${onRowKey(() => up({by: 'job', who: g.id}))}>
+        <td><b class="kh-name">${nameOf(D, g.id)}</b>${D.staffMap[g.id] && D.staffMap[g.id].role ? html`<div class="meta">${D.staffMap[g.id].role}</div>` : null}</td>
+        <td class="n" data-l="Job tham gia">${g.n}</td>
+        <td class="n" data-l="Đang chạy">${g.run || html`<span class="faint">0</span>`}</td>
+        <td class="n" data-l="Chủ trì">${g.lead || html`<span class="faint">0</span>`}</td>
+        <td class="n nw" data-l="Credit đã ghi">${g.logged ? fN(g.logged) : html`<span class="faint">0</span>`}</td>
+      </tr>`)}
+      ${pe.none ? html`<tr class="sj-none"><td><b class="kh-name">Chưa rõ người ghi</b><div class="meta">Lần ghi credit cũ không lưu tên</div></td><td class="n" data-l="Job tham gia"></td><td class="n" data-l="Đang chạy"></td><td class="n" data-l="Chủ trì"></td><td class="n nw" data-l="Credit đã ghi">${fN(pe.none)}</td></tr>` : null}
+    </tbody></table></div>`;
+  } else {
+    body = html`<div class="tbl-wrap"><table class="tbl kh-tbl sj-tbl job"><thead><tr>${th('job', 'Job')}${th('client', 'Khách')}${th('who', 'Người làm')}${th('st', 'Trạng thái')}${th('dl', 'Deadline')}${th('used', 'Credit', true)}${money ? th('value', 'Tiền job', true) : null}</tr></thead><tbody>
+      ${sorted.map(r => { const p = r.p, dl = dlInfo(p); return html`<tr key=${p.id} tabindex="0" onClick=${onRow(() => go(p))} onKeyDown=${onRowKey(() => go(p))}>
+        <td><b class="kh-name">${p.name}</b><div class="meta">${p.code ? html`<span class="code">${p.code}</span>` : 'Chưa có mã job'}${p.type && !r.int ? ', '+p.type : ''}</div></td>
+        <td data-l="Khách">${r.cc ? html`<b class="code">${r.cc}</b>` : null}<div class="meta">${r.client}</div></td>
+        <td class="sj-who" data-l="Người làm">${names(r)}</td>
+        <td data-l="Trạng thái"><span class=${'st sm '+pStatus(p)[0]}>${SJ_ST[r.st]}</span>${p.status === 'done' && p.doneAt ? html`<div class="meta">xong ${fD(ymd(new Date(p.doneAt)))}</div>` : null}</td>
+        <td class="nw" data-l="Deadline">${fDY(p.deadline)}${dl.t && !p.closed && !p.allDone ? html`<div class=${'meta '+dl.c}>${dl.t}</div>` : null}</td>
+        <td class="n nw" data-l="Credit">${p.bookings.length ? credit(r.used, r.est) : html`<span class="faint">Chưa book</span>`}</td>
+        ${money ? html`<td class="n nw" data-l="Tiền job">${valCell(r)}</td>` : null}
+      </tr>`; })}</tbody></table></div>`;
+  }
+  return html`
+    <div class="ph"><div class="ph-t"><h1>Sổ job</h1><${Help} label="trang Sổ job" text=${'Bảng tổng mọi job như sheet Job Register: mã job, khách, người làm, credit'+(money ? ', tiền job' : '')+'. Dữ liệu lấy từ các dự án lưu trên web. Bấm tiêu đề cột để sắp xếp, bấm một dòng để mở job.'+(money ? ' Cột Tiền job chỉ hiện với Hào và người có quyền Khách hàng.' : '')}/></div>
+      <div class="acts">${D.cfg.registerUrl ? html`<a class="btn" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${17}/>Mở sheet Job Register</a>` : null}${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(sjTSV(D, sorted, money))}><${Ic} n="copy" s=${17}/>Copy sang Sheets</button>` : null}</div></div>
+    <div class="toolbar sj-f">
+      <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm tên job, mã job, khách, người làm" value=${f.q} onInput=${e => up({q: e.target.value})} aria-label="Tìm job"/></div>
+      <select class="sel auto" value=${f.per} onChange=${e => up({per: e.target.value})} aria-label="Lọc theo tháng kick-off"><option value="">Mọi tháng</option>${yrs.map(y => html`<option key=${'y'+y} value=${'y'+y}>Cả năm 20${y}</option>`)}${yms.map(x => html`<option key=${x} value=${'m'+x}>Tháng ${sjYm(x)}</option>`)}</select>
+      <select class="sel auto" value=${f.cl} onChange=${e => up({cl: e.target.value})} aria-label="Lọc theo khách"><option value="">Mọi khách</option><option value="*ext">Job khách</option><option value="*int">Job nội bộ</option>${Object.keys(cls).sort().map(c => html`<option key=${c} value=${c}>${c}, ${cls[c]}</option>`)}</select>
+      <select class="sel auto" value=${f.who} onChange=${e => up({who: e.target.value})} aria-label="Lọc theo người làm"><option value="">Mọi người</option>${whoIds.map(id => html`<option key=${id} value=${id}>${nameOf(D, id)}</option>`)}</select>
+      <select class="sel auto" value=${f.st} onChange=${e => up({st: e.target.value})} aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái, trừ hủy</option>${SJ_ST_ORDER.map(s => html`<option key=${s} value=${s}>${SJ_ST[s]}</option>`)}</select>
+      ${filtered ? html`<button type="button" class="btn sm bare" onClick=${() => up({q: '', per: '', cl: '', who: '', st: ''})}>Xóa bộ lọc</button>` : null}
+    </div>
+    <div class="stats kh-stats">
+      <div class="stat kh-stat sj-stat"><b>${tot.n}</b><span>Job${filtered ? ' khớp bộ lọc' : ''}</span><small>${tot.run} đang chạy, ${tot.done} hoàn tất</small></div>
+      <div class="stat kh-stat sj-stat"><b>${tot.cl}</b><span>Khách</span><small>${tot.ext} job khách, ${tot.int} job nội bộ</small></div>
+      <div class="stat kh-stat sj-stat"><b>${fN(tot.used)}</b><span>Credit đã dùng</span><small>đã book ${fN(tot.est)}</small></div>
+      ${money ? html`<div class="stat kh-stat sj-stat"><b>${fM(tot.value)}</b><span>Tiền job</span><small>${tot.noVal ? tot.noVal+' job khách chưa ghi tiền' : tot.ext ? 'Đã ghi đủ mọi job khách' : 'Chưa có job khách'}</small></div>` : null}
+    </div>
+    <div class="toolbar sj-bar">
+      <span class="meta sj-by" id="sj-by">Xem theo</span>
+      <div class="seg" role="group" aria-labelledby="sj-by">${[['job', 'Job'], ['client', 'Khách'], ['who', 'Người làm'], ['month', 'Tháng']].map(o => html`<button key=${o[0]} type="button" class=${f.by === o[0] ? 'on' : ''} aria-pressed=${f.by === o[0]} onClick=${() => up({by: o[0]})}>${o[1]}</button>`)}</div>
+      ${f.by === 'job' && rows.length ? html`<div class="sj-sort"><select class="sel auto" value=${sortKey} onChange=${e => up({sort: e.target.value, dir: SJ_DESC[e.target.value] ? -1 : 1})} aria-label="Sắp xếp theo">${SJ_SORT.filter(o => money || o[0] !== 'value').map(o => html`<option key=${o[0]} value=${o[0]}>Xếp theo ${o[1].toLowerCase()}</option>`)}</select><button type="button" class="btn sm" aria-label=${f.dir > 0 ? 'Đang xếp tăng dần, bấm để đổi' : 'Đang xếp giảm dần, bấm để đổi'} onClick=${() => up({dir: -f.dir})}>${f.dir > 0 ? 'Tăng dần' : 'Giảm dần'}</button></div>` : null}
+    </div>
+    <section class="panel flush" aria-label=${f.by === 'job' ? 'Danh sách job' : f.by === 'client' ? 'Tổng theo khách' : f.by === 'who' ? 'Tổng theo người làm' : 'Tổng theo tháng'}>${body}</section>
+    ${isHao() ? html`<${SjSheet} D=${D}/>` : null}`;
+}
+
 /* ---------- app ---------- */
 function NoDb(){
   return html`<div class="empty"><b>Chưa kết nối được database.</b><span>${window.__mxDbError === 'config' ? 'Chưa dán cấu hình Firebase (FIREBASE_CONFIG) vào file index.html.' : 'Kiểm tra kết nối mạng rồi tải lại trang. Nếu vẫn lỗi, báo người quản lý bảng.'}</span><a class="btn" href="#dat-ten">Mở trang Đặt tên file</a></div>`;
@@ -5764,7 +5979,7 @@ function App(){
   useEffect(() => { if(route.view !== 'job') window.scrollTo(0, 0); }, [route.view]);
   const req = isReq(me), known = !!me && (me === 'hao' || !!S.staff[me]);
   const pages = known ? pagesOf(me) : [], only = known && bookOnly(me);
-  const okRoute = v => !known || (v === 'job' ? pages.indexOf('du-an') >= 0 : pages.indexOf(v) >= 0);
+  const okRoute = v => !known || (v === 'job' || v === 'dat-ten' ? pages.indexOf('du-an') >= 0 : pages.indexOf(v) >= 0);
   useEffect(() => { if(me && !req && S.phase === 'ready') regLoad(); }, [me, route.view, S.phase]);
   useEffect(() => { if(known && pages.length && !okRoute(route.view)) location.hash = pages[0]; }, [known, pages.join(), route.view]);
   useEffect(() => {
@@ -5797,6 +6012,7 @@ function App(){
   else if(route.view === 'nhat-ky') view = html`<${LogView} D=${D} me=${me}/>`;
   else if(route.view === 'noi-bo') view = html`<${IntakeView} D=${D} me=${me}/>`;
   else if(route.view === 'khach') view = html`<${KhachView} D=${D} me=${me}/>`;
+  else if(route.view === 'so-job') view = html`<${SoJobView} D=${D} me=${me}/>`;
   else if(route.view === 'job') view = html`<${ProjectDetail} key=${route.id} D=${D} id=${route.id} me=${me}/>`;
   else view = html`<${CalendarView} D=${D} me=${me}/>`;
   return html`

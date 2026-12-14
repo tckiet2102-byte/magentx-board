@@ -41,6 +41,18 @@ Vào bảng › **Cài đặt › Khách hàng và Job Register**. Dòng trạng
 - Bảng không tự tạo folder: folder vẫn tạo bằng menu MagentX trong sheet (script hiện có).
 - API của bảng không có đăng nhập phía server (giống phần còn lại của bảng), nên ai biết địa chỉ bảng vẫn gọi được. Vì vậy web app không trả giá trị báo giá và ghi chú.
 
+## Sổ job trên bảng và sheet chạy song song
+- Trang **Sổ job** trên bảng là bảng tổng mọi job (mã job, khách, người làm, credit, tiền job), lấy dữ liệu từ các dự án lưu trên web. Trang này chạy được cả khi chưa nối sheet.
+- Sheet Job Register vẫn chạy song song như trước: job tạo trên bảng tự thêm một dòng vào sheet, credit đã dùng tự ghi sang cột Credits Higgsfield. Cuối trang Sổ job (chỉ Hào thấy) có trạng thái nối với sheet, nút thêm các job còn thiếu vào sheet, và danh sách job chỉ có trong sheet để đưa lên web.
+- Tiền job nhập ở Sổ job chỉ lưu trên web, chưa ghi sang cột Quote của sheet.
+
+## Khi chuyển sheet và folder sang Drive khác (ví dụ Drive chung của công ty)
+Bảng không ghi cứng link hay ID Drive nào. Dữ liệu dự án và Sổ job nằm trên web nên không bị ảnh hưởng. Sau khi chuyển:
+1. Vào bảng › **Cài đặt › Khách hàng và Job Register**, dán link mới vào hai ô **Link Job Register** và **Link folder MAGENTX_PRODUCTION**.
+2. Bấm **Kiểm tra lại** ở cùng mục đó (hoặc cuối trang Sổ job). Nếu vẫn báo "Đã kết nối" thì xong.
+3. Nếu báo không đọc được sheet (thường gặp khi sheet được chép thành file mới thay vì chuyển chỗ, hoặc tài khoản đã deploy web app không còn quyền với sheet): làm lại mục "Cài đặt một lần" ở trên bằng tài khoản quản lý sheet mới, rồi cập nhật `REGISTER_URL` (và `REGISTER_TOKEN` nếu đặt chuỗi mới) trên Cloudflare và **Retry deployment**.
+4. Link folder của từng dự án (ô Folder trong thông tin dự án) là link Drive: nếu folder đổi link sau khi chuyển thì dán lại link mới cho các job còn đang làm.
+
 ## Cập nhật script (khi repo đổi `MagentX_BoardSync.gs`)
 1. Mở sheet › **Extensions › Apps Script**, mở file `MagentX_BoardSync.gs`, xóa hết nội dung, dán bản mới trong repo, bấm **Save**.
 2. **Deploy › Manage deployments**, chọn bản đang chạy, bấm biểu tượng bút (**Edit**), ở **Version** chọn **New version**, bấm **Deploy**. URL web app giữ nguyên nên không cần sửa Cloudflare.
