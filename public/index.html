@@ -142,6 +142,7 @@ p{margin:0}
 .bb-i.on{background:var(--action-soft);color:var(--action);--hole:var(--action-soft)}
 .bb-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10.5px/1.15 var(--f);letter-spacing:-.15px;color:var(--ink-2)}
 .bb-i.on .bb-l{color:var(--action);font-weight:700}
+@media (max-width:380px){.bb-l{font-size:10px;letter-spacing:-.25px}}
 .bb-i .tab-n,.bb-i .bell-n{top:3px;left:calc(50% + 3px);right:auto;box-shadow:0 0 0 2px var(--surface)}
 .bb-i .tab-n.dot{width:12px;min-width:0;height:12px;padding:0;top:5px;left:calc(50% + 6px)}
 .bb-i .me-av{width:24px;height:24px;font-size:9.5px;box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--ink-2)}
@@ -265,7 +266,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .ph-t .help{width:24px;height:24px;font-size:13px}
 .panel{background:var(--surface);border:0;border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .panel.flush{padding:0;overflow:hidden;gap:0}
-.panel,.board,.plist,.fin-list,.facts-grid,.qcard,.kh-stat,.lg-p,.alertbox,.fin-band,.banner,.modal,.menu,.pop,.bell-pop,.drp-pop,.rv-share,.npop,.msheet{--btn-bg:var(--tint);--btn-hover:var(--tint-2);--btn-sh:none;--seg-bg:var(--paper);--seg-sh:none}
+.panel,.board,.plist,.fin-list,.facts-grid,.qcard,.kh-stat,.kh-tab,.lg-p,.alertbox,.fin-band,.banner,.modal,.menu,.pop,.bell-pop,.drp-pop,.rv-share,.npop,.msheet{--btn-bg:var(--tint);--btn-hover:var(--tint-2);--btn-sh:none;--seg-bg:var(--paper);--seg-sh:none}
 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
 .panel.flush > .panel-h{padding:18px 22px 14px}
 @media (max-width:560px){.panel{padding:16px}.panel.flush > .panel-h{padding:16px 16px 12px}}
@@ -1137,6 +1138,7 @@ a.lg-pn:hover{color:var(--action)}
 /* trang Khách hàng */
 .lnk{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--action);cursor:pointer;text-align:left}
 .lnk:hover{text-decoration:underline}
+/* dùng chung với Sổ job */
 .kh-stats{gap:12px}
 .kh-stat{flex:1 1 180px;align-items:flex-start;text-align:left;padding:14px 16px;border:1px solid transparent;box-shadow:var(--shadow-card);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .kh-stat:hover{background:var(--subtle)}
@@ -1145,53 +1147,150 @@ a.lg-pn:hover{color:var(--action)}
 .kh-tbl tbody tr{cursor:pointer}
 .kh-tbl tbody tr:hover td{background:var(--subtle)}
 .kh-tbl tbody tr:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
-.kh-tbl tr.kh-due td{background:var(--wait-soft)}
-.kh-tbl tr.kh-late td{background:var(--bad-soft)}
 .kh-name{font-weight:700}
-.kh-next{display:flex;flex-direction:column;gap:2px}
-.kh-next .meta{max-width:28ch}
-.kh-pline{display:flex;align-items:center;gap:6px;font-size:14px}
-.kh-act{text-align:right}
 .kh-empty{margin:18px 22px 22px}
+/* ba thẻ số liệu cũng là tab */
+.kh-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kh-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:14px 18px 15px;border:0;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow-card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.kh-tab:hover{background:var(--subtle)}
+.kh-tab.on{box-shadow:var(--shadow-card),inset 0 -3px 0 var(--action)}
+.kh-tab-l{font-size:14px;font-weight:600;color:var(--ink-2)}
+.kh-tab.on .kh-tab-l{color:var(--action)}
+.kh-tab b{font-family:var(--f-display);font-size:26px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kh-tab-s{font-size:13px;color:var(--ink-2)}
+.kh-tab-s.warn{color:var(--wait);font-weight:600}
+.kh-tab-s.bad{color:var(--bad);font-weight:600}
+.kh-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kh-bar .sp{flex:1}
+.kh-bar .search{flex:0 1 300px}
+/* danh sách: dòng gom theo việc cần làm */
+.kh-list{list-style:none;margin:0;padding:0}
+.kh-grp{display:flex;align-items:baseline;gap:8px;padding:14px 20px 6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.kh-grp .num{font-weight:600;color:var(--ink-3)}
+.kh-grp.warn{color:var(--wait)}
+.kh-grp.bad{color:var(--bad)}
+.kh-row ~ .kh-grp{margin-top:6px;border-top:1px solid var(--rule)}
+.kh-row{display:grid;align-items:center;gap:6px 18px;padding:12px 20px;cursor:pointer}
+.kh-row + .kh-row{border-top:1px solid var(--rule)}
+.kh-row:hover{background:var(--subtle)}
+.kh-row:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
+.kh-row.lead{grid-template-columns:minmax(0,1.5fr) 112px minmax(0,1.15fr) 92px 30px}
+.kh-row.hd{grid-template-columns:minmax(0,1.4fr) 124px minmax(150px,.9fr) minmax(0,1.1fr)}
+.kh-row.pay{grid-template-columns:88px minmax(0,1fr) 104px 104px}
+.kh-c1,.kh-next,.kh-due,.kh-prjs,.kh-money{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kh-c1 b{font-size:15px;font-weight:600}
+.kh-c1 b,.kh-c1 .meta,.kh-next .meta,.kh-pline > span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kh-next b,.kh-due b{font-size:14.5px;font-weight:600}
+.kh-amt{text-align:right;font-weight:600;white-space:nowrap}
+.kh-amt .meta{font-weight:400}
+.kh-av{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--tint);color:var(--ink-2);font:700 11px/1 var(--f);letter-spacing:.02em}
+.kh-av.none{background:none;border:1.5px dashed var(--field);color:var(--ink-3)}
+.kh-money{gap:6px}
+.kh-money-t{font-size:14px;white-space:nowrap}
+.kh-money-l{margin-left:8px;font-size:13px;font-weight:600}
+.kh-money-b{display:block;height:5px;border-radius:99px;background:var(--tint);overflow:hidden}
+.kh-money-b i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.kh-money-xl .kh-money-t{font-size:15px}
+.kh-money-xl .kh-money-t b{font-family:var(--f-display);font-size:24px;letter-spacing:-.02em}
+.kh-money-xl .kh-money-b{height:8px}
+.kh-pline{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px}
+.kh-pline .st{gap:0}
+.kh-act{justify-self:end}
+/* hộp lead, hợp đồng, khách */
 .kh-form{display:flex;flex-direction:column;gap:18px}
-.kh-remind{padding:14px 16px;border-radius:10px;background:var(--action-soft)}
-.kh-sub{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--rule)}
-.kh-sub-h,.kh-log h3{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
-.kh-sub-h .sp{flex:1}
-.kh-sub h3,.kh-log h3{font-size:16px;font-weight:700}
-.kh-warn{font-size:14px}
-.kh-log{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--rule)}
+.kh-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.kh-steps{display:flex;gap:3px;flex:1 1 340px;min-width:0}
+.kh-steps button{flex:1 1 0;min-width:0;height:36px;padding:0 4px;border:0;border-radius:4px;background:var(--tint);color:var(--ink-2);font:600 13.5px var(--f);white-space:nowrap;cursor:pointer}
+.kh-steps button:first-child{border-radius:999px 4px 4px 999px;padding-left:8px}
+.kh-steps button:last-child{border-radius:4px 999px 999px 4px;padding-right:8px}
+.kh-steps button:hover{background:var(--tint-2);color:var(--ink)}
+.kh-steps button.past{background:var(--action-soft);color:var(--action)}
+.kh-steps button.on{background:var(--primary);color:var(--on-primary)}
+.kh-steps button:disabled{cursor:default}
+.kh-ends{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kh-out{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 16px;border-radius:var(--r-box);background:var(--tint)}
+.kh-out.won{background:var(--ok-soft)}
+.kh-out > span{display:flex;align-items:center;gap:8px;min-width:0}
+.kh-out.won svg{color:var(--ok)}
+.kh-who{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.kh-who p{margin:0}
+.kh-who a{font-weight:600;color:var(--action);white-space:nowrap}
+.kh-care{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r-box);background:var(--subtle)}
+.kh-when{display:flex;gap:8px}
+.kh-when .sel{flex:1 1 0}
+.kh-when .inp{flex:0 1 158px}
+.kh-when .sel.late{border-color:color-mix(in oklab,var(--bad) 45%,var(--field));color:var(--bad)}
 .kh-log-add{display:flex;gap:8px;align-items:center}
 .kh-log-add .inp{flex:1}
 .kh-acts,.kh-pays,.kh-prj,.kh-mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .kh-acts li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:14.5px}
 .kh-at{color:var(--ink-2);font-size:13.5px}
-.kh-pays li{display:grid;grid-template-columns:minmax(0,1.6fr) 90px 150px minmax(130px,auto) 32px;gap:8px;align-items:center}
-.kh-pays li.late .inp{border-color:color-mix(in oklab,var(--bad) 45%,var(--field))}
+.kh-all{align-self:flex-start;margin:-4px 0 0 -10px}
+.kh-more{border-top:1px solid var(--rule);padding-top:14px}
+.kh-more > summary{width:fit-content;padding:2px 0;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.kh-more > summary:hover{color:var(--action)}
+.kh-more-b{display:flex;flex-direction:column;gap:18px;padding-top:16px}
+.kh-sub{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--rule)}
+.kh-sub.first{border-top:0;padding-top:0}
+.kh-sub-h{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;min-height:28px}
+.kh-sub-h .sp{flex:1}
+.kh-sub h3{font-size:16px;font-weight:700}
+.kh-warn{font-size:14px}
+.kh-pays li{display:grid;grid-template-columns:minmax(0,1.5fr) 84px 150px 132px 28px;gap:8px;align-items:center}
+.kh-paid{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 12px;border:1px solid var(--field);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 13.5px var(--f);white-space:nowrap;cursor:pointer}
+.kh-paid:hover{border-color:var(--field-hover);color:var(--ink)}
+.kh-paid.late{border-color:color-mix(in oklab,var(--bad) 45%,var(--field));color:var(--bad)}
+.kh-paid.on{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.kh-paid:disabled{cursor:default}
 .kh-prj li,.kh-mini li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.kh-lose{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:10px;background:var(--bad-soft)}
-.kh-cstats{gap:12px 36px}
+.kh-mini .kh-next{flex-direction:row;gap:8px;align-items:baseline}
+.kh-add{align-self:flex-start;width:auto;max-width:100%}
 @media (max-width:640px){
   .kh-stat{flex:1 1 140px;padding:12px}
   .kh-stat b{font-size:20px}
-  .kh-tabs{display:flex;flex:1 1 100%}.kh-tabs button{flex:1 1 auto;padding:6px 8px}
-  .toolbar .kh-f{flex-wrap:wrap}.toolbar .kh-f button{flex:1 1 40%}
   .kh-tbl thead{display:none}
   .kh-tbl,.kh-tbl tbody,.kh-tbl tr,.kh-tbl td{display:block;width:100%}
   .kh-tbl tr{padding:12px 16px;border-bottom:1px solid var(--rule)}
   .kh-tbl td{padding:3px 0;border:0;text-align:left !important;background:none !important}
   .kh-tbl td[data-l]{display:flex;gap:10px;align-items:baseline}
   .kh-tbl td[data-l]::before{content:attr(data-l);flex:0 0 108px;font-size:13px;color:var(--ink-2)}
-  .kh-tbl tr.kh-due{background:var(--wait-soft)}
-  .kh-tbl tr.kh-late{background:var(--bad-soft)}
-  .kh-act{padding-top:6px !important}
-  .kh-acts li{grid-template-columns:auto minmax(0,1fr);gap:2px 8px}
-  .kh-acts li .kh-tx{grid-column:1 / -1}
-  .kh-pays li{grid-template-columns:96px minmax(0,1fr);padding-bottom:10px;border-bottom:1px dashed var(--rule)}
-  .kh-pays li > .inp:first-child{grid-column:1 / -1}
-  .kh-pays li > .icon-btn{justify-self:end}
-  .kh-log-add{flex-wrap:wrap}.kh-log-add .inp{flex:1 1 100%}
   .kh-empty{margin:14px 16px 16px}
+  .kh-nav{gap:8px}
+  .kh-tab{padding:11px 12px 12px;gap:2px}
+  .kh-tab-l{font-size:13px}
+  .kh-tab b{font-size:19px}
+  .kh-tab-s{font-size:12px;line-height:1.3}
+  .kh-bar .search{flex:1 1 100%;min-width:0}
+  .kh-bar .sp{display:none}
+  .kh-bar .sel{flex:1 1 0}
+  .kh-grp{padding:12px 16px 4px}
+  .kh-row{padding:12px 16px;gap:4px 12px}
+  .kh-row.lead{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"c1 c1 cst" "next amt av"}
+  .kh-row.lead > .kh-cst{align-self:start;padding-top:2px}
+  .kh-row.lead > .kh-av{width:24px;height:24px;font-size:10px}
+  .kh-row.lead > .kh-amt:empty{display:none}
+  .kh-row.hd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c1 cst" "money money" "prjs prjs"}
+  .kh-row.pay{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c1 amt" "due act"}
+  .kh-row > .kh-c1{grid-area:c1}.kh-row > .kh-cst{grid-area:cst}.kh-row > .kh-next{grid-area:next}.kh-row > .kh-amt{grid-area:amt}.kh-row > .kh-av{grid-area:av}
+  .kh-row > .kh-money{grid-area:money;margin-top:4px}.kh-row > .kh-prjs{grid-area:prjs}.kh-row > .kh-due{grid-area:due}.kh-row > .kh-act{grid-area:act}
+  .kh-row.lead > .kh-next,.kh-row.pay > .kh-due{flex-direction:row;gap:8px;align-items:baseline}
+  .kh-row.lead > .kh-next b,.kh-row.pay > .kh-due b{flex:none;white-space:nowrap}
+  .kh-row.lead > .kh-next .meta{min-width:0}
+  .kh-steps{flex-basis:100%}
+  .kh-steps{gap:2px}
+  .kh-steps button,.kh-steps button:first-child,.kh-steps button:last-child{height:40px;font-size:12px;letter-spacing:-.01em;padding:0}
+  .kh-ends{flex:1 1 100%}
+  .kh-ends .btn{flex:1 1 auto}
+  .kh-care{padding:14px}
+  .kh-when{flex-wrap:wrap}.kh-when .inp{flex:1 1 100%}
+  .kh-acts li{grid-template-columns:auto auto minmax(0,1fr);gap:2px 8px}
+  .kh-acts li .kh-tx{grid-row:2;grid-column:1 / -1}
+  .kh-acts li > :last-child{grid-row:1;grid-column:3;justify-self:end}
+  .kh-pays li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:12px;border-bottom:1px dashed var(--rule)}
+  .kh-pays li > .inp:first-child{grid-column:1 / -1}
+  .kh-pays li > .kh-paid{justify-self:start}
+  .kh-pays li > .icon-btn{justify-self:end}
+  .kh-log-add .sel{flex:0 0 104px}
 }
 /* ---------- Sổ job ---------- */
 .sj-stat{cursor:default}
@@ -5466,11 +5565,46 @@ function khNotif(D, me){
 }
 function khLeadAct(type, text){ return {[rid('a')]: {at: Date.now(), type, text, by: meId()}}; }
 function KhStage({k, map}){ const x = (map || KH_STL)[k]; return x ? html`<span class=${'st sm '+x[2]}>${x[1]}</span>` : null; }
+/* Giao diện trang Khách (15/12/2026, Hào nhờ làm gọn: ít chữ, ít nút, không bỏ ô nhập quan trọng):
+   - Ba thẻ trên cùng vừa là số liệu vừa là tab (Lead, Hợp đồng, Thanh toán). Mỗi tab một nút thêm.
+   - Danh sách là dòng gom theo việc cần làm (Cần liên hệ, Sắp tới…), không phải bảng nhiều cột.
+   - Lead: thanh bước thay ô Trạng thái, hai kết quả là nút cạnh thanh; ô "Nhắc lại" là một ô chọn (KhWhen);
+     thông tin ít sửa nằm trong khung thu gọn (.kh-more). Lead mới chỉ hỏi các ô chính. */
+const KH_STEP = {new: 'Mới', contact: 'Liên hệ', brief: 'Brief', quote: 'Báo giá', close: 'Chờ chốt'};
+const KH_WHEN = [[0, 'Hôm nay'], [1, 'Mai'], [3, '3 ngày nữa'], [7, '1 tuần nữa'], [14, '2 tuần nữa'], [30, '1 tháng nữa']];
 function KhNext({L, t}){
-  if(!L.next) return html`<span class="meta">Chưa đặt</span>`;
-  const d = diffDays(t, L.next), cls = L.stage === 'lost' ? 'meta' : d < 0 ? 'bad-t' : d === 0 ? 'warn-t' : '';
-  return html`<span class=${'kh-next '+cls}><b>${d === 0 ? 'Hôm nay' : d === 1 ? 'Mai' : fD(L.next)}</b>${d < 0 && L.stage !== 'lost' ? ' (trễ '+(-d)+' ngày)' : ''}${L.nextNote ? html`<span class="meta">${L.nextNote}</span>` : null}</span>`;
+  if(!L.next) return html`<span class="kh-next"><span class="meta">Chưa đặt nhắc</span></span>`;
+  const d = diffDays(t, L.next), off = L.stage === 'lost';
+  return html`<span class="kh-next"><b class=${off ? 'meta' : d < 0 ? 'bad-t' : d === 0 ? 'warn-t' : ''}>${d < 0 ? 'Trễ '+(-d)+' ngày' : d === 0 ? 'Hôm nay' : d === 1 ? 'Mai' : fD(L.next)}</b>${L.nextNote ? html`<span class="meta">${L.nextNote}</span>` : null}</span>`;
 }
+function KhAv({D, id}){
+  const s = id && D.staffMap[id];
+  return s ? html`<span class="kh-av" title=${'Phụ trách: '+s.name} aria-label=${'Phụ trách: '+s.name}>${initials(s.name)}</span>`
+    : html`<span class="kh-av none" title="Chưa giao người phụ trách" aria-label="Chưa giao người phụ trách">?</span>`;
+}
+/* thanh tiền: đã thu trên giá trị, kèm số quá hạn */
+function KhMoney({got, value, late, big}){
+  const pc = value > 0 ? Math.min(100, Math.round(got / value * 100)) : 0;
+  return html`<span class=${'kh-money'+(big ? ' kh-money-xl' : '')}>
+    <span class="kh-money-t num" title=${'Đã thu '+fM(got)+' trên '+fM(value)}>${big ? html`<span class="meta">Đã thu </span>` : null}<b>${fM(got)}</b><span class="meta"> / ${fM(value)}</span>${late ? html`<span class="bad-t kh-money-l">quá hạn ${fM(late)}</span>` : null}</span>
+    <span class="kh-money-b" role="img" aria-label=${'Đã thu '+pc+'%'}><i style=${'width:'+pc+'%'}></i></span></span>`;
+}
+/* ô "Nhắc lại": một ô chọn (Hôm nay, Mai, 1 tuần nữa…) thay cho ô ngày kèm nhiều nút dời; "Chọn ngày…" mới hiện ô ngày */
+function KhWhen({id, t, value, onChange, disabled}){
+  const d = value ? diffDays(t, value) : null, preset = d !== null && KH_WHEN.some(x => x[0] === d), late = d !== null && d < 0;
+  const [pick, setPick] = useState(!!value && !preset && !late);
+  const v = !value && !pick ? 'none' : late && !pick ? 'late' : pick || !preset ? 'pick' : String(d);
+  const ch = x => { if(x === 'late') return; if(x === 'none'){ setPick(false); onChange(''); } else if(x === 'pick'){ setPick(true); if(!value) onChange(t); } else { setPick(false); onChange(addDays(t, +x)); } };
+  return html`<div class="kh-when">
+    <select id=${id} class=${'sel'+(v === 'late' ? ' late' : '')} value=${v} disabled=${disabled} onChange=${e => ch(e.target.value)}>
+      ${v === 'late' ? html`<option value="late">Trễ ${-d} ngày (${fD(value)})</option>` : null}
+      ${KH_WHEN.map(x => html`<option key=${x[0]} value=${String(x[0])}>${x[1]} (${fD(addDays(t, x[0]))})</option>`)}
+      <option value="pick">Chọn ngày…</option><option value="none">Không nhắc</option>
+    </select>
+    ${v === 'pick' ? html`<input class="inp" type="date" value=${value} disabled=${disabled} aria-label="Ngày nhắc" onInput=${e => onChange(e.target.value)}/>` : null}
+  </div>`;
+}
+const khRowKey = go => e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
 
 /* ----- lead ----- */
 function KhLeadForm({D, id, pre}){
@@ -5479,6 +5613,7 @@ function KhLeadForm({D, id, pre}){
   const [f, setF] = useState(() => L ? Object.assign({}, blank, L, {quote: mIn(L.quote)}) : Object.assign(blank, pre || {}));
   const [act, setAct] = useState({type: 'Gọi', text: ''});
   const [lose, setLose] = useState(null);
+  const [more, setMore] = useState(false);
   const set = (k, v) => setF(x => Object.assign({}, x, {[k]: v}));
   const ok = !!(f.company.trim() || f.name.trim());
   const links = ['briefUrl', 'quoteUrl'].filter(k => f[k].trim() && !safeUrl(f[k].trim()));
@@ -5489,71 +5624,88 @@ function KhLeadForm({D, id, pre}){
     if(links.length){ toast('Link cần bắt đầu bằng http:// hoặc https://', 'warn'); return; }
     const o = fields();
     if(!L){ const nid = rid('ld'); khSave({l: {[nid]: Object.assign(o, {created: D.t, at: Date.now(), by: me, acts: khLeadAct('Bước', 'Thêm lead')})}}, 'thêm lead '+label); closeModal(); toast('Đã thêm lead'); return; }
-    if(o.stage !== L.stage) o.acts = khLeadAct('Bước', 'Chuyển sang '+KH_STL[o.stage][1]);
-    khSave({l: {[L.id]: o}}, o.stage !== L.stage ? 'lead '+label+' sang '+KH_STL[o.stage][1] : 'sửa lead '+label); closeModal(); toast('Đã lưu');
+    /* dòng liên hệ đang gõ được ghi cùng lúc bấm Lưu; lead còn ở bước Mới thì tự sang Đã liên hệ */
+    const said = note(), auto = !!said && L.stage === 'new' && o.stage === 'new';
+    if(auto) o.stage = 'contact';
+    const moved = o.stage !== L.stage && !auto;
+    if(said || moved) o.acts = Object.assign(moved ? khLeadAct('Bước', 'Chuyển sang '+KH_STL[o.stage][1]) : {}, said || {});
+    if(said) o.last = D.t;
+    khSave({l: {[L.id]: o}}, moved ? 'lead '+label+' sang '+KH_STL[o.stage][1] : said ? 'ghi chăm sóc lead '+label : 'sửa lead '+label); closeModal(); toast('Đã lưu');
   };
-  const addAct = () => {
-    const tx = act.text.trim(); if(!tx || !L) return;
-    const o = {acts: khLeadAct(act.type, tx), last: D.t};
-    if(L.stage === 'new'){ o.stage = 'contact'; set('stage', 'contact'); }
-    khSave({l: {[L.id]: o}}, 'ghi chăm sóc lead '+L.label);
-    setAct({type: act.type, text: ''});
-  };
+  const note = () => { const tx = act.text.trim(); return tx ? khLeadAct(act.type, tx) : null; };
   const win = () => {
     if(!ok) return;
     const o = fields(), c0 = khFindClient(K, o.company || o.name), cid = c0 ? c0.id : rid('kc'), hid = rid('hd'), now = Date.now();
-    const patch = {l: {[L.id]: Object.assign(o, {stage: 'won', wonAt: D.t, cid, hid, next: addDays(D.t, 30), nextNote: 'Hỏi thăm sau dự án, gợi ý việc tiếp theo', acts: khLeadAct('Bước', 'Đã ký hợp đồng')})},
+    const patch = {l: {[L.id]: Object.assign(o, {stage: 'won', wonAt: D.t, cid, hid, next: addDays(D.t, 30), nextNote: 'Hỏi thăm sau dự án, gợi ý việc tiếp theo', acts: Object.assign(khLeadAct('Bước', 'Đã ký hợp đồng'), note() || {})})},
       h: {[hid]: {cid, lid: L.id, name: o.need || o.company || o.name, svc: o.svc, value: o.quote, signed: D.t, st: 'signed', owner: o.owner, url: '', note: '', at: now, by: me}}};
     if(!c0) patch.c = {[cid]: {name: o.company || o.name, contact: o.name, phone: o.phone, email: o.email, code: '', note: 'Từ lead '+(o.src || ''), at: now, by: me}};
     khSave(patch, 'lead '+label+' đã ký hợp đồng').then(okw => { if(okw) openModal({type: 'kh-hd', id: hid, fresh: true}); });
   };
-  const doLose = () => { khSave({l: {[L.id]: Object.assign(fields(), {stage: 'lost', lostAt: D.t, lostWhy: lose, acts: khLeadAct('Bước', 'Không chốt: '+lose)})}}, 'lead '+label+' không chốt: '+lose); closeModal(); };
+  const doLose = () => { khSave({l: {[L.id]: Object.assign(fields(), {stage: 'lost', lostAt: D.t, lostWhy: lose, acts: Object.assign(khLeadAct('Bước', 'Không chốt: '+lose), note() || {})})}}, 'lead '+label+' không chốt: '+lose); closeModal(); };
   const reopen = () => { khSave({l: {[L.id]: {stage: 'contact', next: D.t, nextNote: 'Liên hệ lại', acts: khLeadAct('Bước', 'Mở lại lead')}}}, 'mở lại lead '+L.label); closeModal(); };
   const del = () => { if(!window.confirm('Xóa lead "'+L.label+'"? Không lấy lại được.')) return; khSave({l: {[L.id]: null}}, 'xóa lead '+L.label); closeModal(); };
-  const quick = n => set('next', addDays(D.t, n));
   const staff = D.staffList.filter(s => s.active !== false || s.id === f.owner);
   const hd = L && L.hid && K.hs.find(h => h.id === L.hid);
-  return html`<${Modal} title=${L ? L.label : 'Thêm lead'} wide onClose=${closeModal}>
+  const steps = KH_ST.filter(x => KH_STEP[x[0]]), si = steps.findIndex(x => x[0] === f.stage);
+  const inp = (k, idn, lab, o) => html`<div class="field"><label class="lab" for=${idn}>${lab}</label><input id=${idn} class="inp" type=${(o && o.type) || 'text'} inputmode=${(o && o.mode) || null} list=${(o && o.list) || null} value=${f[k]} disabled=${!edit} placeholder=${(o && o.ph) || ''} onInput=${e => set(k, e.target.value)}/>${o && o.after ? o.after : null}</div>`;
+  const pick = (k, idn, lab, opts) => html`<div class="field"><label class="lab" for=${idn}>${lab}</label><select id=${idn} class="sel" value=${f[k]} disabled=${!edit} onChange=${e => set(k, e.target.value)}>${opts}</select></div>`;
+  const qv = numM(f.quote);
+  const fQuote = inp('quote', 'kl-q', 'Báo giá (triệu)', {mode: 'decimal', ph: 'VD: 120', after: qv && mIn(qv) !== String(f.quote).trim() ? html`<span class="hint">${fM(qv)}</span>` : null});
+  const fOwner = pick('owner', 'kl-ow', 'Phụ trách', html`<option value="">Chưa giao</option>${staff.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}`);
+  const remind = html`<div class="grid2 al-top">
+    <div class="field"><label class="lab" for="kl-nx">Nhắc lại</label><${KhWhen} id="kl-nx" t=${D.t} value=${f.next} disabled=${!edit} onChange=${v => set('next', v)}/>${L && act.text.trim() && f.next && f.next < D.t ? html`<span class="hint warn-t">Chọn ngày nhắc lần sau.</span>` : null}</div>
+    ${inp('nextNote', 'kl-nn', 'Việc cần làm', {ph: 'VD: gọi hỏi brief'})}
+  </div>`;
+  const main = html`<div class="grid2 al-top">
+      ${inp('company', 'kl-co', 'Công ty, thương hiệu', {list: 'kh-clients', ph: 'VD: Công ty ABC'})}
+      ${inp('name', 'kl-nm', 'Người liên hệ', {ph: 'Tên, chức vụ'})}
+      ${inp('phone', 'kl-ph', 'Điện thoại, Zalo', {mode: 'tel'})}
+      ${pick('src', 'kl-src', 'Nguồn', KH_SRC.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
+      ${pick('svc', 'kl-svc', 'Dịch vụ', KH_SVC.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
+      ${pick('budget', 'kl-bud', 'Ngân sách khách nói', KH_BUD.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
+    </div>
+    <div class="field"><label class="lab" for="kl-need">Nhu cầu</label><textarea id="kl-need" class="inp" rows="2" value=${f.need} disabled=${!edit} placeholder="Khách muốn làm gì, khi nào cần" onInput=${e => set('need', e.target.value)}></textarea></div>`;
+  const extra = first => html`<div class="grid2 al-top">
+      ${first || null}${inp('email', 'kl-em', 'Email', {type: 'email'})}
+      ${inp('briefUrl', 'kl-bl', 'Link brief', {type: 'url', ph: 'https://…', after: safeUrl(f.briefUrl) ? html`<a class="hint" href=${f.briefUrl} target="_blank" rel="noopener">Mở brief</a>` : null})}
+      ${inp('quoteUrl', 'kl-ql', 'Link báo giá', {type: 'url', ph: 'https://…', after: safeUrl(f.quoteUrl) ? html`<a class="hint" href=${f.quoteUrl} target="_blank" rel="noopener">Mở báo giá</a>` : null})}
+    </div>
+    <div class="field"><label class="lab" for="kl-no">Ghi chú</label><textarea id="kl-no" class="inp" rows="2" value=${f.note} disabled=${!edit} placeholder="Người ra quyết định, dịp có thể bán thêm" onInput=${e => set('note', e.target.value)}></textarea></div>`;
+  const stepper = html`<div class="kh-steps" role="group" aria-label="Bước của lead">${steps.map((x, i) => html`<button key=${x[0]} type="button" class=${i < si ? 'past' : i === si ? 'on' : ''} aria-pressed=${i === si} disabled=${!edit} title=${x[1]} onClick=${() => set('stage', x[0])}>${KH_STEP[x[0]]}</button>`)}</div>`;
+  const flow = !L ? null
+    : L.stage === 'won' ? html`<div class="kh-out won"><span><${Ic} n="check" s=${18}/><b>Đã ký</b>${L.wonAt ? fDY(L.wonAt) : ''}</span>${hd ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'kh-hd', id: hd.id})}>Xem hợp đồng</button>` : null}</div>`
+    : L.stage === 'lost' ? html`<div class="kh-out lost"><span><b>Không chốt</b>${L.lostWhy || ''}</span>${edit ? html`<button type="button" class="btn sm" onClick=${reopen}>Mở lại</button>` : null}</div>`
+    : html`<div class="kh-flow">${stepper}${!edit ? null : lose !== null
+        ? html`<span class="kh-ends"><select class="sel sm auto" aria-label="Lý do không chốt" value=${lose} onChange=${e => setLose(e.target.value)}>${KH_WHY.map(w => html`<option key=${w} value=${w}>${w}</option>`)}</select><button type="button" class="btn sm danger" onClick=${doLose}>Ghi không chốt</button><button type="button" class="btn sm bare" onClick=${() => setLose(null)}>Thôi</button></span>`
+        : html`<span class="kh-ends"><button type="button" class="btn sm primary" disabled=${!ok} onClick=${win}><${Ic} n="check" s=${16}/>Đã ký</button><button type="button" class="btn sm" onClick=${() => setLose(KH_WHY[0])}>Không chốt</button></span>`}</div>`;
+  const who = L ? [L.company && L.name ? L.name : '', L.src, L.svc].filter(Boolean).join(', ') : '';
+  return html`<${Modal} title=${L ? L.label : 'Lead mới'} wide=${!!L} onClose=${closeModal}>
     <form class="kh-form" onSubmit=${e => { e.preventDefault(); save(); }}>
-      <div class="grid2 al-top">
-        <div class="field"><label class="lab" for="kl-st">Trạng thái</label><select id="kl-st" class="sel" value=${f.stage} disabled=${!edit} onChange=${e => set('stage', e.target.value)}>${KH_ST.filter(x => x[0] !== 'won' || f.stage === 'won').filter(x => x[0] !== 'lost' || f.stage === 'lost').map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select>${f.stage === 'lost' && L && L.lostWhy ? html`<span class="hint">Lý do: ${L.lostWhy}</span>` : null}</div>
-        <div class="field"><label class="lab" for="kl-ow">Người phụ trách</label><select id="kl-ow" class="sel" value=${f.owner} disabled=${!edit} onChange=${e => set('owner', e.target.value)}><option value="">Chưa giao</option>${staff.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></div>
-      </div>
-      <div class="kh-remind">
-        <div class="grid2 al-top">
-          <div class="field"><label class="lab" for="kl-nx">Ngày nhắc tiếp</label><input id="kl-nx" class="inp" type="date" value=${f.next} disabled=${!edit} onInput=${e => set('next', e.target.value)}/>${edit ? html`<div class="acts">${[[1, 'Mai'], [3, '+3 ngày'], [7, '+1 tuần'], [30, '+1 tháng']].map(q => html`<button key=${q[0]} type="button" class="btn xs" onClick=${() => quick(q[0])}>${q[1]}</button>`)}${f.next ? html`<button type="button" class="btn xs bare" onClick=${() => set('next', '')}>Bỏ nhắc</button>` : null}</div>` : null}</div>
-          <div class="field"><label class="lab" for="kl-nn">Việc cần làm khi tới ngày</label><input id="kl-nn" class="inp" value=${f.nextNote} disabled=${!edit} placeholder="VD: gọi hỏi brief, gửi lại báo giá, chúc Tết" onInput=${e => set('nextNote', e.target.value)}/><span class="hint">Tới ngày, chuông báo người phụ trách.</span></div>
-        </div>
-      </div>
-      ${L ? html`<section class="kh-log" aria-label="Nhật ký chăm sóc">
-        <h3>Nhật ký chăm sóc</h3>
-        ${edit ? html`<div class="kh-log-add"><select class="sel sm auto" value=${act.type} aria-label="Kênh" onChange=${e => setAct({type: e.target.value, text: act.text})}>${KH_ACT.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select><input class="inp sm" value=${act.text} placeholder="Đã trao đổi gì, khách phản hồi ra sao" aria-label="Nội dung liên hệ" onInput=${e => setAct({type: act.type, text: e.target.value})} onKeyDown=${e => { if(e.key === 'Enter'){ e.preventDefault(); addAct(); } }}/><button type="button" class="btn sm" disabled=${!act.text.trim()} onClick=${addAct}><${Ic} n="plus" s=${16}/>Ghi</button></div>` : null}
-        ${L.acts.length ? html`<ul class="kh-acts">${L.acts.map(a => html`<li key=${a.id}><span class="kh-at nw">${fD(ymd(new Date(a.at)))}</span><span class="in-tag">${a.type}</span><span class="kh-tx">${a.text}</span><span class="meta nw">${nameOf(D, a.by)}</span></li>`)}</ul>` : html`<p class="meta">Chưa ghi lần liên hệ nào.</p>`}
-      </section>` : null}
-      <div class="grid2 al-top">
-        <div class="field"><label class="lab" for="kl-co">Công ty, thương hiệu</label><input id="kl-co" class="inp" list="kh-clients" value=${f.company} disabled=${!edit} placeholder="VD: Công ty ABC" onInput=${e => set('company', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kl-nm">Người liên hệ</label><input id="kl-nm" class="inp" value=${f.name} disabled=${!edit} placeholder="Tên, chức vụ" onInput=${e => set('name', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kl-ph">Điện thoại, Zalo</label><input id="kl-ph" class="inp" inputmode="tel" value=${f.phone} disabled=${!edit} onInput=${e => set('phone', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kl-em">Email<em class="opt-tag">không bắt buộc</em></label><input id="kl-em" class="inp" type="email" value=${f.email} disabled=${!edit} onInput=${e => set('email', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kl-src">Nguồn</label><select id="kl-src" class="sel" value=${f.src} disabled=${!edit} onChange=${e => set('src', e.target.value)}>${KH_SRC.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select></div>
-        <div class="field"><label class="lab" for="kl-svc">Dịch vụ quan tâm</label><select id="kl-svc" class="sel" value=${f.svc} disabled=${!edit} onChange=${e => set('svc', e.target.value)}>${KH_SVC.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select></div>
-      </div>
-      <div class="field"><label class="lab" for="kl-need">Nhu cầu</label><textarea id="kl-need" class="inp" rows="2" value=${f.need} disabled=${!edit} placeholder="Khách muốn làm gì, cho dịp nào, khi nào cần" onInput=${e => set('need', e.target.value)}></textarea></div>
-      <div class="grid2 al-top">
-        <div class="field"><label class="lab" for="kl-bud">Ngân sách khách nói</label><select id="kl-bud" class="sel" value=${f.budget} disabled=${!edit} onChange=${e => set('budget', e.target.value)}>${KH_BUD.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select></div>
-        <div class="field"><label class="lab" for="kl-q">Số tiền báo giá (triệu)</label><input id="kl-q" class="inp" inputmode="decimal" value=${f.quote} disabled=${!edit} placeholder="VD: 120" onInput=${e => set('quote', e.target.value)}/>${numM(f.quote) ? html`<span class="hint">${fM(numM(f.quote))}</span>` : null}</div>
-        <div class="field"><label class="lab" for="kl-bl">Link brief<em class="opt-tag">không bắt buộc</em></label><input id="kl-bl" class="inp" type="url" value=${f.briefUrl} disabled=${!edit} placeholder="https://…" onInput=${e => set('briefUrl', e.target.value)}/>${safeUrl(f.briefUrl) ? html`<a class="hint" href=${f.briefUrl} target="_blank" rel="noopener">Mở brief</a>` : null}</div>
-        <div class="field"><label class="lab" for="kl-ql">Link báo giá<em class="opt-tag">không bắt buộc</em></label><input id="kl-ql" class="inp" type="url" value=${f.quoteUrl} disabled=${!edit} placeholder="https://…" onInput=${e => set('quoteUrl', e.target.value)}/>${safeUrl(f.quoteUrl) ? html`<a class="hint" href=${f.quoteUrl} target="_blank" rel="noopener">Mở báo giá</a>` : null}</div>
-      </div>
-      <div class="field"><label class="lab" for="kl-no">Ghi chú chăm sóc, upsell<em class="opt-tag">không bắt buộc</em></label><textarea id="kl-no" class="inp" rows="2" value=${f.note} disabled=${!edit} placeholder="Sở thích, người ra quyết định, dịp có thể bán thêm" onInput=${e => set('note', e.target.value)}></textarea></div>
-      ${lose ? html`<div class="kh-lose"><span class="lab">Vì sao không chốt?</span><div class="acts">${KH_WHY.map(w => html`<button key=${w} type="button" class=${'btn xs'+(lose === w ? ' primary' : '')} onClick=${() => setLose(w)}>${w}</button>`)}</div><div class="acts"><button type="button" class="btn sm danger" onClick=${doLose}>Ghi không chốt</button><button type="button" class="btn sm" onClick=${() => setLose(null)}>Thôi</button></div></div>` : null}
+      ${L ? html`
+        ${flow}
+        ${who || L.phone || L.need || L.note ? html`<div class="kh-who">
+          ${who || L.phone ? html`<p>${who}${who && L.phone ? ', ' : ''}${L.phone ? html`<a href=${'tel:'+L.phone.replace(/[^\d+]/g, '')}>${L.phone}</a>` : null}</p>` : null}
+          ${L.need ? html`<p class="meta">${L.need}</p>` : null}
+          ${L.note ? html`<p class="meta">${L.note}</p>` : null}
+        </div>` : null}
+        <section class="kh-care" aria-label="Chăm sóc">
+          ${remind}
+          <div class="grid2 al-top">${fQuote}${fOwner}</div>
+          ${edit ? html`<div class="kh-log-add"><select class="sel auto" value=${act.type} aria-label="Kênh liên hệ" onChange=${e => setAct({type: e.target.value, text: act.text})}>${KH_ACT.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select><input class="inp" value=${act.text} placeholder="Ghi lần liên hệ mới" aria-label="Nội dung lần liên hệ mới" onInput=${e => setAct({type: act.type, text: e.target.value})}/></div>` : null}
+          ${L.acts.length ? html`<ul class="kh-acts">${(more ? L.acts : L.acts.slice(0, 3)).map(a => html`<li key=${a.id}><span class="kh-at nw">${fD(ymd(new Date(a.at)))}</span><span class="in-tag">${a.type}</span><span class="kh-tx">${a.text}</span><span class="meta nw">${nameOf(D, a.by)}</span></li>`)}</ul>` : null}
+          ${L.acts.length > 3 ? html`<button type="button" class="btn xs bare kh-all" aria-expanded=${more} onClick=${() => setMore(!more)}>${more ? 'Thu gọn' : 'Xem cả '+L.acts.length+' lần'}</button>` : null}
+        </section>
+        <details class="kh-more"><summary>Thông tin khách</summary><div class="kh-more-b">${main}${extra()}</div></details>`
+      : html`
+        ${main}
+        ${remind}
+        <details class="kh-more"><summary>Thêm chi tiết</summary><div class="kh-more-b">
+          ${extra(html`${pick('stage', 'kl-st', 'Đang ở bước', steps.map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`))}${fOwner}${fQuote}`)}
+        </div></details>`}
       <div class="form-foot">
-        ${L && edit && L.open && !lose ? html`<button type="button" class="btn sm primary" disabled=${!ok} onClick=${win}><${Ic} n="check" s=${16}/>Đã ký, tạo hợp đồng</button><button type="button" class="btn sm" onClick=${() => setLose(KH_WHY[0])}>Không chốt</button>` : null}
-        ${L && edit && !L.open && L.stage === 'lost' ? html`<button type="button" class="btn sm" onClick=${reopen}>Mở lại lead</button>` : null}
-        ${hd ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'kh-hd', id: hd.id})}>Xem hợp đồng</button>` : null}
-        ${L && edit && meId() === 'hao' ? html`<button type="button" class="btn sm bare" onClick=${del}><${Ic} n="trash" s=${16}/>Xóa</button>` : null}
+        ${L && edit && meId() === 'hao' ? html`<button type="button" class="icon-btn bare" aria-label="Xóa lead" title="Xóa lead" onClick=${del}><${Ic} n="trash" s=${17}/></button>` : null}
         <span class="sp"></span>
-        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok}><${Ic} n="check"/>${L ? 'Lưu' : 'Thêm lead'}</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
+        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok}>${L ? 'Lưu' : 'Thêm lead'}</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
       </div>
     </form>
     <datalist id="kh-clients">${Object.keys(K.cs).map(k => html`<option key=${k} value=${K.cs[k].name}/>`)}</datalist>
@@ -5570,6 +5722,7 @@ function KhContractForm({D, id, pre, fresh}){
   const set = (k, v) => setF(x => Object.assign({}, x, {[k]: v}));
   const setPay = (i, k, v) => setPays(list => list.map((p, j) => j === i ? Object.assign({}, p, {[k]: v}, k === 'paid' ? {paidAt: v ? (p.paidAt || D.t) : ''} : {}) : p));
   const value = numM(f.value), plan = sum(pays.map(p => numM(p.a)));
+  const got = sum(pays.filter(p => p.paid).map(p => numM(p.a))), lateAmt = f.st === 'cancel' ? 0 : sum(pays.filter(p => !p.paid && p.due && p.due < D.t).map(p => numM(p.a)));
   const ok = !!f.name.trim() && (f.cid !== '+' || !!f.cname.trim());
   const split = () => { if(!value) { toast('Nhập giá trị hợp đồng trước.', 'warn'); return; } const a = [.5, .3, .2].map(x => Math.round(value * x * 10) / 10); a[2] = Math.round((value - a[0] - a[1]) * 10) / 10;
     setPays([{n: 'Đợt 1: cọc khi ký', a: mIn(a[0]), due: f.signed || D.t}, {n: 'Đợt 2: khi duyệt V1', a: mIn(a[1]), due: ''}, {n: 'Đợt 3: khi nghiệm thu', a: mIn(a[2]), due: f.due || ''}].map(p => Object.assign(p, {id: rid('tt'), paid: false, paidAt: ''}))); };
@@ -5591,41 +5744,46 @@ function KhContractForm({D, id, pre, fresh}){
   const clients = Object.keys(K.cs).map(k => K.cs[k]).sort((a, b) => a.name.localeCompare(b.name));
   const freeP = D.projects.filter(p => pids.indexOf(p.id) < 0 && p.status !== 'cancelled');
   const staff = D.staffList.filter(s => s.active !== false || s.id === f.owner);
-  return html`<${Modal} title=${H ? H.name : 'Thêm hợp đồng'} wide onClose=${closeModal}>
+  return html`<${Modal} title=${H ? H.name : 'Hợp đồng mới'} wide onClose=${closeModal}>
     <form class="kh-form" onSubmit=${e => { e.preventDefault(); save(); }}>
-      ${fresh ? html`<div class="hint-box">Đã tạo hợp đồng từ lead. Kiểm tra giá trị, chia đợt thu và gắn dự án trên bảng rồi bấm Lưu.</div>` : null}
-      <div class="field"><label class="lab" for="kh-nm">Tên hợp đồng, hạng mục</label><input id="kh-nm" class="inp" value=${f.name} disabled=${!edit} placeholder="VD: TVC Tết 2027" onInput=${e => set('name', e.target.value)}/></div>
+      ${fresh ? html`<div class="hint-box">Đã tạo từ lead. Kiểm tra giá trị, chia đợt thu rồi bấm Lưu.</div>` : null}
+      ${H && value ? html`<${KhMoney} big got=${got} value=${value} late=${lateAmt}/>` : null}
+      <div class="field"><label class="lab" for="kh-nm">Tên hợp đồng</label><input id="kh-nm" class="inp" value=${f.name} disabled=${!edit} placeholder="VD: TVC Tết 2027" onInput=${e => set('name', e.target.value)}/></div>
       <div class="grid2 al-top">
-        <div class="field"><label class="lab" for="kh-cl">Khách hàng</label><select id="kh-cl" class="sel" value=${f.cid} disabled=${!edit} onChange=${e => set('cid', e.target.value)}><option value="">Chọn khách</option>${clients.map(c => html`<option key=${c.id} value=${c.id}>${c.name}</option>`)}<option value="+">+ Khách mới</option></select>${f.cid === '+' ? html`<input class="inp" value=${f.cname} placeholder="Tên khách mới" aria-label="Tên khách mới" onInput=${e => set('cname', e.target.value)}/>` : null}</div>
-        <div class="field"><label class="lab" for="kh-st">Tình trạng hợp đồng</label><select id="kh-st" class="sel" value=${f.st} disabled=${!edit} onChange=${e => set('st', e.target.value)}>${HD_ST.map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select></div>
-        <div class="field"><label class="lab" for="kh-v">Giá trị (triệu)</label><input id="kh-v" class="inp" inputmode="decimal" value=${f.value} disabled=${!edit} placeholder="VD: 250" onInput=${e => set('value', e.target.value)}/>${value ? html`<span class="hint">${fM(value)}</span>` : null}</div>
-        <div class="field"><label class="lab" for="kh-ow">Người phụ trách</label><select id="kh-ow" class="sel" value=${f.owner} disabled=${!edit} onChange=${e => set('owner', e.target.value)}><option value="">Chưa giao</option>${staff.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></div>
+        <div class="field"><label class="lab" for="kh-cl">Khách</label><select id="kh-cl" class="sel" value=${f.cid} disabled=${!edit} onChange=${e => set('cid', e.target.value)}><option value="">Chọn khách</option>${clients.map(c => html`<option key=${c.id} value=${c.id}>${c.name}</option>`)}<option value="+">+ Khách mới</option></select>${f.cid === '+' ? html`<input class="inp" value=${f.cname} placeholder="Tên khách mới" aria-label="Tên khách mới" onInput=${e => set('cname', e.target.value)}/>` : null}</div>
+        <div class="field"><label class="lab" for="kh-v">Giá trị (triệu)</label><input id="kh-v" class="inp" inputmode="decimal" value=${f.value} disabled=${!edit} placeholder="VD: 250" onInput=${e => set('value', e.target.value)}/>${value && mIn(value) !== String(f.value).trim() ? html`<span class="hint">${fM(value)}</span>` : null}</div>
+        <div class="field"><label class="lab" for="kh-st">Tình trạng</label><select id="kh-st" class="sel" value=${f.st} disabled=${!edit} onChange=${e => set('st', e.target.value)}>${HD_ST.map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select></div>
         <div class="field"><label class="lab" for="kh-sg">Ngày ký</label><input id="kh-sg" class="inp" type="date" value=${f.signed} disabled=${!edit} onInput=${e => set('signed', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kh-du">Hạn giao<em class="opt-tag">không bắt buộc</em></label><input id="kh-du" class="inp" type="date" value=${f.due} disabled=${!edit} onInput=${e => set('due', e.target.value)}/></div>
       </div>
-      <div class="field"><label class="lab" for="kh-url">Link file hợp đồng<em class="opt-tag">không bắt buộc</em></label><input id="kh-url" class="inp" type="url" value=${f.url} disabled=${!edit} placeholder="https://drive.google.com/…" onInput=${e => set('url', e.target.value)}/>${safeUrl(f.url) ? html`<a class="hint" href=${f.url} target="_blank" rel="noopener">Mở file</a>` : null}</div>
       <section class="kh-sub" aria-label="Các đợt thu">
-        <div class="kh-sub-h"><h3>Các đợt thu</h3><span class="meta">${pays.length ? 'Đã chia '+fM(plan)+(value ? ' / '+fM(value) : '') : 'Chưa chia đợt'}</span><span class="sp"></span>${edit && !pays.length ? html`<button type="button" class="btn xs" onClick=${split}>Chia 50/30/20</button>` : null}${edit ? html`<button type="button" class="btn xs" onClick=${() => setPays(pays.concat([{id: rid('tt'), n: 'Đợt '+(pays.length + 1), a: '', due: '', paid: false, paidAt: ''}]))}><${Ic} n="plus" s=${14}/>Thêm đợt</button>` : null}</div>
-        ${value && pays.length && Math.abs(plan - value) > .05 ? html`<p class="warn-t kh-warn">Tổng các đợt ${plan > value ? 'vượt' : 'thiếu'} ${fM(Math.abs(plan - value))} so với giá trị hợp đồng.</p>` : null}
-        ${pays.length ? html`<ul class="kh-pays">${pays.map((p, i) => { const late = !p.paid && p.due && p.due < D.t; return html`<li key=${p.id} class=${late ? 'late' : ''}>
+        <div class="kh-sub-h"><h3>Đợt thu</h3>${pays.length ? html`<span class="meta num">đã chia ${fM(plan)}${value ? ' / '+fM(value) : ''}</span>` : null}<span class="sp"></span>${edit && !pays.length ? html`<button type="button" class="btn xs" onClick=${split}>Chia 50/30/20</button>` : null}${edit ? html`<button type="button" class="btn xs" onClick=${() => setPays(pays.concat([{id: rid('tt'), n: 'Đợt '+(pays.length + 1), a: '', due: '', paid: false, paidAt: ''}]))}><${Ic} n="plus" s=${14}/>Đợt</button>` : null}</div>
+        ${value && pays.length && Math.abs(plan - value) > .05 ? html`<p class="warn-t kh-warn">Các đợt ${plan > value ? 'vượt' : 'thiếu'} ${fM(Math.abs(plan - value))} so với giá trị.</p>` : null}
+        ${pays.length ? html`<ul class="kh-pays">${pays.map((p, i) => { const late = !p.paid && p.due && p.due < D.t; return html`<li key=${p.id}>
           <input class="inp sm" value=${p.n} disabled=${!edit} placeholder="Tên đợt" aria-label="Tên đợt" onInput=${e => setPay(i, 'n', e.target.value)}/>
           <input class="inp sm kh-a" inputmode="decimal" value=${p.a} disabled=${!edit} placeholder="Triệu" aria-label="Số tiền (triệu)" onInput=${e => setPay(i, 'a', e.target.value)}/>
           <input class="inp sm" type="date" value=${p.due} disabled=${!edit} aria-label="Hạn thu" onInput=${e => setPay(i, 'due', e.target.value)}/>
-          <label class="check"><input type="checkbox" checked=${p.paid} disabled=${!edit} onChange=${e => setPay(i, 'paid', e.target.checked)}/>${p.paid ? 'Đã thu '+fD(p.paidAt) : late ? html`<span class="bad-t">Quá hạn</span>` : 'Chưa thu'}</label>
+          <button type="button" class=${'kh-paid'+(p.paid ? ' on' : late ? ' late' : '')} aria-pressed=${p.paid} disabled=${!edit} title=${p.paid ? 'Bấm để bỏ đánh dấu đã thu' : 'Bấm khi đã thu đợt này'} onClick=${() => setPay(i, 'paid', !p.paid)}>${p.paid ? html`<${Ic} n="check" s=${14}/>Đã thu ${fD(p.paidAt)}` : late ? 'Quá hạn' : 'Chưa thu'}</button>
           ${edit ? html`<button type="button" class="icon-btn sm bare" aria-label="Bỏ đợt này" onClick=${() => setPays(pays.filter((q, j) => j !== i))}><${Ic} n="x" s=${14}/></button>` : null}
-        </li>`; })}</ul>` : null}
+        </li>`; })}</ul>` : html`<p class="meta">Chưa chia đợt.</p>`}
       </section>
       <section class="kh-sub" aria-label="Dự án trên bảng">
-        <div class="kh-sub-h"><h3>Dự án trên bảng</h3><span class="meta">Gắn job sản xuất để thấy tiến độ cạnh tiền thu</span></div>
-        ${pids.length ? html`<ul class="kh-prj">${pids.map(pid => { const p = D.pmap[pid]; if(!p) return null; return html`<li key=${pid}><a href=${'#job-'+pid} onClick=${() => closeModal()}>${p.name}</a>${p.code ? html`<span class="code meta">${p.code}</span>` : null}<span class=${'st sm '+pStatus(p)[0]}>${pStatus(p)[1]}</span><span class="meta">${p.total ? 'Xong '+p.doneN+'/'+p.total+' bước' : ''}${p.deadline ? ', giao '+fD(p.deadline) : ''}</span>${edit ? html`<button type="button" class="icon-btn sm bare" aria-label=${'Bỏ gắn '+p.name} onClick=${() => setPids(pids.filter(x => x !== pid))}><${Ic} n="x" s=${14}/></button>` : null}</li>`; })}</ul>` : null}
-        ${edit && freeP.length ? html`<select class="sel sm" value="" aria-label="Gắn dự án" onChange=${e => { if(e.target.value) setPids(pids.concat([e.target.value])); }}><option value="">+ Gắn dự án…</option>${freeP.map(p => html`<option key=${p.id} value=${p.id}>${(p.code ? p.code+'  ' : '')+p.name}</option>`)}</select>` : null}
+        <div class="kh-sub-h"><h3>Dự án</h3><${Help} label="gắn dự án" text="Gắn job sản xuất trên bảng để thấy tiến độ cạnh tiền thu."/></div>
+        ${pids.length ? html`<ul class="kh-prj">${pids.map(pid => { const p = D.pmap[pid]; if(!p) return null; return html`<li key=${pid}><a href=${'#job-'+pid} onClick=${() => closeModal()}>${p.name}</a><span class=${'st sm '+pStatus(p)[0]}>${pStatus(p)[1]}</span><span class="meta">${p.total ? p.doneN+'/'+p.total+' bước' : ''}${p.deadline ? (p.total ? ', ' : '')+'giao '+fD(p.deadline) : ''}</span>${edit ? html`<button type="button" class="icon-btn sm bare" aria-label=${'Bỏ gắn '+p.name} onClick=${() => setPids(pids.filter(x => x !== pid))}><${Ic} n="x" s=${14}/></button>` : null}</li>`; })}</ul>` : null}
+        ${edit && freeP.length ? html`<select class="sel sm kh-add" value="" aria-label="Gắn dự án" onChange=${e => { if(e.target.value) setPids(pids.concat([e.target.value])); }}><option value="">+ Gắn dự án…</option>${freeP.map(p => html`<option key=${p.id} value=${p.id}>${(p.code ? p.code+'  ' : '')+p.name}</option>`)}</select>` : null}
       </section>
-      <div class="field"><label class="lab" for="kh-no">Ghi chú<em class="opt-tag">không bắt buộc</em></label><textarea id="kh-no" class="inp" rows="2" value=${f.note} disabled=${!edit} onInput=${e => set('note', e.target.value)}></textarea></div>
+      <details class="kh-more"><summary>Thêm chi tiết</summary><div class="kh-more-b">
+        <div class="grid2 al-top">
+          <div class="field"><label class="lab" for="kh-ow">Phụ trách</label><select id="kh-ow" class="sel" value=${f.owner} disabled=${!edit} onChange=${e => set('owner', e.target.value)}><option value="">Chưa giao</option>${staff.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></div>
+          <div class="field"><label class="lab" for="kh-du">Hạn giao</label><input id="kh-du" class="inp" type="date" value=${f.due} disabled=${!edit} onInput=${e => set('due', e.target.value)}/></div>
+        </div>
+        <div class="field"><label class="lab" for="kh-url">Link file hợp đồng</label><input id="kh-url" class="inp" type="url" value=${f.url} disabled=${!edit} placeholder="https://drive.google.com/…" onInput=${e => set('url', e.target.value)}/>${safeUrl(f.url) ? html`<a class="hint" href=${f.url} target="_blank" rel="noopener">Mở file</a>` : null}</div>
+        <div class="field"><label class="lab" for="kh-no">Ghi chú</label><textarea id="kh-no" class="inp" rows="2" value=${f.note} disabled=${!edit} onInput=${e => set('note', e.target.value)}></textarea></div>
+      </div></details>
       <div class="form-foot">
-        ${H && edit && meId() === 'hao' ? html`<button type="button" class="btn sm bare" onClick=${del}><${Ic} n="trash" s=${16}/>Xóa</button>` : null}
-        ${H && H.c ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'kh-c', id: H.c.id})}>Xem khách ${H.c.name}</button>` : null}
+        ${H && edit && meId() === 'hao' ? html`<button type="button" class="icon-btn bare" aria-label="Xóa hợp đồng" title="Xóa hợp đồng" onClick=${del}><${Ic} n="trash" s=${17}/></button>` : null}
+        ${H && H.c ? html`<button type="button" class="btn sm bare" onClick=${() => openModal({type: 'kh-c', id: H.c.id})}>Xem khách</button>` : null}
         <span class="sp"></span>
-        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok}><${Ic} n="check"/>Lưu</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
+        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok}>Lưu</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
       </div>
     </form>
   <//>`;
@@ -5645,29 +5803,36 @@ function KhClientForm({D, id}){
   const hs = c ? K.hs.filter(h => h.cid === c.id) : [], ls = c ? K.ls.filter(L => L.cid === c.id || (!L.cid && norm(L.company).trim() === norm(c.name).trim())) : [];
   const prj = c ? khClientProjects(D, K, c) : [], live = hs.filter(h => !h.dead);
   const del = () => { if(hs.length){ toast('Khách còn hợp đồng, xóa hợp đồng trước.', 'warn'); return; } if(!window.confirm('Xóa khách "'+c.name+'"?')) return; khSave({c: {[c.id]: null}}, 'xóa khách '+c.name); closeModal(); };
-  const codes = clientList(D);
-  return html`<${Modal} title=${c ? c.name : 'Thêm khách'} wide onClose=${closeModal}>
+  const codes = clientList(D), val = sum(live.map(h => h.value));
+  const info = html`<div class="grid2 al-top">
+      <div class="field"><label class="lab" for="kc-nm">Tên khách</label><input id="kc-nm" class="inp" value=${f.name} disabled=${!edit} onInput=${e => set('name', e.target.value)}/></div>
+      <div class="field"><label class="lab" for="kc-cd">Mã khách<${Help} label="mã khách" text="Mã khách trong Job ID. Có mã thì dự án YYMM_MÃ_… tự hiện ở khách này."/></label><input id="kc-cd" class="inp code" list="kh-codes" value=${f.code} disabled=${!edit} placeholder="VD: ABC" onInput=${e => set('code', e.target.value.toUpperCase())}/></div>
+      <div class="field"><label class="lab" for="kc-ct">Người liên hệ</label><input id="kc-ct" class="inp" value=${f.contact} disabled=${!edit} onInput=${e => set('contact', e.target.value)}/></div>
+      <div class="field"><label class="lab" for="kc-ph">Điện thoại, Zalo</label><input id="kc-ph" class="inp" inputmode="tel" value=${f.phone} disabled=${!edit} onInput=${e => set('phone', e.target.value)}/></div>
+      <div class="field"><label class="lab" for="kc-em">Email</label><input id="kc-em" class="inp" type="email" value=${f.email} disabled=${!edit} onInput=${e => set('email', e.target.value)}/></div>
+      <div class="field"><label class="lab" for="kc-no">Ghi chú</label><input id="kc-no" class="inp" value=${f.note} disabled=${!edit} onInput=${e => set('note', e.target.value)}/></div>
+    </div>`;
+  const who = c ? [c.code, c.contact].filter(Boolean).join(', ') : '';
+  return html`<${Modal} title=${c ? c.name : 'Khách mới'} wide=${!!c} onClose=${closeModal}>
     <form class="kh-form" onSubmit=${e => { e.preventDefault(); save(); }}>
-      ${c ? html`<div class="stats kh-cstats"><div class="stat"><b>${fM(sum(live.map(h => h.value)))}</b><span>${live.length} hợp đồng</span></div><div class="stat"><b>${fM(sum(live.map(h => h.got)))}</b><span>Đã thu</span></div><div class="stat"><b>${fM(sum(live.map(h => h.left)))}</b><span>Còn phải thu</span></div>${sum(live.map(h => h.lateAmt)) ? html`<div class="stat bad"><b>${fM(sum(live.map(h => h.lateAmt)))}</b><span>Quá hạn</span></div>` : null}</div>` : null}
-      <div class="grid2 al-top">
-        <div class="field"><label class="lab" for="kc-nm">Tên khách</label><input id="kc-nm" class="inp" value=${f.name} disabled=${!edit} onInput=${e => set('name', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kc-cd">Mã khách trong Job ID<em class="opt-tag">không bắt buộc</em></label><input id="kc-cd" class="inp code" list="kh-codes" value=${f.code} disabled=${!edit} placeholder="VD: ABC" onInput=${e => set('code', e.target.value.toUpperCase())}/><span class="hint">Có mã thì dự án <span class="code">YYMM_${f.code || 'MÃ'}_…</span> tự hiện ở đây.</span></div>
-        <div class="field"><label class="lab" for="kc-ct">Người liên hệ</label><input id="kc-ct" class="inp" value=${f.contact} disabled=${!edit} onInput=${e => set('contact', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kc-ph">Điện thoại, Zalo</label><input id="kc-ph" class="inp" value=${f.phone} disabled=${!edit} onInput=${e => set('phone', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kc-em">Email</label><input id="kc-em" class="inp" type="email" value=${f.email} disabled=${!edit} onInput=${e => set('email', e.target.value)}/></div>
-        <div class="field"><label class="lab" for="kc-no">Ghi chú</label><input id="kc-no" class="inp" value=${f.note} disabled=${!edit} onInput=${e => set('note', e.target.value)}/></div>
-      </div>
       ${c ? html`
-        <section class="kh-sub" aria-label="Hợp đồng"><div class="kh-sub-h"><h3>Hợp đồng</h3>${edit ? html`<span class="sp"></span><button type="button" class="btn xs" onClick=${() => openModal({type: 'kh-hd', pre: {cid: c.id}})}><${Ic} n="plus" s=${14}/>Hợp đồng</button>` : null}</div>
-          ${hs.length ? html`<ul class="kh-mini">${hs.map(h => html`<li key=${h.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-hd', id: h.id})}>${h.name}</button><${KhStage} k=${h.st} map=${HD_STL}/><span class="meta num">${fM(h.value)}, đã thu ${fM(h.got)}</span>${h.lateAmt ? html`<span class="bad-t meta">quá hạn ${fM(h.lateAmt)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có hợp đồng.</p>`}</section>
-        <section class="kh-sub" aria-label="Lead, chăm sóc"><div class="kh-sub-h"><h3>Lead, chăm sóc</h3>${edit ? html`<span class="sp"></span><button type="button" class="btn xs" onClick=${() => openModal({type: 'kh-lead', pre: {company: c.name, name: c.contact || '', phone: c.phone || '', email: c.email || '', src: 'Khách cũ', nextNote: 'Hỏi nhu cầu mới'}})}><${Ic} n="plus" s=${14}/>Lead mới cho khách này</button>` : null}</div>
-          ${ls.length ? html`<ul class="kh-mini">${ls.map(L => html`<li key=${L.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-lead', id: L.id})}>${L.need || L.svc || L.label}</button><${KhStage} k=${L.stage}/><${KhNext} L=${L} t=${D.t}/></li>`)}</ul>` : html`<p class="meta">Chưa có lead.</p>`}</section>
-        <section class="kh-sub" aria-label="Dự án"><div class="kh-sub-h"><h3>Dự án trên bảng</h3></div>
-          ${prj.length ? html`<ul class="kh-mini">${prj.map(p => html`<li key=${p.id}><a href=${'#job-'+p.id} onClick=${() => closeModal()}>${p.name}</a><span class=${'st sm '+pStatus(p)[0]}>${pStatus(p)[1]}</span>${p.value ? html`<span class="meta">Giá trị trên dự án ${fM(p.value)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có dự án. Gắn dự án trong hợp đồng, hoặc điền mã khách.</p>`}</section>` : null}
+        ${who || c.phone || c.note ? html`<div class="kh-who">
+          ${who || c.phone ? html`<p>${who}${who && c.phone ? ', ' : ''}${c.phone ? html`<a href=${'tel:'+c.phone.replace(/[^\d+]/g, '')}>${c.phone}</a>` : null}</p>` : null}
+          ${c.note ? html`<p class="meta">${c.note}</p>` : null}
+        </div>` : null}
+        ${val ? html`<${KhMoney} big got=${sum(live.map(h => h.got))} value=${val} late=${sum(live.map(h => h.lateAmt))}/>` : null}
+        <section class="kh-sub first" aria-label="Hợp đồng"><div class="kh-sub-h"><h3>Hợp đồng</h3><span class="sp"></span>${edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm hợp đồng cho khách này" title="Thêm hợp đồng" onClick=${() => openModal({type: 'kh-hd', pre: {cid: c.id}})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
+          ${hs.length ? html`<ul class="kh-mini">${hs.map(h => html`<li key=${h.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-hd', id: h.id})}>${h.name}</button><${KhStage} k=${h.st} map=${HD_STL}/><span class="meta num">${fM(h.got)} / ${fM(h.value)}</span>${h.lateAmt ? html`<span class="bad-t meta">quá hạn ${fM(h.lateAmt)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có.</p>`}</section>
+        <section class="kh-sub" aria-label="Lead"><div class="kh-sub-h"><h3>Lead</h3><span class="sp"></span>${edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm lead mới cho khách này" title="Thêm lead" onClick=${() => openModal({type: 'kh-lead', pre: {company: c.name, name: c.contact || '', phone: c.phone || '', email: c.email || '', src: 'Khách cũ', nextNote: 'Hỏi nhu cầu mới'}})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
+          ${ls.length ? html`<ul class="kh-mini">${ls.map(L => html`<li key=${L.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-lead', id: L.id})}>${L.need || L.svc || L.label}</button><${KhStage} k=${L.stage}/><${KhNext} L=${L} t=${D.t}/></li>`)}</ul>` : html`<p class="meta">Chưa có.</p>`}</section>
+        <section class="kh-sub" aria-label="Dự án"><div class="kh-sub-h"><h3>Dự án</h3></div>
+          ${prj.length ? html`<ul class="kh-mini">${prj.map(p => html`<li key=${p.id}><a href=${'#job-'+p.id} onClick=${() => closeModal()}>${p.name}</a><span class=${'st sm '+pStatus(p)[0]}>${pStatus(p)[1]}</span>${p.value ? html`<span class="meta num">${fM(p.value)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có. Gắn dự án trong hợp đồng, hoặc điền mã khách.</p>`}</section>
+        <details class="kh-more"><summary>Thông tin khách</summary><div class="kh-more-b">${info}</div></details>`
+      : info}
       <div class="form-foot">
-        ${c && edit && meId() === 'hao' ? html`<button type="button" class="btn sm bare" onClick=${del}><${Ic} n="trash" s=${16}/>Xóa</button>` : null}
+        ${c && edit && meId() === 'hao' ? html`<button type="button" class="icon-btn bare" aria-label="Xóa khách" title="Xóa khách" onClick=${del}><${Ic} n="trash" s=${17}/></button>` : null}
         <span class="sp"></span>
-        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!f.name.trim()}><${Ic} n="check"/>Lưu</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
+        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!f.name.trim()}>Lưu</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
       </div>
     </form>
     <datalist id="kh-codes">${codes.map(x => html`<option key=${x.code} value=${x.code}>${x.name}</option>`)}</datalist>
@@ -5675,116 +5840,97 @@ function KhClientForm({D, id}){
 }
 
 /* ----- trang Khách hàng ----- */
-function KhLeadTab({D, K, q, me}){
-  const [fs, setFs] = useState('open'), [fo, setFo] = useState('');
+/* danh sách gom nhóm: groups = [[khóa, tên nhóm, các dòng, tông màu]]; nhóm trống bỏ qua, tên rỗng thì không có dòng tiêu đề */
+function KhGroups({groups, row, empty}){
+  const gs = groups.filter(g => g[2].length);
+  if(!gs.length) return html`<div class="empty kh-empty">${empty}</div>`;
+  return html`<ul class="kh-list">${gs.map(g => html`${g[1] ? html`<li key=${'g'+g[0]} class=${'kh-grp '+(g[3] || '')}>${g[1]}<span class="num">${g[2].length}</span></li>` : null}${g[2].map(row)}`)}</ul>`;
+}
+function KhLeadTab({D, K, q, fs, fo}){
   const k = norm(q);
   const base = K.ls.filter(L => (!fo || (fo === '-' ? !L.owner : L.owner === fo)) && (!k || norm([L.company, L.name, L.phone, L.need, L.svc].join(' ')).indexOf(k) >= 0));
-  const pick = {open: base.filter(L => L.open), won: base.filter(L => L.stage === 'won'), lost: base.filter(L => L.stage === 'lost'), all: base}[fs];
-  const list = pick.slice().sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1) || String(a.next || '').localeCompare(String(b.next || '')) || (b.at || 0) - (a.at || 0));
-  const owners = D.staffList.filter(s => K.ls.some(L => L.owner === s.id));
-  return html`
-    <div class="toolbar">
-      <div class="seg soft kh-f" role="group" aria-label="Lọc lead">${[['open', 'Đang theo dõi', base.filter(L => L.open).length], ['won', 'Đã ký', base.filter(L => L.stage === 'won').length], ['lost', 'Không chốt', base.filter(L => L.stage === 'lost').length], ['all', 'Tất cả', base.length]].map(o => html`<button key=${o[0]} type="button" class=${fs === o[0] ? 'on' : ''} aria-pressed=${fs === o[0]} onClick=${() => setFs(o[0])}>${o[1]}<span class="seg-n num">${o[2]}</span></button>`)}</div>
-      <select class="sel auto" value=${fo} onChange=${e => setFo(e.target.value)} aria-label="Lọc theo người phụ trách"><option value="">Mọi người phụ trách</option>${owners.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}${K.ls.some(L => !L.owner) ? html`<option value="-">Chưa giao</option>` : null}</select>
-    </div>
-    <section class="panel flush" aria-label="Danh sách lead">
-      ${list.length ? html`<div class="tbl-wrap"><table class="tbl kh-tbl"><thead><tr><th>Khách</th><th>Trạng thái</th><th>Nhắc tiếp</th><th class="n">Báo giá</th><th>Phụ trách</th><th>Liên hệ gần nhất</th></tr></thead><tbody>
-        ${list.map(L => html`<tr key=${L.id} class=${L.due && L.open ? 'kh-due' : ''} tabindex="0" onClick=${() => openModal({type: 'kh-lead', id: L.id})} onKeyDown=${e => { if(e.key === 'Enter') openModal({type: 'kh-lead', id: L.id}); }}>
-          <td><b class="kh-name">${L.label}</b><div class="meta">${[L.company && L.name ? L.name : '', L.src, L.svc].filter(Boolean).join(', ')}</div></td>
-          <td data-l="Trạng thái"><${KhStage} k=${L.stage}/></td>
-          <td data-l="Nhắc tiếp"><${KhNext} L=${L} t=${D.t}/></td>
-          <td class="n" data-l="Báo giá">${L.quote ? fM(L.quote) : html`<span class="meta">${L.budget && L.budget !== KH_BUD[0] ? L.budget : '—'}</span>`}</td>
-          <td data-l="Phụ trách">${L.owner ? nameOf(D, L.owner) : html`<span class="meta">Chưa giao</span>`}</td>
-          <td data-l="Liên hệ gần nhất">${L.acts.length ? html`<span class="meta">${rel(L.acts[0].at)}: ${L.acts[0].text}</span>` : html`<span class="meta">—</span>`}</td>
-        </tr>`)}
-      </tbody></table></div>` : html`<div class="empty kh-empty">${K.ls.length ? 'Không có lead khớp bộ lọc.' : 'Chưa có lead nào. Mỗi khách hỏi về production (Zalo, fanpage, giới thiệu) thêm một lead để không bị sót.'}${canKh() && !K.ls.length ? html`<button type="button" class="btn primary" onClick=${() => openModal({type: 'kh-lead'})}><${Ic} n="plus"/>Thêm lead đầu tiên</button>` : null}</div>`}
-    </section>
-    <details class="panel rules"><summary>Cách theo dõi lead</summary><ol>
-      <li>Khách hỏi về production: thêm lead, ghi nguồn, nhu cầu, đặt ngày nhắc tiếp.</li>
-      <li>Mỗi lần gọi, nhắn, gửi brief hay báo giá: ghi một dòng ở Nhật ký chăm sóc rồi dời ngày nhắc.</li>
-      <li>Trạng thái: Mới → Đã liên hệ → Chờ brief → Đang báo giá → Chờ chốt. Tới ngày nhắc, dòng tô vàng và chuông báo người phụ trách.</li>
-      <li>Khách ký: bấm Đã ký, bảng tạo khách và hợp đồng, rồi tự đặt nhắc chăm sóc 30 ngày sau. Khách không chốt: ghi lý do, sau này mở lại được.</li>
-    </ol></details>`;
+  const list = ({open: base.filter(L => L.open), won: base.filter(L => L.stage === 'won'), lost: base.filter(L => L.stage === 'lost'), all: base}[fs] || [])
+    .slice().sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1) || String(a.next || '').localeCompare(String(b.next || '')) || (b.at || 0) - (a.at || 0));
+  const groups = fs === 'open' ? [['due', 'Cần liên hệ', list.filter(L => L.due), 'warn'], ['next', 'Sắp tới', list.filter(L => !L.due && L.next)], ['none', 'Chưa đặt nhắc', list.filter(L => !L.next)]] : [['all', '', list]];
+  const row = L => { const go = () => openModal({type: 'kh-lead', id: L.id}); return html`<li key=${L.id} class="kh-row lead" role="button" tabindex="0" onClick=${go} onKeyDown=${khRowKey(go)}>
+    <span class="kh-c1"><b>${L.label}</b><span class="meta">${[L.company && L.name ? L.name : '', L.svc].filter(Boolean).join(', ')}</span></span>
+    <span class="kh-cst"><${KhStage} k=${L.stage}/></span>
+    <${KhNext} L=${L} t=${D.t}/>
+    <span class="kh-amt num">${L.quote ? fM(L.quote) : html`<span class="meta">${L.budget && L.budget !== KH_BUD[0] ? L.budget : ''}</span>`}</span>
+    <${KhAv} D=${D} id=${L.owner}/>
+  </li>`; };
+  return html`<section class="panel flush" aria-label="Danh sách lead"><${KhGroups} groups=${groups} row=${row}
+    empty=${K.ls.length ? 'Không có lead nào ở mục này.' : html`Chưa có lead. Khách hỏi về production thì thêm một lead để không sót.${canKh() ? html`<button type="button" class="btn primary" onClick=${() => openModal({type: 'kh-lead'})}><${Ic} n="plus"/>Lead mới</button>` : null}`}/></section>`;
 }
-function KhContractTab({D, K, q}){
-  const [by, setBy] = useState('hd'), [fs, setFs] = useState('live');
+function KhContractTab({D, K, q, by, fs}){
   const k = norm(q);
   const hs = K.hs.filter(h => (fs === 'all' || (fs === 'live' ? !h.dead && h.st !== 'closed' : h.dead || h.st === 'closed')) && (!k || norm([h.name, h.c ? h.c.name : ''].join(' ')).indexOf(k) >= 0));
-  const cl = Object.keys(K.cs).map(id => { const c = K.cs[id], hc = K.hs.filter(h => h.cid === id && !h.dead); return {c, n: hc.length, value: sum(hc.map(h => h.value)), got: sum(hc.map(h => h.got)), left: sum(hc.map(h => h.left)), late: sum(hc.map(h => h.lateAmt)), prj: khClientProjects(D, K, c), leads: K.ls.filter(L => L.open && (L.cid === id || norm(L.company).trim() === norm(c.name).trim())).length}; })
+  const cl = Object.keys(K.cs).map(id => { const c = K.cs[id], hc = K.hs.filter(h => h.cid === id && !h.dead); return {id, c, n: hc.length, value: sum(hc.map(h => h.value)), got: sum(hc.map(h => h.got)), left: sum(hc.map(h => h.left)), late: sum(hc.map(h => h.lateAmt)), prj: khClientProjects(D, K, c), leads: K.ls.filter(L => L.open && (L.cid === id || norm(L.company).trim() === norm(c.name).trim())).length}; })
     .filter(x => !k || norm(x.c.name).indexOf(k) >= 0).sort((a, b) => b.value - a.value || a.c.name.localeCompare(b.c.name));
-  return html`
-    <div class="toolbar">
-      <div class="seg soft" role="group" aria-label="Xem theo"><button type="button" class=${by === 'hd' ? 'on' : ''} aria-pressed=${by === 'hd'} onClick=${() => setBy('hd')}>Theo hợp đồng</button><button type="button" class=${by === 'c' ? 'on' : ''} aria-pressed=${by === 'c'} onClick=${() => setBy('c')}>Theo khách</button></div>
-      ${by === 'hd' ? html`<select class="sel auto" value=${fs} onChange=${e => setFs(e.target.value)} aria-label="Lọc hợp đồng"><option value="live">Đang thực hiện</option><option value="done">Đã thanh lý, hủy</option><option value="all">Tất cả</option></select>` : null}
-    </div>
-    <section class="panel flush" aria-label=${by === 'hd' ? 'Hợp đồng' : 'Khách hàng'}>
-    ${by === 'hd' ? (hs.length ? html`<div class="tbl-wrap"><table class="tbl kh-tbl"><thead><tr><th>Hợp đồng</th><th>Tình trạng</th><th class="n">Giá trị</th><th class="n">Đã thu</th><th class="n">Còn phải thu</th><th>Dự án trên bảng</th></tr></thead><tbody>
-        ${hs.map(h => html`<tr key=${h.id} tabindex="0" onClick=${() => openModal({type: 'kh-hd', id: h.id})} onKeyDown=${e => { if(e.key === 'Enter') openModal({type: 'kh-hd', id: h.id}); }}>
-          <td><b class="kh-name">${h.name}</b><div class="meta">${[h.c ? h.c.name : 'Chưa chọn khách', h.signed ? 'ký '+fDY(h.signed) : '', h.owner ? nameOf(D, h.owner) : ''].filter(Boolean).join(', ')}</div></td>
-          <td data-l="Tình trạng"><${KhStage} k=${h.st} map=${HD_STL}/></td>
-          <td class="n" data-l="Giá trị">${fM(h.value)}</td>
-          <td class="n" data-l="Đã thu">${fM(h.got)}</td>
-          <td class="n" data-l="Còn phải thu">${h.dead ? '—' : fM(h.left)}${h.lateAmt ? html`<div class="bad-t meta">quá hạn ${fM(h.lateAmt)}</div>` : null}</td>
-          <td data-l="Dự án">${h.prj.length ? h.prj.map(p => html`<div key=${p.id} class="kh-pline"><span class=${'st sm '+pStatus(p)[0]}></span><span>${p.name}</span><span class="meta">${p.total ? p.doneN+'/'+p.total : ''}</span></div>`) : html`<span class="meta">Chưa gắn</span>`}</td>
-        </tr>`)}
-      </tbody></table></div>` : html`<div class="empty kh-empty">${K.hs.length ? 'Không có hợp đồng khớp bộ lọc.' : 'Chưa có hợp đồng. Lead ký xong sẽ tự thành hợp đồng, hoặc bấm Thêm hợp đồng.'}</div>`)
-    : (cl.length ? html`<div class="tbl-wrap"><table class="tbl kh-tbl"><thead><tr><th>Khách</th><th class="n">Hợp đồng</th><th class="n">Tổng giá trị</th><th class="n">Đã thu</th><th class="n">Còn phải thu</th><th>Dự án, lead</th></tr></thead><tbody>
-        ${cl.map(x => html`<tr key=${x.c.id} tabindex="0" onClick=${() => openModal({type: 'kh-c', id: x.c.id})} onKeyDown=${e => { if(e.key === 'Enter') openModal({type: 'kh-c', id: x.c.id}); }}>
-          <td><b class="kh-name">${x.c.name}</b><div class="meta">${[x.c.code ? x.c.code : '', x.c.contact, x.c.phone].filter(Boolean).join(', ')}</div></td>
-          <td class="n" data-l="Hợp đồng">${x.n}</td>
-          <td class="n" data-l="Tổng giá trị">${fM(x.value)}</td>
-          <td class="n" data-l="Đã thu">${fM(x.got)}</td>
-          <td class="n" data-l="Còn phải thu">${fM(x.left)}${x.late ? html`<div class="bad-t meta">quá hạn ${fM(x.late)}</div>` : null}</td>
-          <td data-l="Dự án, lead"><span class="meta">${x.prj.filter(p => !p.closed).length} dự án đang chạy${x.leads ? ', '+x.leads+' lead đang mở' : ''}</span></td>
-        </tr>`)}
-      </tbody></table></div>` : html`<div class="empty kh-empty">Chưa có khách nào.</div>`)}
-    </section>`;
+  const hrow = h => { const go = () => openModal({type: 'kh-hd', id: h.id}); return html`<li key=${h.id} class="kh-row hd" role="button" tabindex="0" onClick=${go} onKeyDown=${khRowKey(go)}>
+    <span class="kh-c1"><b>${h.name}</b><span class="meta">${[h.c ? h.c.name : 'Chưa chọn khách', h.signed ? 'ký '+fD(h.signed) : ''].filter(Boolean).join(', ')}</span></span>
+    <span class="kh-cst"><${KhStage} k=${h.st} map=${HD_STL}/></span>
+    <${KhMoney} got=${h.got} value=${h.value} late=${h.lateAmt}/>
+    <span class="kh-prjs">${h.prj.length ? h.prj.map(p => html`<span key=${p.id} class="kh-pline"><span class=${'st sm '+pStatus(p)[0]}></span><span>${p.name}</span><span class="meta num">${p.total ? p.doneN+'/'+p.total : ''}</span></span>`) : html`<span class="meta">Chưa gắn dự án</span>`}</span>
+  </li>`; };
+  const crow = x => { const go = () => openModal({type: 'kh-c', id: x.c.id}); const run = x.prj.filter(p => !p.closed).length; return html`<li key=${x.id} class="kh-row hd" role="button" tabindex="0" onClick=${go} onKeyDown=${khRowKey(go)}>
+    <span class="kh-c1"><b>${x.c.name}</b><span class="meta">${[x.c.code, x.c.contact].filter(Boolean).join(', ')}</span></span>
+    <span class="kh-cst meta">${x.n} hợp đồng</span>
+    ${x.value ? html`<${KhMoney} got=${x.got} value=${x.value} late=${x.late}/>` : html`<span class="meta">Chưa có tiền</span>`}
+    <span class="kh-prjs meta">${[run ? run+' dự án đang chạy' : '', x.leads ? x.leads+' lead đang mở' : ''].filter(Boolean).join(', ')}</span>
+  </li>`; };
+  return html`<section class="panel flush" aria-label=${by === 'hd' ? 'Hợp đồng' : 'Khách'}>
+    ${by === 'hd' ? html`<${KhGroups} groups=${[['hd', '', hs]]} row=${hrow} empty=${K.hs.length ? 'Không có hợp đồng nào ở mục này.' : 'Chưa có hợp đồng. Lead bấm Đã ký sẽ tự thành hợp đồng.'}/>`
+      : html`<${KhGroups} groups=${[['c', '', cl]]} row=${crow} empty="Chưa có khách."/>`}
+  </section>`;
 }
-function KhPayTab({D, K, q}){
-  const [fs, setFs] = useState('open');
+function KhPayTab({D, K, q, fs}){
   const k = norm(q);
   const base = K.pays.filter(x => !k || norm([x.h.name, x.h.c ? x.h.c.name : '', x.p.n].join(' ')).indexOf(k) >= 0);
-  const pick = {open: base.filter(x => !x.p.paid), late: base.filter(x => x.late), paid: base.filter(x => x.p.paid), all: base}[fs];
-  const list = pick.slice().sort((a, b) => fs === 'paid' ? String(b.p.paidAt || '').localeCompare(String(a.p.paidAt || '')) : String(a.p.due || '9').localeCompare(String(b.p.due || '9')));
+  const byDue = (a, b) => String(a.p.due || '9').localeCompare(String(b.p.due || '9'));
+  const open = base.filter(x => !x.p.paid).sort(byDue), done = base.filter(x => x.p.paid).sort((a, b) => String(b.p.paidAt || '').localeCompare(String(a.p.paidAt || '')));
+  const groups = fs === 'paid' ? [['paid', '', done]] : [['late', 'Quá hạn', open.filter(x => x.late), 'bad'], ['soon', 'Sắp thu', open.filter(x => !x.late && x.p.due)], ['nodate', 'Chưa hẹn ngày', open.filter(x => !x.p.due)]].concat(fs === 'all' ? [['paid', 'Đã thu', done]] : []);
   const noPlan = K.hs.filter(h => !h.dead && h.unplanned > .05);
   const paid = x => khSave({h: {[x.h.id]: {pays: {[x.p.id]: {paid: true, paidAt: D.t}}}}}, 'đã thu '+(x.p.n || 'đợt')+' của hợp đồng '+x.h.name).then(ok => { if(ok) toast('Đã ghi thu '+fM(x.p.a)); });
+  const row = x => { const go = () => openModal({type: 'kh-hd', id: x.h.id}); return html`<li key=${x.h.id+x.p.id} class="kh-row pay" role="button" tabindex="0" onClick=${go} onKeyDown=${khRowKey(go)}>
+    <span class="kh-due"><b class=${x.late ? 'bad-t' : ''}>${x.p.paid ? fD(x.p.paidAt) : x.p.due ? fD(x.p.due) : 'Chưa hẹn'}</b>${x.p.paid ? null : x.late ? html`<span class="meta bad-t">trễ ${diffDays(x.p.due, D.t)} ngày</span>` : x.p.due === D.t ? html`<span class="meta warn-t">hôm nay</span>` : x.p.due ? html`<span class="meta">còn ${diffDays(D.t, x.p.due)} ngày</span>` : null}</span>
+    <span class="kh-c1"><b>${x.h.name}</b><span class="meta">${[x.h.c ? x.h.c.name : '', x.p.n].filter(Boolean).join(', ')}</span></span>
+    <span class="kh-amt num">${fM(x.p.a)}</span>
+    <span class="kh-act">${x.p.paid ? html`<span class="st sm done">Đã thu</span>` : canKh() ? html`<button type="button" class="btn sm" onClick=${e => { e.stopPropagation(); paid(x); }} onKeyDown=${e => e.stopPropagation()}><${Ic} n="check" s=${15}/>Đã thu</button>` : null}</span>
+  </li>`; };
   return html`
-    <div class="toolbar"><div class="seg soft kh-f" role="group" aria-label="Lọc đợt thu">${[['open', 'Chưa thu', base.filter(x => !x.p.paid).length], ['late', 'Quá hạn', base.filter(x => x.late).length], ['paid', 'Đã thu', base.filter(x => x.p.paid).length], ['all', 'Tất cả', base.length]].map(o => html`<button key=${o[0]} type="button" class=${fs === o[0] ? 'on' : ''} aria-pressed=${fs === o[0]} onClick=${() => setFs(o[0])}>${o[1]}<span class="seg-n num">${o[2]}</span></button>`)}</div></div>
-    ${noPlan.length ? html`<div class="banner warn">${noPlan.length} hợp đồng còn ${fM(sum(noPlan.map(h => h.unplanned)))} chưa chia đợt thu: ${noPlan.map((h, i) => html`<span key=${h.id}>${i ? ', ' : ''}<button type="button" class="lnk" onClick=${() => openModal({type: 'kh-hd', id: h.id})}>${h.name}</button></span>`)}</div>` : null}
-    <section class="panel flush" aria-label="Các đợt thu">
-      ${list.length ? html`<div class="tbl-wrap"><table class="tbl kh-tbl"><thead><tr><th>Hạn thu</th><th>Hợp đồng</th><th>Đợt</th><th class="n">Số tiền</th><th>Tình trạng</th><th></th></tr></thead><tbody>
-        ${list.map(x => html`<tr key=${x.h.id+x.p.id} class=${x.late ? 'kh-late' : ''} tabindex="0" onClick=${() => openModal({type: 'kh-hd', id: x.h.id})} onKeyDown=${e => { if(e.key === 'Enter') openModal({type: 'kh-hd', id: x.h.id}); }}>
-          <td class="nw" data-l="Hạn thu"><b>${x.p.due ? fDY(x.p.due) : 'Chưa hẹn'}</b></td>
-          <td><b class="kh-name">${x.h.name}</b><div class="meta">${x.h.c ? x.h.c.name : ''}</div></td>
-          <td data-l="Đợt">${x.p.n || '—'}</td>
-          <td class="n" data-l="Số tiền"><b>${fM(x.p.a)}</b></td>
-          <td data-l="Tình trạng">${x.p.paid ? html`<span class="st sm done">Đã thu ${fD(x.p.paidAt)}</span>` : x.late ? html`<span class="st sm fix">Quá hạn ${diffDays(x.p.due, D.t)} ngày</span>` : x.p.due === D.t ? html`<span class="st sm review">Hạn hôm nay</span>` : x.p.due ? html`<span class="st sm todo">Còn ${diffDays(D.t, x.p.due)} ngày</span>` : html`<span class="st sm todo">Chưa hẹn ngày</span>`}</td>
-          <td class="kh-act">${!x.p.paid && canKh() ? html`<button type="button" class="btn xs" onClick=${e => { e.stopPropagation(); paid(x); }}><${Ic} n="check" s=${14}/>Đã thu</button>` : null}</td>
-        </tr>`)}
-      </tbody></table></div>` : html`<div class="empty kh-empty">${K.pays.length ? 'Không có đợt thu nào ở mục này.' : 'Chưa có đợt thu. Mở một hợp đồng và bấm Chia 50/30/20 hoặc Thêm đợt.'}</div>`}
-    </section>`;
+    ${noPlan.length ? html`<div class="banner warn">Còn ${fM(sum(noPlan.map(h => h.unplanned)))} chưa chia đợt thu: ${noPlan.map((h, i) => html`<span key=${h.id}>${i ? ', ' : ''}<button type="button" class="lnk" onClick=${() => openModal({type: 'kh-hd', id: h.id})}>${h.name}</button></span>`)}</div>` : null}
+    <section class="panel flush" aria-label="Các đợt thu"><${KhGroups} groups=${groups} row=${row} empty=${K.pays.length ? 'Không có đợt thu nào ở mục này.' : 'Chưa có đợt thu. Mở một hợp đồng rồi chia đợt.'}/></section>`;
 }
 function KhachView({D, me}){
   const K = khDerive(D);
   const [tab, setTab] = useState(() => S.khTab || 'lead');
   const [q, setQ] = useState('');
+  const [lf, setLf] = useState('open'), [lo, setLo] = useState('');
+  const [hby, setHby] = useState('hd'), [hf, setHf] = useState('live');
+  const [pf, setPf] = useState('open');
   const go = k => { S.khTab = k; setTab(k); };
-  const late = K.pays.filter(x => x.late).length, edit = canKh();
+  const edit = canKh();
   if(!S.khOn) return html`<div class="boot"><div class="boot-card"><b>Đang tải dữ liệu khách hàng…</b></div></div>`;
+  const liveN = K.hs.filter(h => !h.dead && h.st !== 'closed').length;
+  const tabs = [['lead', 'Lead', String(K.tot.open), K.tot.due ? K.tot.due+' cần liên hệ' : 'đang theo dõi', K.tot.due ? 'warn' : ''],
+    ['hd', 'Hợp đồng', String(liveN), K.tot.value ? 'tổng '+fM(K.tot.value) : 'đang chạy', ''],
+    ['pay', 'Thanh toán', fM(K.tot.left), K.tot.late ? 'quá hạn '+fM(K.tot.late) : 'còn phải thu', K.tot.late ? 'bad' : '']];
+  const add = tab === 'lead' ? ['Lead mới', {type: 'kh-lead'}] : tab === 'hd' && hby === 'c' ? ['Khách mới', {type: 'kh-c'}] : ['Hợp đồng mới', {type: 'kh-hd'}];
+  const owners = D.staffList.filter(s => K.ls.some(L => L.owner === s.id)), noOwner = K.ls.some(L => !L.owner);
+  const sel = (v, set, lab, opts) => html`<select class="sel auto" value=${v} onChange=${e => set(e.target.value)} aria-label=${lab}>${opts.map(o => html`<option key=${o[0]} value=${o[0]}>${o[1]}</option>`)}</select>`;
   return html`
-    <div class="ph"><div class="ph-t"><h1>Khách hàng</h1><${Help} label="trang Khách hàng" text="Theo dõi khách quan tâm production, hợp đồng và tiền thu. Chỉ Hào và người được cấp quyền thấy trang này."/></div>
-      ${edit ? html`<div class="acts">${tab === 'lead' ? null : html`<button type="button" class="btn" onClick=${() => openModal({type: 'kh-c'})}><${Ic} n="plus" s=${17}/>Khách</button>`}<button type="button" class=${'btn'+(tab === 'lead' ? '' : ' primary')} onClick=${() => openModal({type: 'kh-hd'})}><${Ic} n="plus" s=${17}/>Hợp đồng</button>${tab === 'lead' ? html`<button type="button" class="btn primary" onClick=${() => openModal({type: 'kh-lead'})}><${Ic} n="plus" s=${18}/>Thêm lead</button>` : null}</div>` : null}</div>
-    <div class="stats kh-stats">
-      <button type="button" class=${'stat kh-stat'+(K.tot.due ? ' warn' : '')} onClick=${() => go('lead')}><b>${K.tot.due}</b><span>Lead tới ngày nhắc</span></button>
-      <button type="button" class="stat kh-stat" onClick=${() => go('lead')}><b>${K.tot.quoting.length}</b><span>Đang báo giá${K.tot.quoting.length ? ', '+fM(sum(K.tot.quoting.map(L => L.quote))) : ''}</span></button>
-      <button type="button" class="stat kh-stat" onClick=${() => go('pay')}><b>${fM(K.tot.left)}</b><span>Còn phải thu / ${fM(K.tot.value)}</span></button>
-      <button type="button" class=${'stat kh-stat'+(K.tot.late ? ' bad' : '')} onClick=${() => go('pay')}><b>${fM(K.tot.late)}</b><span>Quá hạn${late ? ', '+late+' đợt' : ''}</span></button>
+    <div class="ph"><div class="ph-t"><h1>Khách hàng</h1><${Help} label="trang Khách hàng" text="Khách hỏi thì thêm lead. Mỗi lần liên hệ: ghi lại và hẹn ngày nhắc, tới ngày chuông sẽ báo. Khách ký: bấm Đã ký để tạo hợp đồng rồi chia đợt thu. Chỉ Hào và người được cấp quyền thấy trang này."/></div>
+      ${edit ? html`<button type="button" class="btn primary" onClick=${() => openModal(add[1])}><${Ic} n="plus" s=${18}/>${add[0]}</button>` : null}</div>
+    <div class="kh-nav" role="tablist" aria-label="Mục">${tabs.map(o => html`<button key=${o[0]} type="button" role="tab" class=${'kh-tab'+(tab === o[0] ? ' on' : '')} aria-selected=${tab === o[0]} onClick=${() => go(o[0])}><span class="kh-tab-l">${o[1]}</span><b>${o[2]}</b><span class=${'kh-tab-s '+o[4]}>${o[3]}</span></button>`)}</div>
+    <div class="kh-bar">
+      <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Tìm khách, hợp đồng"/></div>
+      <span class="sp"></span>
+      ${tab === 'lead' ? html`${sel(lf, setLf, 'Lọc lead', [['open', 'Đang theo dõi'], ['won', 'Đã ký'], ['lost', 'Không chốt'], ['all', 'Tất cả']])}${owners.length + (noOwner ? 1 : 0) > 1 ? sel(lo, setLo, 'Lọc theo người phụ trách', [['', 'Mọi người']].concat(owners.map(s => [s.id, s.name])).concat(noOwner ? [['-', 'Chưa giao']] : [])) : null}`
+        : tab === 'hd' ? html`<div class="seg soft" role="group" aria-label="Xem theo"><button type="button" class=${hby === 'hd' ? 'on' : ''} aria-pressed=${hby === 'hd'} onClick=${() => setHby('hd')}>Hợp đồng</button><button type="button" class=${hby === 'c' ? 'on' : ''} aria-pressed=${hby === 'c'} onClick=${() => setHby('c')}>Khách</button></div>${hby === 'hd' ? sel(hf, setHf, 'Lọc hợp đồng', [['live', 'Đang chạy'], ['done', 'Đã xong, hủy'], ['all', 'Tất cả']]) : null}`
+        : sel(pf, setPf, 'Lọc đợt thu', [['open', 'Chưa thu'], ['paid', 'Đã thu'], ['all', 'Tất cả']])}
     </div>
-    <div class="toolbar">
-      <div class="seg kh-tabs" role="tablist" aria-label="Mục">${[['lead', 'Lead', K.tot.open], ['hd', 'Hợp đồng', K.hs.filter(h => !h.dead && h.st !== 'closed').length], ['pay', 'Thanh toán', K.pays.filter(x => !x.p.paid).length]].map(o => html`<button key=${o[0]} type="button" role="tab" class=${tab === o[0] ? 'on' : ''} aria-selected=${tab === o[0]} onClick=${() => go(o[0])}>${o[1]}<span class="seg-n num">${o[2]}</span></button>`)}</div>
-      <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm khách, hợp đồng" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Tìm"/></div>
-    </div>
-    ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} me=${me}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q}/>`}`;
+    ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} fs=${lf} fo=${lo}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q} by=${hby} fs=${hf}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q} fs=${pf}/>`}`;
 }
 
 /* ---------- Sổ job: bảng tổng mọi job, vai trò như sheet Job Register ----------
