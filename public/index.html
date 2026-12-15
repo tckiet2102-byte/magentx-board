@@ -1066,6 +1066,9 @@ a.lg-pn:hover{color:var(--action)}
 .reg-conn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 22px 16px;padding:10px 14px;border-radius:8px;background:var(--tint);font-size:14px}
 .reg-conn.ok{background:var(--ok-soft)}
 .reg-conn.bad{background:var(--bad-soft)}
+.drive-setup{display:grid;gap:10px;margin:0 22px 16px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;font-size:14px}
+.drive-setup.need{border-color:var(--brand)}
+.drive-setup .field{margin:0}
 .reg-sync{display:flex;flex-direction:column;gap:10px;margin:0 22px 16px;font-size:14px}
 .reg-miss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .reg-miss li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -1097,7 +1100,7 @@ a.lg-pn:hover{color:var(--action)}
 .in-done .reg-box{align-self:flex-start}
 .in-form{display:flex;flex-direction:column;gap:16px}
 .in-form textarea.inp{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
-@media (max-width:760px){.in-flow{grid-template-columns:minmax(0,1fr)}.in-card,.in-done li{padding:14px 16px}.reg-conn{margin:0 16px 14px}.reg-sync{margin:0 16px 14px}}
+@media (max-width:760px){.in-flow{grid-template-columns:minmax(0,1fr)}.in-card,.in-done li{padding:14px 16px}.reg-conn{margin:0 16px 14px}.reg-sync{margin:0 16px 14px}.drive-setup{margin:0 16px 14px}}
 /* người dùng phòng ban khác */
 .who-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}
 .who-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border:1.5px solid var(--field);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -1930,9 +1933,11 @@ function regLoad(force){
   S.reg = Object.assign({}, S.reg, {state: 'loading'}); emit();
   const done = o => { S.reg = Object.assign({jobs: [], clients: []}, o, {at: Date.now()}); emit(); };
   fetch('/api/register', {cache: 'no-store'}).then(r => r.json()).then(o => {
-    if(!o || o.configured === false) done({state: 'off', missing: (o && o.missing) || []});
-    else if(!o.ok) done({state: 'error', error: o.error || 'Không đọc được Job Register.', jobs: S.reg.jobs, clients: S.reg.clients});
-    else done({state: 'ok', jobs: o.jobs || [], clients: o.clients || [], caps: {script: !!o.caps, folder: !!(o.caps && o.caps.folder), up: !!(o.caps && o.caps.up && o.upAuth)}, demo: !!o.demo});
+    /* api: bảng gọi thẳng Drive API bằng tài khoản Google công ty (biến GDRIVE_*); setup: chưa dựng khung Drive / chưa có sheet */
+    const api = !!(o && o.api), setup = !!(o && (o.noSheet || o.noSkeleton));
+    if(!o || o.configured === false) done({state: 'off', missing: (o && o.missing) || [], api});
+    else if(!o.ok) done({state: 'error', error: o.error || 'Không đọc được Job Register.', jobs: S.reg.jobs, clients: S.reg.clients, api, setup});
+    else done({state: 'ok', jobs: o.jobs || [], clients: o.clients || [], caps: {script: !!o.caps, folder: !!(o.caps && o.caps.folder), up: !!(o.caps && o.caps.up && o.upAuth), api}, api, drive: o.drive || null, sheetUrl: o.sheetUrl || '', rootUrl: o.rootUrl || '', demo: !!o.demo});
   }).catch(() => done({state: 'off'}));
 }
 function regJob(code){ return S.reg.state === 'ok' && code ? S.reg.jobs.find(j => j.id === code) || null : null; }
@@ -4375,9 +4380,40 @@ function RegSync({D}){
 function DriveConn({cls}){
   if(S.reg.state !== 'ok' && !(S.reg.state === 'loading' && S.reg.caps)) return null;
   const c = S.reg.caps || {};
+  if(c.api){
+    const d = S.reg.drive, pct = d && d.limit ? Math.min(100, Math.round(d.used / d.limit * 100)) : 0;
+    const sz = n => n >= 1099511627776 ? (n / 1099511627776).toFixed(1).replace('.', ',').replace(/,0$/, '')+' TB' : fBytes(n);
+    return html`<div class=${'reg-conn '+(cls || '')+(c.up ? ' ok' : '')}><span><b>Đã nối Google Drive API${d && d.user ? ' ('+d.user+')' : ''}.</b> Tạo dự án là có folder job. ${c.up ? 'Nhân sự tải file lên ngay ở từng bước, không cần vào folder.' : 'Tải file lên Drive chỉ chạy trên app công ty vì cần biết ai đang đăng nhập.'} Folder, file và sheet đứng tên tài khoản này.${d && d.limit ? html` Dung lượng: <b>${sz(d.used)}</b> / ${sz(d.limit)} (${pct}%).` : ''}${pct >= 90 ? html` <b class="bad-t">Drive sắp đầy.</b>` : ''}${S.reg.rootUrl ? html` <a href=${S.reg.rootUrl} target="_blank" rel="noopener">Mở folder gốc</a>` : ''}</span></div>`;
+  }
   return html`<div class=${'reg-conn '+(cls || '')+(c.folder && c.up ? ' ok' : '')}><span>${!c.script ? html`<b>Chưa nối Drive: script trong sheet là bản cũ.</b> Bảng chưa tự tạo folder job và chưa tải file lên Drive được. Dán lại <span class="code">MagentX_BoardSync.gs</span>, chạy hàm <span class="code">mxbSetup</span> một lần rồi deploy bản mới (các bước ở <span class="code">docs/register-sync.md</span>).`
     : c.up ? html`<b>Đã nối Drive.</b> Tạo dự án là có folder job. Nhân sự tải file lên ngay ở từng bước, không cần vào folder. Folder và file thuộc tài khoản Google đã deploy script trong sheet, dung lượng tính vào tài khoản đó.`
     : html`<b>Đã nối Drive một phần.</b> Tạo dự án là có folder job. Tải file lên Drive chỉ chạy trên app công ty vì cần biết ai đang đăng nhập.`}${S.reg.demo ? ' Đây là bản chạy thử: sheet và Drive là giả lập, file không được gửi đi đâu.' : ''}</span></div>`;
+}
+/* Dựng khung Drive công ty (chỉ Hào, khi đã nối Drive API): 4 folder gốc, 00_ADMIN/_TEMPLATE_JOB, sheet Job Register mới trong 00_ADMIN.
+   Có link sheet cũ mà tài khoản công ty mở được thì chép sheet đó (bỏ các dòng job cũ), không thì tạo sheet mới với danh sách khách ở dưới. Bấm lại không tạo trùng. */
+function DriveSetup({D}){
+  const [from, setFrom] = useState(null), [busy, setBusy] = useState(false), [res, setRes] = useState(null);
+  if(!S.reg.api || meId() !== 'hao' || S.reg.state === 'off') return null;
+  const need = S.reg.setup, src = from === null ? (S.reg.sheetUrl && D.cfg.registerUrl && D.cfg.registerUrl.indexOf(S.reg.sheetUrl.split('/edit')[0]) === 0 ? '' : D.cfg.registerUrl || '') : from;
+  const go = async () => {
+    setBusy(true); setRes(null);
+    const o = await regPost({op: 'setup', from: safeUrl(src) ? src.trim() : '', clients: clientList(D).map(k => ({code: k.code, name: k.name, note: k.note || ''}))});
+    setBusy(false); setRes(o);
+    if(o.ok){
+      const patch = {}; if(o.sheetUrl && o.sheetUrl !== D.cfg.registerUrl) patch.registerUrl = o.sheetUrl; if(o.rootUrl && o.rootUrl !== D.cfg.driveUrl) patch.driveUrl = o.rootUrl;
+      if(Object.keys(patch).length) W.config(patch);
+      toast(o.made && o.made.length ? 'Đã dựng khung Drive: '+o.made.join(', ') : 'Khung Drive đã đủ, không tạo thêm gì.');
+      S.reg.at = 0; regLoad(true);
+    }
+  };
+  return html`<div class=${'drive-setup'+(need ? ' need' : '')}>
+    <div><b>${need ? 'Drive công ty chưa có khung.' : 'Khung Drive công ty'}</b> <span class="meta">Bảng tạo <span class="code">00_ADMIN</span>, <span class="code">01_CLIENTS</span>, <span class="code">02_INTERNAL</span>, <span class="code">99_ARCHIVE</span>, folder mẫu <span class="code">_TEMPLATE_JOB</span> và sheet Job Register mới trong <span class="code">00_ADMIN</span>. Đã có thì giữ nguyên, không tạo trùng.</span></div>
+    <label class="field"><span class="lab">Chép từ sheet cũ (tuỳ chọn)</span><input class="inp" type="url" value=${src} placeholder="https://docs.google.com/spreadsheets/…" onInput=${e => setFrom(e.target.value)}/><span class="hint">Chép định dạng, dropdown, tab Monthly và tab Clients của sheet cũ, bỏ các dòng job cũ. Sheet cũ phải chia sẻ cho tài khoản công ty (quyền xem). Để trống thì bảng tạo sheet mới cùng cột, tab Clients lấy theo danh sách khách bên dưới.</span></label>
+    <div class="acts"><button type="button" class=${'btn sm'+(need ? ' primary' : '')} disabled=${busy} onClick=${go}><${Ic} n="folder" s=${16}/>${busy ? 'Đang dựng…' : 'Dựng khung Drive'}</button>
+      ${res && res.ok ? html`<span class="meta">${res.sheet === 'copy' ? 'Đã chép sheet cũ.' : res.sheet === 'new' ? 'Đã tạo sheet mới.' : 'Sheet đã có sẵn.'} <a href=${res.sheetUrl} target="_blank" rel="noopener">Mở sheet</a> · <a href=${res.rootUrl} target="_blank" rel="noopener">Mở folder</a></span>` : null}</div>
+    ${res && res.note ? html`<p class="warn-t">${res.note}</p>` : null}
+    ${res && !res.ok ? html`<p class="bad-t" role="alert">${res.error || 'Chưa dựng được.'}</p>` : null}
+  </div>`;
 }
 function ClientsPanel({D, me}){
   const c = D.cfg, lead = canW() && isLead(D, me);
@@ -4398,12 +4434,13 @@ function ClientsPanel({D, me}){
     <div class="panel-h"><div><h2>Khách hàng và Job Register</h2><p class="meta">Client code dùng trong Job ID. Giữ giống tab Clients của Job Register.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
     <div class=${'reg-conn '+(S.reg.state === 'ok' ? 'ok' : S.reg.state === 'error' ? 'bad' : '')}>
       ${S.reg.state === 'ok' ? html`<span><b>Đã kết nối Job Register.</b> ${S.reg.jobs.length} job, ${S.reg.clients.length} khách, cập nhật ${rel(S.reg.at)}. Danh sách khách dưới đây lấy từ tab Clients.</span>`
-        : S.reg.state === 'error' ? html`<span><b>Không đọc được Job Register:</b> ${S.reg.error}</span>`
+        : S.reg.state === 'error' ? html`<span><b>${S.reg.setup ? 'Đã nối Google Drive API, chưa có Job Register.' : 'Không đọc được Job Register:'}</b> ${S.reg.error}</span>`
         : S.reg.state === 'loading' ? html`<span>Đang kiểm tra kết nối Job Register…</span>`
-        : html`<span><b>Chưa kết nối Job Register</b>, bảng đang ở chế độ nhập tay.${(S.reg.missing || []).length ? html` Cloudflare đang thiếu ${S.reg.missing.map((m, i) => html`${i ? ', ' : ''}<span class="code">${m}</span>`)}: thêm ở Cloudflare › Workers & Pages › board › Settings › Variables and secrets (Production), rồi Deployments › Retry deployment. Cách lấy hai giá trị: <span class="code">docs/register-sync.md</span>.` : html` Kết nối theo <span class="code">docs/register-sync.md</span>.`}</span>`}
+        : html`<span><b>Chưa kết nối Job Register</b>, bảng đang ở chế độ nhập tay.${(S.reg.missing || []).length ? html` Cloudflare đang thiếu ${S.reg.missing.map((m, i) => html`${i ? ', ' : ''}<span class="code">${m}</span>`)}: thêm ở Cloudflare › Workers & Pages › board › Settings › Variables and secrets (Production), rồi Deployments › Retry deployment. Cách lấy giá trị: <span class="code">${S.reg.api ? 'docs/drive-api.md' : 'docs/register-sync.md'}</span>.` : html` Kết nối theo <span class="code">docs/register-sync.md</span>.`}</span>`}
       <button type="button" class="btn xs" onClick=${() => regLoad(true)}>Kiểm tra lại</button>
     </div>
     <${DriveConn}/>
+    <${DriveSetup} D=${D}/>
     <${RegSync} D=${D}/>
     <div class="cl-links">
       <div class="field"><span class="lab">Link Job Register</span><${InlineText} value=${c.registerUrl || ''} placeholder="https://docs.google.com/spreadsheets/…" label="Link Job Register" disabled=${!lead} onSave=${v => W.config({registerUrl: safeUrl(v) ? v.trim() : ''})}/></div>

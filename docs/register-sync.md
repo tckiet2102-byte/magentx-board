@@ -1,5 +1,7 @@
 # Nối bảng với Job Register và Google Drive
 
+> Từ 15/12/2026 có cách nối mới, không qua Apps Script: bảng gọi thẳng Google Drive API bằng tài khoản công ty. Xem `docs/drive-api.md`. Cách dưới đây vẫn chạy khi chưa đặt các biến `GDRIVE_*`.
+
 Khi đã nối, bảng tự đọc danh sách job và khách trong sheet "[MagentX] Job Register", tự thêm dòng cho job tạo từ bảng (job nội bộ từ Booking nội bộ, hoặc job khách chưa có Job ID), tự tạo folder job trên Drive, và cho nhân sự tải file lên đúng folder của job ngay trong bảng. Chưa nối thì bảng vẫn chạy, chỉ là nhập tay: dán Job ID khi tạo dự án, copy ba khối ô vào sheet, tự tạo folder và dán link.
 
 ## Quy trình sau khi nối
