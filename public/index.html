@@ -105,10 +105,12 @@ p{margin:0}
 .logo{--lh:26px;display:block;height:var(--lh);width:calc(var(--lh) * 756 / 173);flex:none;fill:var(--brand)}
 .tb .logo{--lh:20px}
 .boot-logo{--lh:34px;margin-bottom:12px}
-/* tab trang kiểu Facebook trên web: icon viền mảnh màu xám, cách đều; trang đang mở là icon xanh tô đặc và gạch chân xanh sát đáy thanh.
-   Nền xám khi rê chuột nằm ở ::before vì ::after đã dùng cho nhãn tên trang (.tip-b). */
+/* tab trang kiểu Facebook trên web: icon viền mảnh màu xám, dưới là tên ngắn (.tab-l), cách đều; trang đang mở là icon và chữ xanh, gạch chân xanh sát đáy thanh.
+   Nền xám khi rê chuột nằm ở ::before. */
 .tb-tabs{display:flex;align-items:stretch;gap:4px;height:100%}
-.tab{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:clamp(54px,6.6vw,112px);height:100%;color:var(--ink-3);--hole:var(--surface)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;width:clamp(62px,6.8vw,112px);height:100%;padding-top:1px;color:var(--ink-3);--hole:var(--surface)}
+.tab-l{position:relative;max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11.5px/1.15 var(--f)}
+.tab.on .tab-l{font-weight:700}
 .tab::before{content:"";position:absolute;inset:5px 0;border-radius:8px}
 .tab:hover{text-decoration:none}
 .tab:not(.on):hover::before{background:var(--hover)}
@@ -116,7 +118,7 @@ p{margin:0}
 .tab:not(.on) svg{stroke-width:1.7}
 .tab.on{color:var(--action);box-shadow:inset 0 -3px 0 var(--action)}
 .tab:focus-visible{outline-offset:-3px;border-radius:8px}
-.tab-n{position:absolute;top:6px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--badge);color:#fff;font:700 12px/19px var(--f);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.tab-n{position:absolute;top:4px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--badge);color:#fff;font:700 12px/19px var(--f);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface);pointer-events:none}
 .tb-r{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .rbtn{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer;--hole:var(--tint)}
 .rbtn:hover{background:var(--tint-2);text-decoration:none}
@@ -135,13 +137,15 @@ p{margin:0}
 /* thanh dưới của màn hẹp: nổi, bo tròn, mục đang mở có nền xanh nhạt và icon xanh tô đặc */
 .bbar{position:fixed;z-index:35;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:min(520px,calc(var(--n,6) * 80px + 14px));height:var(--bbar-h);margin:0 auto;display:flex;align-items:stretch;gap:2px;padding:6px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(0 0 0 / .16)}
 .bbar > .bell-wrap{flex:1 1 0;min-width:0;display:flex}
-.bb-i{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;height:100%;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;--hole:var(--surface);-webkit-tap-highlight-color:transparent}
+.bb-i{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;--hole:var(--surface);-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.bb-i:hover{background:var(--hover);text-decoration:none}}
 .bb-i.on{background:var(--action-soft);color:var(--action);--hole:var(--action-soft)}
-.bb-i .tab-n,.bb-i .bell-n{top:4px;left:calc(50% + 4px);right:auto;box-shadow:0 0 0 2px var(--surface)}
-.bb-i .tab-n.dot{width:12px;min-width:0;height:12px;padding:0;top:7px;left:calc(50% + 8px)}
-.bb-i .me-av{width:30px;height:30px;font-size:11.5px;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
-.bb-i.on .me-av{box-shadow:0 0 0 2px var(--action-soft),0 0 0 4px var(--action)}
+.bb-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10.5px/1.15 var(--f);letter-spacing:-.15px;color:var(--ink-2)}
+.bb-i.on .bb-l{color:var(--action);font-weight:700}
+.bb-i .tab-n,.bb-i .bell-n{top:3px;left:calc(50% + 3px);right:auto;box-shadow:0 0 0 2px var(--surface)}
+.bb-i .tab-n.dot{width:12px;min-width:0;height:12px;padding:0;top:5px;left:calc(50% + 6px)}
+.bb-i .me-av{width:24px;height:24px;font-size:9.5px;box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--ink-2)}
+.bb-i.on .me-av{box-shadow:0 0 0 1.5px var(--action-soft),0 0 0 3px var(--action)}
 /* Menu của màn hẹp: mọi trang (như trang Menu của Facebook) và tài khoản */
 .ms-scrim{position:fixed;inset:0;z-index:34;background:var(--scrim)}
 .msheet{position:fixed;z-index:36;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--bbar-h) + 22px + env(safe-area-inset-bottom,0px));max-width:520px;max-height:calc(100vh - 150px);max-height:calc(100dvh - var(--bbar-h) - 60px - env(safe-area-inset-bottom,0px));margin:0 auto;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
@@ -1669,7 +1673,7 @@ function NotifBell({D, me, tab}){
   const num = items.length ? html`<span class=${'bell-n'+(unseen ? ' new' : '')}>${items.length > 99 ? '99+' : items.length}</span>` : null;
   /* tab: ô chuông trên thanh dưới (màn hẹp), khung mở ra ngay trên thanh; không có tab: nút tròn trên thanh trên */
   return html`<div class="bell-wrap" ref=${ref}>
-    ${tab ? html`<button type="button" class=${'bb-i bell'+(open ? ' on' : '')} aria-haspopup="true" aria-expanded=${open} aria-label=${lab} onClick=${() => setOpen(!open)}><${TabIc} n="bell" on=${open} s=${26}/>${num}</button>`
+    ${tab ? html`<button type="button" class=${'bb-i bell'+(open ? ' on' : '')} aria-haspopup="true" aria-expanded=${open} aria-label=${lab} onClick=${() => setOpen(!open)}><${TabIc} n="bell" on=${open} s=${23}/><span class="bb-l" aria-hidden="true">Thông báo</span>${num}</button>`
       : html`<button type="button" class=${'rbtn bell tip-b'+(open ? ' on' : '')} data-tip="Việc đang chờ bạn" aria-haspopup="true" aria-expanded=${open} aria-label=${lab} onClick=${() => setOpen(!open)}><${TabIc} n="bell" on=${open} s=${21}/>${num}</button>`}
     ${open ? html`<div class="bell-pop" role="dialog" aria-label="Việc đang chờ bạn">
       <div class="bell-h"><b>Việc đang chờ bạn</b>${notifPermBtn()}</div>
@@ -2881,6 +2885,8 @@ function DateRange({start, end, onChange, labels}){
 /* Từ 1200px: thanh bên luôn hiện (logo, Tạo dự án, Việc đang chờ, các trang theo nhóm, tài khoản).
    Màn hẹp hơn: thanh trên (☰, logo, chuông, Tạo); bấm ☰ thì thanh bên trượt ra đè lên trang. */
 const NAV_LABEL = {lich: 'Lịch tháng', 'du-an': 'Dự án', 'noi-bo': 'Booking nội bộ', qc: 'Duyệt QC', credit: 'Credit', khach: 'Khách hàng', 'so-job': 'Sổ job', 'nhat-ky': 'Nhật ký', 'cai-dat': 'Cài đặt'};
+/* tên ngắn hiện dưới icon trên thanh trên và thanh dưới (đủ chỗ ở 900px và điện thoại 360px); tên đầy đủ ở NAV_LABEL */
+const NAV_SHORT = {lich: 'Lịch', 'du-an': 'Dự án', 'noi-bo': 'Booking', qc: 'Duyệt QC', credit: 'Credit', khach: 'Khách', 'so-job': 'Sổ job', 'nhat-ky': 'Nhật ký', 'cai-dat': 'Cài đặt'};
 const NAV_ICON = {lich: 'cal', 'du-an': 'layers', 'noi-bo': 'inbox', qc: 'checkc', credit: 'zap', khach: 'brief', 'so-job': 'chart', 'nhat-ky': 'history', 'cai-dat': 'gear'};
 /* thứ tự icon trên thanh trên (máy tính) và trong Menu (màn hẹp) */
 const NAV_ORDER = ['lich', 'du-an', 'noi-bo', 'qc', 'credit', 'khach', 'so-job', 'nhat-ky', 'cai-dat'];
@@ -2956,7 +2962,7 @@ function TopBar({D, route, me}){
   const logo = html`<a class="tb-logo" href="#lich" aria-label="MagentX Production, về Lịch tháng"><${Logo}/></a>`;
   if(wide) return html`<header class="tb">
     <div class="tb-l">${logo}</div>
-    <nav class="tb-tabs" aria-label="Các trang">${list.map(k => html`<a key=${k} href=${'#'+k} class=${'tab tip-b'+(act === k ? ' on' : '')} data-tip=${NAV_LABEL[k]} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${26}/>${cnt(num(k))}</a>`)}</nav>
+    <nav class="tb-tabs" aria-label="Các trang">${list.map(k => html`<a key=${k} href=${'#'+k} class=${'tab'+(act === k ? ' on' : '')} title=${NAV_SHORT[k] !== NAV_LABEL[k] ? NAV_LABEL[k] : null} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${23}/><span class="tab-l" aria-hidden="true">${NAV_SHORT[k]}</span>${cnt(num(k))}</a>`)}</nav>
     <div class="tb-r">
       ${newBtn}
       ${showBell ? html`<${NotifBell} D=${D} me=${me}/>` : null}
@@ -2973,9 +2979,9 @@ function TopBar({D, route, me}){
       <div class="tb-r">${newBtn}</div>
     </header>
     <nav class="bbar" aria-label="Các trang" style=${'--n:'+(bar.length + (showBell ? 2 : 1))}>
-      ${bar.map(k => html`<a key=${k} href=${'#'+k} class=${'bb-i'+(act === k ? ' on' : '')} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${26}/>${cnt(num(k))}</a>`)}
+      ${bar.map(k => html`<a key=${k} href=${'#'+k} class=${'bb-i'+(act === k ? ' on' : '')} aria-label=${lab(k)} aria-current=${act === k ? 'page' : null}><${TabIc} n=${NAV_ICON[k]} on=${act === k} s=${23}/><span class="bb-l" aria-hidden="true">${NAV_SHORT[k]}</span>${cnt(num(k))}</a>`)}
       ${showBell ? html`<${NotifBell} D=${D} me=${me} tab=${true}/>` : null}
-      <button type="button" ref=${menuBtn} class=${'bb-i bb-me'+(menuOn ? ' on' : '')} aria-haspopup="dialog" aria-expanded=${menu} aria-label=${'Menu: mọi trang và tài khoản'+(restN ? ', '+restN+' việc đang chờ' : '')} onClick=${() => setMenu(!menu)}>${av(16)}${restN ? html`<span class="tab-n dot" aria-hidden="true"></span>` : null}</button>
+      <button type="button" ref=${menuBtn} class=${'bb-i bb-me'+(menuOn ? ' on' : '')} aria-haspopup="dialog" aria-expanded=${menu} aria-label=${'Menu: mọi trang và tài khoản'+(restN ? ', '+restN+' việc đang chờ' : '')} onClick=${() => setMenu(!menu)}>${av(16)}<span class="bb-l" aria-hidden="true">Menu</span>${restN ? html`<span class="tab-n dot" aria-hidden="true"></span>` : null}</button>
     </nav>
     ${menu ? html`<div class="ms-scrim" onClick=${() => close(false)}></div>
       <div class="msheet" role="dialog" aria-label="Menu" ref=${sheetRef}>
