@@ -3352,7 +3352,7 @@ function ProjectsView({D}){
   const tabs = [['open', 'Đang chạy', open.length], ['done', 'Hoàn tất', done.length], ['all', 'Tất cả', base.length]];
   const none = msg => html`<div class="empty">${D.projects.length ? msg : 'Chưa có dự án nào.'}${canW() && !D.projects.length ? html`<button type="button" class="btn primary" onClick=${() => openModal({type:'project'})}><${Ic} n="plus"/>Tạo dự án đầu tiên</button>` : null}</div>`;
   return html`
-    <div class="ph"><div class="ph-t"><h1>Dự án</h1><${Help} label="trang Dự án" text="Bấm vào một dự án để nộp link, duyệt QC và ghi credit."/></div><div class="acts">${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(projectsTSV(D))}><${Ic} n="copy" s=${17}/>Copy sang Sheets</button>` : null}<${XlsxBtn} D=${D}/></div></div>
+    <div class="ph"><div class="ph-t"><h1>Dự án</h1><${Help} label="trang Dự án" text="Bấm vào một dự án để nộp link, duyệt QC và ghi credit."/></div><div class="acts">${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(projectsTSV(D))}><${Ic} n="copy" s=${17}/>Copy sang Sheets</button>` : null}<${XlsxBtn} D=${D}/>${canW() ? html`<button type="button" class="btn primary" onClick=${() => openModal({type:'project'})}><${Ic} n="plus" s=${17}/>Tạo dự án</button>` : null}</div></div>
     <${NewForMe} D=${D}/>
     <${RegJobsPanel} D=${D}/>
     <div class="toolbar">
