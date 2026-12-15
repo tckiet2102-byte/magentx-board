@@ -4366,6 +4366,8 @@ function RegSync({D}){
       setBusy({i: i + 1, n: miss.length});
       const o = await regAdd(miss[i].id);
       if(o && (o.ok || o.exists)) ok.push(miss[i].code); else fail.push(miss[i].code+': '+((o && o.error) || 'lỗi'));
+      /* nghỉ giữa các job để không vượt hạn mức theo phút của Google Sheets */
+      if(i < miss.length - 1) await new Promise(ok => setTimeout(ok, 1500));
     }
     setBusy(null); S.reg.at = 0; regLoad(true);
     toast('Đã thêm '+ok.length+' job vào Job Register'+(fail.length ? '. Chưa thêm được '+fail.length+': '+fail.join('; ') : ''), fail.length ? 'warn' : '');

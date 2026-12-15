@@ -107,11 +107,13 @@ async function gd(method, path, opt) {
   const q = opt.query ? '?' + new URLSearchParams(opt.query).toString() : '';
   const head = Object.assign({ authorization: 'Bearer ' + await gdToken() }, opt.body !== undefined ? { 'content-type': 'application/json; charset=utf-8' } : {}, opt.headers || {});
   let r;
-  for (let i = 0; i < 3; i++) {
+  /* 429 = vượt hạn mức theo phút của Google (Sheets: 60 lượt đọc / phút / tài khoản): chờ lâu dần 2, 4, 8, 16 giây rồi thử lại */
+  for (let i = 0; i < 5; i++) {
     try { r = await fetch(base + path + q, { method, headers: head, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined }); }
-    catch (e) { if (i === 2) throw new GdErr('Không kết nối được Google.', { retry: true }); continue; }
+    catch (e) { if (i >= 2) throw new GdErr('Không kết nối được Google.', { retry: true }); continue; }
     if (r.status !== 429 && r.status < 500) break;
-    if (i < 2) await new Promise(ok => setTimeout(ok, 400 * (i + 1)));
+    if (r.status !== 429 && i >= 2) break;
+    if (i < 4) await new Promise(ok => setTimeout(ok, r.status === 429 ? 2000 * Math.pow(2, i) + Math.floor(Math.random() * 500) : 400 * (i + 1)));
   }
   if (opt.raw) return r;
   const t = await r.text();
@@ -173,6 +175,23 @@ async function gdPut(sid, data, input) {
 }
 /* ngày trong sheet (số serial, 0 = 30/12/1899) sang yyyy-mm-dd */
 const serialDay = v => typeof v === 'number' && v > 20000 && v < 80000 ? new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000).toISOString().slice(0, 10) : /^\d{4}-\d{2}-\d{2}/.test(String(v || '')) ? String(v).slice(0, 10) : '';
+/* đọc nhiều vùng trong MỘT lượt gọi (đỡ tốn hạn mức đọc của Google) */
+async function gdGetMany(sid, ranges) {
+  const q = new URLSearchParams({ valueRenderOption: 'UNFORMATTED_VALUE', dateTimeRenderOption: 'SERIAL_NUMBER' });
+  ranges.forEach(r => q.append('ranges', r));
+  const o = await gd('GET', '/v4/spreadsheets/' + sid + '/values:batchGet?' + q.toString(), { base: 'sheets' });
+  return (o.valueRanges || []).map(x => x.values || []);
+}
+const gdClientRows = v => v.filter(r => String(r[0] || '')).map(r => ({ code: String(r[0]), name: String(r[1] || ''), note: String(r[2] || '') }));
+function gdRowsOf(v) {
+  let last = 1; v.forEach((r, i) => { if (String(r[1] == null ? '' : r[1]) !== '') last = i + 2; });
+  return { v, last, ids: v.map(r => String(r[0] == null ? '' : r[0])) };
+}
+/* Jobs và Clients cùng một lượt */
+async function gdJobsClients(sid) {
+  const [j, c] = await gdGetMany(sid, ['Jobs!A2:P', 'Clients!A2:C']);
+  return { R: gdRowsOf(j), clients: gdClientRows(c) };
+}
 async function gdRows(sid) {
   const v = await gdGet(sid, 'Jobs!A2:P');
   let last = 1; v.forEach((r, i) => { if (String(r[1] == null ? '' : r[1]) !== '') last = i + 2; });
@@ -183,7 +202,7 @@ async function gdClients(sid) {
 }
 
 async function gdList() {
-  const sid = await gdSheet(), R = await gdRows(sid), clients = await gdClients(sid);
+  const sid = await gdSheet(), { R, clients } = await gdJobsClients(sid);
   const jobs = [];
   R.v.forEach((r, i) => {
     const s = k => String(r[k] == null ? '' : r[k]);
@@ -197,7 +216,7 @@ async function gdList() {
 }
 
 async function gdAdd(j) {
-  const sid = await gdSheet(), R = await gdRows(sid), clients = await gdClients(sid);
+  const sid = await gdSheet(), { R, clients } = await gdJobsClients(sid);
   const kick = String(j.kickoff || ''), cc = String(j.cc || ''), pr = String(j.project || '');
   if (!/^\d{4}$/.test(kick)) return { ok: false, error: 'Kick-off cần 4 chữ số YYMM' };
   if (!/^[A-Za-z0-9-]+$/.test(pr)) return { ok: false, error: 'Project chỉ gồm chữ không dấu, số và gạch ngang' };
