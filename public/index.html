@@ -747,17 +747,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .names li{padding:6px 10px;border-radius:7px;background:var(--tint)}
 
 /* pattern: sectioned form (numbered groups, required by default, optional marked) */
-.fs{position:relative;padding:0 0 28px 54px}
-.fs:not(:last-of-type)::before{content:"";position:absolute;left:17px;top:42px;bottom:8px;width:2px;border-radius:1px;background:var(--rule)}
-.fs.done:not(:last-of-type)::before{background:color-mix(in oklab,var(--d-done) 50%,var(--rule))}
-.fs-n{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--field);color:var(--ink-2);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.fs.done .fs-n{background:var(--d-done);border-color:var(--d-done);color:var(--on-action)}
-.fs.optional .fs-n{border-style:dashed;color:var(--ink-3)}
-.fs-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:36px}
-.fs-t{flex:1 1 auto;min-width:0;padding-top:5px}
-.fs-t h3{font-size:18px;line-height:1.3}
-.fs-t .meta{margin-top:3px;max-width:62ch}
-.fs-b{display:flex;flex-direction:column;gap:18px;margin-top:16px}
 .opt-tag{font-style:normal;font-weight:500;font-size:13px;color:var(--ink-3);margin-left:8px}
 .opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -769,9 +758,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .modal.flush .modal-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:0;padding-top:24px}
 .modal-f{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--rule);background:var(--surface);border-radius:0 0 12px 12px}
 .modal-f .sp{flex:1}
-.fs:last-of-type{padding-bottom:4px}
-.tier-hint{font-size:14px;color:var(--ink-2)}
-.tier-hint b{color:var(--ink);font-weight:700}
 .nw{white-space:nowrap}
 .foot-msg{font-size:14px;font-weight:600}
 @media (max-width:720px){.opts.c4,.opts.cn{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -783,14 +769,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
   .scrim.sheet .modal-h{padding-top:max(14px,env(safe-area-inset-top,0px))}
   .modal.flush .modal-b{padding-top:20px}
   .modal-f{padding:12px 16px max(12px,env(safe-area-inset-bottom,0px));border-radius:0}
-  .fs{padding-left:0;padding-bottom:26px}
-  .fs::before{display:none}
-  .fs-n{position:static;width:28px;height:28px;font-size:13px;border-width:1.5px;flex:none}
-  .fs + .fs{border-top:1px solid var(--rule);padding-top:20px}
-  .fs-h{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
-  .fs-h > .btn{grid-column:2;justify-self:start}
-  .fs-t{padding-top:2px}
-  .fs-b{margin-top:14px}
   .foot-msg{flex-basis:100%}
 }
 
@@ -1043,8 +1021,46 @@ a.lg-pn:hover{color:var(--action)}
 /* Job ID trong form dự án */
 .jid-parts{display:grid;grid-template-columns:136px 104px minmax(0,1fr);gap:10px;align-items:end}
 .jid-parts label{display:flex;flex-direction:column;gap:4px;min-width:0}
-.jid-fixed{display:flex;align-items:center;height:44px;padding:0 12px;border-radius:8px;background:var(--tint);color:var(--ink);font-size:15px}
-.nc-row{margin-top:8px}
+.jid-fixed{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:8px;background:var(--tint);color:var(--ink);font-size:15px}
+.nc-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
+/* form dự án: bốn nhóm phẳng ngăn bằng đường mảnh, không đánh số, lời giải thích nằm trong dấu ? */
+.pform .pf-s{display:flex;flex-direction:column;gap:16px}
+.pform .pf-s + .pf-s{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+.pform .lab .help-w{margin-left:6px}
+.pform .jid-sum{margin-top:0}
+.pf-mode{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.pf-mode .seg{flex:0 1 auto;align-self:auto}
+.pf-mode .seg button{flex:1 1 auto}
+.pf-mode .help-w{margin-left:0}
+.pf-open{margin-left:auto;font-size:14px;font-weight:600}
+.pf-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pf-pick.one{grid-template-columns:minmax(0,1fr)}
+.pf-name-r{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:start}
+.seg.fill{display:flex;padding:3px}
+.seg.fill button{flex:1 1 0}
+.pf-jid{flex-wrap:nowrap}
+.pf-jid code{flex:1 1 0}
+.pf-jid code.pf-none{font:400 14.5px var(--f);color:var(--ink-3)}
+.pf-jid-b{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:10px;background:var(--subtle)}
+.pf-more-h{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0;border:0;border-radius:8px;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.pf-more-h:focus-visible{outline:2.5px solid var(--action);outline-offset:3px}
+.pf-more-h svg{flex:none;color:var(--ink-2)}
+.pf-more-h b{flex:none;font-size:15px;font-weight:700}
+.pf-more-s{flex:1 1 auto;min-width:0;margin-left:4px;font-size:14px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-more-h:hover .pf-more-s{color:var(--ink)}
+.pf-more-b{display:flex;flex-direction:column;gap:16px}
+.pf-credit{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 12px;align-items:center}
+.foot-msg:empty{display:none}
+.help-tip .tip-l{display:block}
+.help-tip .tip-l + .tip-l{margin-top:5px}
+@media (max-width:640px){
+  .pf-pick,.pf-name-r,.pf-credit{grid-template-columns:minmax(0,1fr)}
+  .pf-open{margin-left:0}
+  .pform .pf-s + .pf-s{margin-top:20px;padding-top:20px}
+  .pf-mode .seg{flex:1 1 0;min-width:0;flex-wrap:nowrap}
+  .pf-mode .seg button{padding:0 10px}
+}
+@media (max-width:380px){.pform .opt{padding:11px 10px;gap:8px}.pform .opt small{font-size:12px}}
 @media (max-width:560px){.jid-parts{grid-template-columns:1fr 1fr}.jid-parts .grow{grid-column:1 / -1}}
 /* danh sách khách trong Cài đặt */
 .cl-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 18px;padding:0 22px 16px}
@@ -1057,8 +1073,6 @@ a.lg-pn:hover{color:var(--action)}
 .nm-path .code{font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
 .sb-folder{display:block;margin-top:4px}
 /* Job ID từ Job Register trong form, khối Job Register */
-.jid-src .seg{align-self:flex-start;margin-bottom:6px}
-.jid-src > .sel, .jid-src > .inp{margin-top:6px}
 .jid-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;padding:9px 12px;border-radius:8px;background:var(--ok-soft);font-size:14px}
 .reg-box{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 12px;border-radius:8px;font-size:14px;background:var(--tint)}
 .reg-box.ok{background:var(--ok-soft)}
@@ -4930,23 +4944,8 @@ function ReviewPlayer({D, pid, sid, me}){
 }
 
 /* ---------- project form ---------- */
-const TIER_HINT = {
-  A: html`<b>Tier A:</b> có bước 04B quay thật. Khách duyệt qua 6 mốc, G0 đến G5.`,
-  B: html`<b>Tier B:</b> đủ pipeline AI, không quay. Khách duyệt qua 6 mốc, G0 đến G5.`,
-  C: html`<b>Tier C:</b> bản rút gọn cho social, series. Khách duyệt 3 mốc: G0, G1, G4 và G5 gộp.`,
-  '': html`<b>Job nhanh:</b> không lập pipeline, chỉ theo dõi deadline và credit.`,
-};
-function FormSec({n, title, desc, done, optional, open, onToggle, children}){
-  const shut = onToggle && !open;
-  return html`<section class=${'fs'+(done ? ' done' : '')+(optional ? ' optional' : '')} aria-label=${title+(done ? ', đã điền đủ' : '')}>
-    <header class="fs-h">
-      <span class="fs-n" aria-hidden="true">${done ? html`<${Ic} n="check" s=${17}/>` : n}</span>
-      <div class="fs-t"><h3>${title}${optional ? html`<em class="opt-tag">không bắt buộc</em>` : null}</h3>${desc ? html`<p class="meta">${desc}</p>` : null}</div>
-      ${onToggle ? html`<button type="button" class="btn sm" aria-expanded=${!!open} onClick=${onToggle}><${Ic} n=${open ? 'down' : 'plus'} s=${16}/>${open ? 'Thu gọn' : 'Điền thêm'}</button>` : null}
-    </header>
-    ${shut ? null : html`<div class="fs-b">${children}</div>`}
-  </section>`;
-}
+const TIER_SUB = {A: 'có quay', B: 'thuần AI', C: 'rút gọn'};
+const TIER_HELP = html`<span class="tip-l"><b>Tier A</b> có bước 04B quay thật.</span><span class="tip-l"><b>Tier B</b> đủ pipeline AI, không quay.</span><span class="tip-l">A và B: khách duyệt 6 mốc, G0 đến G5.</span><span class="tip-l"><b>Tier C</b> bản rút gọn cho social, series. Khách duyệt 3 mốc: G0, G1, G4 và G5 gộp.</span><span class="tip-l"><b>Job nhanh</b> không lập pipeline, chỉ theo dõi deadline và credit.</span>`;
 function ProjectForm({D, pid, pre}){
   const pr = pre || {}, rj0 = pr.regJob || null;
   const p0 = pid ? D.pmap[pid] : null; const editing = !!p0;
@@ -4966,6 +4965,7 @@ function ProjectForm({D, pid, pre}){
   const [more, setMore] = useState(editing);
   const [accEdit, setAccEdit] = useState(false);
   const [confirmDel, setConfirmDel] = useState(false);
+  const [jidOpen, setJidOpen] = useState(false);
   const [tm, setTm] = useState(() => {
     const me = meId();
     const rp = !p0 && rj0 ? regPicId(rj0.pic) : '';
@@ -5112,115 +5112,131 @@ function ProjectForm({D, pid, pre}){
   if(!okTime) missing.push('thời gian');
   if(!okTeam) missing.push('người làm');
   const canSave = editing ? (valid && (!code || codeOk) && !dup) : (valid && okInfo && okTime && okTeam && codeOk && !dup);
-  const optTag = html`<em class="opt-tag">không bắt buộc</em>`;
+  /* Giao diện: bốn nhóm phẳng (job và tên, quy trình và thời gian, người làm, chi tiết thêm thu gọn).
+     Lời giải thích nằm trong dấu ?; chỉ cảnh báo mới hiện ra ngoài. Phần tính toán và lưu ở trên không phụ thuộc bố cục. */
   const cols = n => n <= 4 ? n : n <= 8 ? Math.min(4, Math.ceil(n / 2)) : 4;
   const roleBlock = members.length > 1 ? (() => {
     const rows = TIERS[f.tier] ? ROLES.filter(rr => rr.steps.some(x => TIERS[f.tier].steps.indexOf(x) >= 0)) : ROLES.filter(rr => rr.id === 'pic');
     const ids = TIERS[f.tier] ? (editing && f.tier === p0.tier && p0.steps.length ? p0.steps.map(x => x.id) : TIERS[f.tier].steps) : [];
     const asg = assignByRoles(ids, tm.team, tm.pic);
     const by = {}; ids.forEach(sid => asg[sid].forEach(w => { (by[w] = by[w] || []).push(STEP[sid].no); }));
-    return html`<div class="field"><span class="lab">Vai trò trong dự án</span>
+    return html`<div class="field"><span class="lab">Vai trò<${Help} label="Vai trò trong dự án" text="Tick ai làm phần nào; một phần có thể nhiều người cùng làm. Phần chưa ai nhận sẽ giao cho người chủ trì."/></span>
       <div class="roles-wrap"><table class="roles"><thead><tr><th>Phần việc</th>${members.map(w => html`<th key=${w}>${nameOf(D, w)}</th>`)}</tr></thead>
         <tbody>${rows.map(rr => html`<tr key=${rr.id}><td><b>${rr.name}</b><small>${rr.desc}</small></td>${members.map(w => html`<td key=${w}><input type=${rr.id === 'pic' ? 'radio' : 'checkbox'} name=${rr.id === 'pic' ? 'pf-role-pic' : undefined} checked=${(tm.team[w] || []).indexOf(rr.id) >= 0} aria-label=${rr.name+': '+nameOf(D, w)} onChange=${e => toggleRole(w, rr.id, e.target.checked)}/></td>`)}</tr>`)}</tbody></table></div>
-      <span class="hint">Tick ai làm phần nào; một phần có thể nhiều người cùng làm. Phần chưa ai nhận sẽ giao cho người chủ trì.</span>
       ${ids.length ? html`<div class="assign">${members.map(w => html`<span key=${w}><b>${nameOf(D, w)}</b> ${by[w] ? 'nhận bước '+by[w].join(', ') : 'chưa nhận bước nào'}</span>`)}</div>` : null}
     </div>`;
   })() : null;
   const reassignBox = editing && teamChanged && TIERS[f.tier] ? html`<label class="check"><input type="checkbox" checked=${tm.reassign} onChange=${e => setTm(Object.assign({}, tm, {reassign: e.target.checked}))}/>${members.length > 1 ? 'Giao lại các bước chưa duyệt theo vai trò mới' : 'Giao lại các bước chưa duyệt cho '+nameOf(D, members[0])}</label>` : null;
+  const regHas = regOn && regAvail.length > 0;
+  const modeBar = editing ? null : html`<div class="pf-mode">
+      <div class="seg" role="group" aria-label="Job này đã có trong Job Register chưa"><button type="button" class=${regMode ? 'on' : ''} aria-pressed=${regMode} onClick=${() => set('src', 'reg')}>Đã có trong Job Register</button><button type="button" class=${!regMode ? 'on' : ''} aria-pressed=${!regMode} onClick=${() => set('src', 'new')}>Job mới</button></div>
+      <${Help} label="hai cách tạo dự án" text=${regMode
+        ? 'Thêm dòng trong Job Register trước, rồi '+(regOn ? 'chọn job hoặc dán' : 'dán')+' Job ID ở cột A vào đây. Bảng tự điền khách, loại job'+(regOn ? ', PIC, deadline, folder, job gốc' : '')+'.'
+        : 'Bảng ghép Job ID theo khách và tên dự án. '+(regOn ? 'Khi tạo, bảng thêm dòng này vào Job Register.' : 'Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ Folder trên Drive trong trang dự án.')}/>
+      ${regMode && D.cfg.registerUrl ? html`<a class="pf-open" href=${D.cfg.registerUrl} target="_blank" rel="noopener">Mở Job Register</a>` : null}
+    </div>`;
+  const nameField = html`<div class="field"><label class="lab" for="pf-name">Tên dự án</label><input id="pf-name" class="inp" value=${f.name} placeholder="VD: MoMo - Quỹ - VDO2 (couple sống thử)" onInput=${e => { const v = e.target.value; if(!editing && JOB_RE.test(v.trim()) && !pjIn){ setF(x => Object.assign({}, x, {src: 'reg', name: ''})); pasteJob(v.trim()); toast('Đã chuyển Job ID sang ô Job ID. Đặt tên dễ đọc cho dự án.'); } else set('name', v); }}/></div>`;
+  const statusField = editing ? html`<div class="field"><label class="lab" for="pf-status">Trạng thái</label><select id="pf-status" class="sel" value=${f.status} disabled=${p0 && p0.status === 'done' && !canFinish(p0)} onChange=${e => set('status', e.target.value)}>${Object.keys(P_STATUS).map(k => html`<option key=${k} value=${k} disabled=${k === 'done' && p0 && p0.status !== 'done' && !canFinish(p0)}>${P_STATUS[k]}</option>`)}</select>${p0 && !canFinish(p0) ? html`<span class="hint">Chỉ ${leadNames(D, p0)} (chủ trì) hoặc Hào hoàn tất hay mở lại dự án.</span>` : null}</div>` : null;
+  const kindField = html`<div class="field"><label class="lab" for="pf-kindsel">Loại dự án</label><select id="pf-kindsel" class="sel" value=${f.kindSel} onChange=${e => set('kindSel', e.target.value)}>${KINDS.map(k => html`<option key=${k.id} value=${k.id}>${k.id === 'other' ? 'Khác (tự ghi)' : k.name}</option>`)}</select>${f.kindSel === 'other' ? html`<input id="pf-kind" class="inp" value=${f.kindOther} placeholder="Ghi loại dự án, VD: Showcase, R&D" aria-label="Loại dự án khác" onInput=${e => set('kindOther', e.target.value)}/>` : null}</div>`;
+  const useField = html`<div class="field"><span class="lab">Loại job</span><div class="seg fill" role="group" aria-label="Loại job">${[['EXT','Job khách','Job làm cho khách (EXT)'],['INT','Nội bộ','Dự án nội bộ MagentX (INT)']].map(o => html`<button key=${o[0]} type="button" class=${f.useCase === o[0] ? 'on' : ''} aria-pressed=${f.useCase === o[0]} title=${o[2]} onClick=${() => set('useCase', o[0])}>${o[1]}</button>`)}</div></div>`;
+  const clientField = html`<div class="field"><label class="lab" for="pf-client">Khách hàng</label>
+      <select id="pf-client" class="sel" value=${f.newClient ? '__new' : f.clientCode} onChange=${e => { const v = e.target.value; if(v === '__new') setF(x => Object.assign({}, x, {newClient: true, addClient: true, clientCode: '', client: ''})); else { const c = clients.find(k => k.code === v); setF(x => Object.assign({}, x, {newClient: false, clientCode: v, client: c ? c.name : ''})); } }}>
+        <option value="">Chọn khách…</option>${clients.map(c => html`<option key=${c.code} value=${c.code}>${c.name} (${c.code})</option>`)}<option value="__new">Khách mới…</option></select>
+      ${f.newClient ? html`<div class="nc-row"><input class="inp code" value=${f.clientCode} maxlength="5" placeholder="Mã (ACME)" aria-label="Client code (2–5 ký tự)" onInput=${e => setF(x => Object.assign({}, x, {clientCode: cleanCC(e.target.value), addClient: true}))}/><input class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" aria-label="Tên folder khách" onInput=${e => setF(x => Object.assign({}, x, {client: e.target.value, addClient: true}))}/></div><span class="hint">Mã 2–5 chữ in hoa hoặc số. Khách mới phải có trong tab Clients của Job Register trước khi tạo job.</span>` : !clients.length ? html`<span class="hint">Chưa có danh sách khách. Thêm ở Cài đặt, hoặc chọn Khách mới.</span>` : null}
+    </div>`;
+  /* job đã có trong Job Register: chọn hoặc dán Job ID, bảng đọc khách và loại job từ mã */
+  const regField = html`<div class="field"><label class="lab" for="pf-jobin">Job ID</label>
+      <div class=${'pf-pick'+(regHas ? '' : ' one')}>
+        ${regHas ? html`<select class="sel" value=${f.regPick ? f.jobIn : ''} aria-label="Chọn job trong Job Register" onChange=${e => { const j = regAvail.find(x => x.id === e.target.value); if(j) useJob(j); }}><option value="">Chọn job (${regAvail.length} chưa lên bảng)…</option>${regAvail.map(j => html`<option key=${j.id} value=${j.id}>${j.id}, ${j.status}${j.pic ? ', '+j.pic : ''}</option>`)}</select>` : null}
+        <input id="pf-jobin" class="inp code" value=${f.jobIn} placeholder=${regHas ? 'hoặc dán Job ID ở cột A' : 'Dán Job ID ở cột A, VD 2611_ACME_Demo-TVC'} aria-label="Job ID trong Job Register" onInput=${e => pasteJob(e.target.value)}/>
+      </div>
+      ${pjIn ? html`<div class="jid-sum"><span>Kick-off <b class="code">${pjIn.yymm}</b></span><span>Client <b class="code">${pjIn.cc}</b>${pjIn.cc === INT_CODE ? ' (nội bộ)' : regCli ? ' ('+regCli+')' : ''}</span><span>Project <b class="code">${pjIn.pn}</b></span>${rjIn ? html`<span>Register: <b>${rjIn.status}</b>${rjIn.pic ? ', '+rjIn.pic : ''}</span>` : null}</div>
+          ${dup ? html`<span class="hint bad-t">Đã có dự án trên bảng dùng Job ID này.</span>` : regOn && !rjIn ? html`<span class="hint warn-t">Chưa thấy Job ID này trong Job Register. Kiểm tra lại, hoặc chọn "Job mới".</span>` : null}`
+        : f.jobIn.trim() ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, VD 2611_ACME_Demo-TVC.</span>` : null}
+    </div>`;
+  const regClientField = regMode && ext && pjIn && !regCli ? html`<div class="field"><label class="lab" for="pf-cname">Khách hàng</label><input id="pf-cname" class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" onInput=${e => set('client', e.target.value)}/><span class="hint">${regOn ? 'Client code '+pjIn.cc+' chưa có trong tab Clients của Job Register.' : 'Client code '+pjIn.cc+' chưa có trong danh sách khách của bảng. Ghi tên folder khách để thêm.'}</span></div>` : null;
+  /* job mới hoặc đang sửa: Job ID ghép sẵn, bấm Sửa mới mở ba phần của mã */
+  const jidField = f.jidMode === 'auto' ? html`<div class="field"><span class="lab">Job ID<${Help} label="Job ID" text=${'Theo Job Register: YYMM_CLIENTCODE_Project-Name. Kick-off là tháng ký quote hoặc confirm job, không lấy tháng giao.'+(editing || !regOn ? ' Dòng trong Job Register phải có đúng ba giá trị này để cột A ra cùng Job ID.' : '')}/></span>
+      <div class="out pf-jid"><code class=${(dup ? 'bad-t' : '')+(code ? '' : ' pf-none')}>${code || (ext ? 'Chọn khách hàng và nhập tên dự án' : 'Nhập tên dự án')}</code>${code ? html`<${CopyBtn} text=${code} label="Copy Job ID"/>` : null}<button type="button" class="btn sm" aria-expanded=${jidOpen} aria-controls="pf-jid-b" onClick=${() => setJidOpen(!jidOpen)}>${jidOpen ? 'Xong' : 'Sửa'}</button></div>
+      ${jidOpen ? html`<div class="pf-jid-b" id="pf-jid-b">
+        <div class="jid-parts">
+          <label><span class="hint">Kick-off YYMM</span><input class="inp code" value=${f.yymm} maxlength="4" inputmode="numeric" aria-label="Kick-off YYMM" onInput=${e => set('yymm', e.target.value.replace(/\D/g, '').slice(0, 4))}/></label>
+          <label><span class="hint">Client code</span><span class="jid-fixed code">${cc || '—'}</span></label>
+          <label class="grow"><span class="hint">Project</span><input class="inp code" value=${f.pnTouched ? f.pn : pnEff} placeholder="VD Demo-TVC" aria-label="Project, không dấu, nối bằng gạch ngang" onInput=${e => setF(x => Object.assign({}, x, {pn: cleanPname(e.target.value), pnTouched: true}))}/></label>
+        </div>
+        ${!editing && baseCode ? html`<div class="jid-seq">
+          <label class="check"><input type="checkbox" checked=${useSeq} disabled=${baseTaken || hasNo} onChange=${e => set('seqOn', e.target.checked)}/>Đánh số trong tháng (-01, -02…)</label>
+          ${sibs.length ? html`<span class="hint">Tháng ${f.yymm} đã có: ${sibs.map(c => html`<span key=${c} class="code">${c.slice(baseCode.length) || '(không số)'}</span>`).reduce((a, x, i) => i ? a.concat([', ', x]) : [x], [])}</span>` : useSeq ? html`<span class="hint">Chưa có job cùng tên trong tháng ${f.yymm}, bắt đầu từ -01.</span>` : null}
+        </div>` : null}
+        ${editing ? html`<div><button type="button" class="btn xs" onClick=${() => setF(x => Object.assign({}, x, {jidMode: 'manual', jidText: code || x.jidText}))}><${Ic} n="edit" s=${14}/>Dán Job ID có sẵn</button></div>` : null}
+      </div>` : null}
+      ${!editing && baseTaken ? html`<span class="hint warn-t">Đã có ${baseCode}, bảng lấy số tiếp theo.</span>` : null}
+      ${editing && p0.code && p0.code !== code ? html`<span class="hint warn-t">Folder đã tạo theo Job ID cũ thì chạy Đồng bộ trong Job Register.</span>` : null}
+      ${dup ? html`<span class="hint bad-t">Job ID trùng với dự án khác.</span>` : null}
+      ${!editing && regOn ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm vào Job Register khi tạo</label>` : null}
+    </div>`
+    : html`<div class="field"><label class="lab" for="pf-jid">Job ID</label>
+      <input id="pf-jid" class="inp code" value=${f.jidText} placeholder="VD 2611_ACME_Demo-TVC" onInput=${e => set('jidText', e.target.value.trim())}/>
+      ${legacy ? html`<span class="hint warn-t">Mã cũ, chưa theo Job Register. Dán Job ID từ cột A của Job Register, hoặc tạo theo chuẩn mới.</span>`
+        : code && !JOB_RE.test(code) ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, chỉ chữ không dấu, số và gạch ngang.</span>`
+        : codeCc && isExt && cc && codeCc !== cc ? html`<span class="hint warn-t">Client code trong Job ID (${codeCc}) khác khách đã chọn (${cc}).</span>` : null}
+      ${dup ? html`<span class="hint bad-t">Job ID trùng với dự án khác.</span>` : null}
+      <div><button type="button" class="btn xs" onClick=${() => set('jidMode', 'auto')}>Tạo theo chuẩn mới</button></div>
+    </div>`;
+  /* phần ít dùng: đóng thì tóm tắt những ô đã điền để không ai tưởng là trống */
+  const creditBad = !editing && !!need && !(accRow && accRow.fits);
+  const moreSum = [f.type, need ? fN(need)+' credit'+(accRow ? ' vào '+accRow.a.code : '') : '', f.parent ? 'job gốc '+f.parent : '', f.folder.trim() ? 'có link folder' : '', f.workflow !== 'Full AI' ? f.workflow : '', f.duration.trim(), ext && f.value ? fN(+f.value)+' triệu' : '', f.note.trim() ? 'có ghi chú' : ''].filter(Boolean);
   return html`<${Modal} title=${editing ? 'Sửa thông tin dự án' : 'Tạo dự án mới'} onClose=${closeModal} wide=${true} flush=${true}>
     <form class="pform" onSubmit=${e => { e.preventDefault(); if(canSave) save(); }}>
       <div class="modal-b">
-      <${FormSec} n="1" title="Thông tin dự án" desc=${ext ? 'Tên, loại job và khách hàng.' : 'Tên, loại job và loại dự án.'} done=${okInfo}>
-        ${!editing ? html`<div class="field jid-src"><span class="lab">Job ID</span>
-          <div class="seg" role="group" aria-label="Job ID"><button type="button" class=${regMode ? 'on' : ''} aria-pressed=${regMode} onClick=${() => set('src', 'reg')}>Đã có trong Job Register</button><button type="button" class=${!regMode ? 'on' : ''} aria-pressed=${!regMode} onClick=${() => set('src', 'new')}>Chưa có, tạo mới</button></div>
-          ${regMode ? html`
-            ${regOn && regAvail.length ? html`<select class="sel" value=${f.regPick ? f.jobIn : ''} aria-label="Chọn job trong Job Register" onChange=${e => { const j = regAvail.find(x => x.id === e.target.value); if(j) useJob(j); }}><option value="">Chọn job trong Job Register (${regAvail.length} job chưa có trên bảng)…</option>${regAvail.map(j => html`<option key=${j.id} value=${j.id}>${j.id}, ${j.status}${j.pic ? ', '+j.pic : ''}</option>`)}</select>` : null}
-            <input class="inp code" value=${f.jobIn} placeholder=${regOn && regAvail.length ? 'Hoặc dán Job ID ở cột A, VD 2611_ACME_Demo-TVC' : 'Dán Job ID ở cột A của Job Register, VD 2611_ACME_Demo-TVC'} aria-label="Job ID trong Job Register" onInput=${e => pasteJob(e.target.value)}/>
-            ${pjIn ? html`<div class="jid-sum"><span>Kick-off <b class="code">${pjIn.yymm}</b></span><span>Client <b class="code">${pjIn.cc}</b>${pjIn.cc === INT_CODE ? ' (nội bộ)' : regCli ? ' ('+regCli+')' : ''}</span><span>Project <b class="code">${pjIn.pn}</b></span>${rjIn ? html`<span>Register: <b>${rjIn.status}</b>${rjIn.pic ? ', '+rjIn.pic : ''}</span>` : null}</div>
-                ${dup ? html`<span class="hint bad-t">Đã có dự án trên bảng dùng Job ID này.</span>` : regOn && !rjIn ? html`<span class="hint warn-t">Chưa thấy Job ID này trong Job Register. Kiểm tra lại, hoặc chọn "Chưa có, tạo mới".</span>` : null}`
-              : f.jobIn.trim() ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, VD 2611_ACME_Demo-TVC.</span>`
-              : html`<span class="hint">Thêm dòng trong Job Register trước, rồi ${regOn ? 'chọn job ở trên hoặc dán' : 'copy'} Job ID ở cột A vào đây. Bảng tự điền khách, loại job${regOn ? ', PIC, deadline, folder, job gốc' : ''}.${D.cfg.registerUrl ? html` <a href=${D.cfg.registerUrl} target="_blank" rel="noopener">Mở Job Register</a>` : null}</span>`}`
-            : html`<span class="hint">Bảng ghép Job ID theo tên dự án ở mục 4. ${regOn ? 'Khi tạo dự án, bảng thêm dòng này vào Job Register.' : 'Sau khi tạo, copy các ô vào Job Register (thẻ Folder trên Drive trong trang dự án).'}</span>`}
-        </div>` : null}
-        <div class="field"><label class="lab" for="pf-name">Tên dự án</label><input id="pf-name" class="inp" value=${f.name} placeholder="VD: MoMo - Quỹ - VDO2 (couple sống thử)" onInput=${e => { const v = e.target.value; if(!editing && JOB_RE.test(v.trim()) && !pjIn){ setF(x => Object.assign({}, x, {src: 'reg', name: ''})); pasteJob(v.trim()); toast('Đã chuyển Job ID sang ô Job ID. Đặt tên dễ đọc cho dự án.'); } else set('name', v); }}/></div>
-        <div class="grid2 al-top">
-          ${regMode ? html`<div class="field"><span class="lab">Loại job</span><span class="jid-fixed">${isExt ? 'Job khách' : 'Nội bộ (MX)'}</span></div>` : html`<div class="field"><span class="lab">Loại job</span><div class="opts c2">${[['EXT','Job khách','Job làm cho khách (EXT)'],['INT','Nội bộ','Dự án nội bộ MagentX (INT)']].map(o => html`<label key=${o[0]} class=${'opt'+(f.useCase === o[0] ? ' on' : '')} title=${o[2]}><input type="radio" name="pf-use" checked=${f.useCase === o[0]} onChange=${() => set('useCase', o[0])}/><span><b>${o[1]}</b></span></label>`)}</div></div>`}
-          ${ext && regMode
-            ? html`<div class="field"><label class="lab" for="pf-cname">Khách hàng</label>${!pjIn ? html`<span class="jid-fixed meta">Theo Job ID</span>` : regCli ? html`<span class="jid-fixed">${regCli} <span class="code meta">(${pjIn.cc})</span></span>`
-                : html`<input id="pf-cname" class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" onInput=${e => set('client', e.target.value)}/><span class="hint">${regOn ? 'Client code '+pjIn.cc+' chưa có trong tab Clients của Job Register.' : 'Client code '+pjIn.cc+' chưa có trong danh sách khách của bảng. Ghi tên folder khách để thêm.'}</span>`}</div>`
-            : ext
-            ? html`<div class="field"><label class="lab" for="pf-client">Khách hàng</label>
-                <select id="pf-client" class="sel" value=${f.newClient ? '__new' : f.clientCode} onChange=${e => { const v = e.target.value; if(v === '__new') setF(x => Object.assign({}, x, {newClient: true, addClient: true, clientCode: '', client: ''})); else { const c = clients.find(k => k.code === v); setF(x => Object.assign({}, x, {newClient: false, clientCode: v, client: c ? c.name : ''})); } }}>
-                  <option value="">Chọn khách…</option>${clients.map(c => html`<option key=${c.code} value=${c.code}>${c.name} (${c.code})</option>`)}<option value="__new">Khách mới…</option></select>
-                ${f.newClient ? html`<div class="grid2 nc-row"><input class="inp code" value=${f.clientCode} maxlength="5" placeholder="Mã, VD ACME" aria-label="Client code (2–5 ký tự)" onInput=${e => setF(x => Object.assign({}, x, {clientCode: cleanCC(e.target.value), addClient: true}))}/><input class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" aria-label="Tên folder khách" onInput=${e => setF(x => Object.assign({}, x, {client: e.target.value, addClient: true}))}/></div><span class="hint">Khách mới phải có trong tab Clients của Job Register trước khi tạo job. Mã 2–5 chữ in hoa hoặc số.</span>` : !clients.length ? html`<span class="hint">Chưa có danh sách khách. Thêm ở Cài đặt, hoặc chọn Khách mới.</span>` : null}
-              </div>`
-            : html`<div class="field"><label class="lab" for="pf-kindsel">Loại dự án</label><select id="pf-kindsel" class="sel" value=${f.kindSel} onChange=${e => set('kindSel', e.target.value)}>${KINDS.map(k => html`<option key=${k.id} value=${k.id}>${k.id === 'other' ? 'Khác (tự ghi)' : k.name}</option>`)}</select>${f.kindSel === 'other' ? html`<input id="pf-kind" class="inp" value=${f.kindOther} placeholder="Ghi loại dự án, VD: Showcase, R&D" aria-label="Loại dự án khác" onInput=${e => set('kindOther', e.target.value)}/>` : null}</div>`}
+      <section class="pf-s" aria-label="Job và tên dự án">
+        ${modeBar}
+        ${regMode ? html`${regField}${nameField}${ext ? regClientField : kindField}`
+          : html`${editing ? html`<div class="pf-name-r">${nameField}${statusField}</div>` : nameField}
+            <div class="grid2 al-top">${useField}${ext ? clientField : kindField}</div>
+            ${jidField}`}
+      </section>
+      <section class="pf-s" aria-label="Quy trình và thời gian">
+        <div class="field"><span class="lab">Quy trình<${Help} label="các quy trình" text=${TIER_HELP}/></span><div class="opts c4">${['A','B','C',''].map(k => html`<label key=${k || 'none'} class=${'opt'+(f.tier === k ? ' on' : '')}><input type="radio" name="pf-tier" checked=${f.tier === k} onChange=${() => set('tier', k)}/><span><b>${k ? TIERS[k].label : 'Job nhanh'}</b><small>${k ? TIERS[k].steps.length+' bước, '+TIER_SUB[k] : 'không pipeline'}</small></span></label>`)}</div>${editing && f.tier !== p0.tier ? html`<span class="hint warn-t">Đổi quy trình sẽ bật hoặc tắt các bước theo mẫu mới.</span>` : null}</div>
+        <div class="field"><span class="lab">Thời gian</span><${DateRange} start=${f.start} end=${f.deadline} labels=${['Ngày bắt đầu', 'Deadline cuối']} onChange=${(x1, x2) => setF(x => Object.assign({}, x, {start: x1, deadline: x2}))}/>${badDates ? html`<span class="hint bad-t">Deadline đang trước ngày bắt đầu.</span>` : null}</div>
+      </section>
+      <section class="pf-s" aria-label="Người làm">
+        <div class="field"><span class="lab">Người làm<${Help} label="Người làm" text="Chọn một hoặc nhiều người. Số job là việc họ đang có trong thời gian trên. Chỉ chọn một người thì người đó nhận tất cả các bước."/></span>
+          <div class="opts cn" style=${'--cols:'+cols(loads.length)}>${loads.map(l => { const on = !!tm.team[l.s.id]; return html`<label key=${l.s.id} class=${'opt'+(on ? ' on' : '')}><input type="checkbox" checked=${on} onChange=${() => togglePerson(l.s.id)}/><span><b>${l.s.name}${on && members.length > 1 && tm.pic === l.s.id ? ' (chủ trì)' : ''}</b><small class=${l.jobs >= 3 ? 'bad-t' : ''}>${l.jobs} job${l.off ? ', nghỉ '+l.off+' ngày' : ''}${l.jobs >= 3 ? ', đang kín' : ''}</small></span></label>`; })}</div>
         </div>
-        <div class="field"><label class="lab" for="pf-type">Type trong Job Register${optTag}</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
-        ${editing ? html`<div class="field"><label class="lab" for="pf-status">Trạng thái</label><select id="pf-status" class="sel" value=${f.status} disabled=${p0 && p0.status === 'done' && !canFinish(p0)} onChange=${e => set('status', e.target.value)}>${Object.keys(P_STATUS).map(k => html`<option key=${k} value=${k} disabled=${k === 'done' && p0 && p0.status !== 'done' && !canFinish(p0)}>${P_STATUS[k]}</option>`)}</select>${p0 && !canFinish(p0) ? html`<span class="hint">Chỉ ${leadNames(D, p0)} (chủ trì) hoặc Hào hoàn tất hay mở lại dự án.</span>` : null}</div>` : null}
-        <div class="field"><label class="lab" for="pf-folder">Link folder dự án (Google Drive)${optTag}</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder="https://drive.google.com/drive/folders/…" onInput=${e => set('folder', e.target.value)}/>${!editing && regCap('folder') ? html`<span class="hint">Để trống thì bảng tự tạo folder trên Drive khi tạo dự án.</span>` : null}</div>
-      <//>
-      <${FormSec} n="2" title="Quy trình và thời gian" desc="Chọn quy trình, rồi chọn ngày bắt đầu và deadline." done=${okTime}>
-        <div class="field"><span class="lab">Quy trình</span><div class="opts c4">${['A','B','C',''].map(k => html`<label key=${k || 'none'} class=${'opt'+(f.tier === k ? ' on' : '')}><input type="radio" name="pf-tier" checked=${f.tier === k} onChange=${() => set('tier', k)}/><span><b>${k ? TIERS[k].label : 'Job nhanh'}</b><small>${k ? TIERS[k].steps.length+' bước' : 'không pipeline'}</small></span></label>`)}</div><span class="tier-hint">${TIER_HINT[f.tier || '']}</span>${editing && f.tier !== p0.tier ? html`<span class="hint warn-t">Đổi quy trình sẽ bật hoặc tắt các bước theo mẫu mới.</span>` : null}</div>
-        <div class="field"><span class="lab">Thời gian dự án</span><${DateRange} start=${f.start} end=${f.deadline} labels=${['Ngày bắt đầu', 'Deadline cuối']} onChange=${(x1, x2) => setF(x => Object.assign({}, x, {start: x1, deadline: x2}))}/>${badDates ? html`<span class="hint bad-t">Deadline đang trước ngày bắt đầu.</span>` : null}</div>
-      <//>
-      <${FormSec} n="3" title="Ai làm" desc="Chọn một hoặc nhiều người. Số job là việc họ đang có trong thời gian trên." done=${okTeam}>
-        <div class="opts cn" style=${'--cols:'+cols(loads.length)}>${loads.map(l => { const on = !!tm.team[l.s.id]; return html`<label key=${l.s.id} class=${'opt'+(on ? ' on' : '')}><input type="checkbox" checked=${on} onChange=${() => togglePerson(l.s.id)}/><span><b>${l.s.name}${on && members.length > 1 && tm.pic === l.s.id ? ' (chủ trì)' : ''}</b><small class=${l.jobs >= 3 ? 'bad-t' : ''}>${l.jobs} job${l.off ? ', nghỉ '+l.off+' ngày' : ''}${l.jobs >= 3 ? ', đang kín' : ''}</small></span></label>`; })}</div>
-        ${members.length === 1 ? html`<span class="hint">${nameOf(D, members[0])} nhận tất cả các bước. Chọn thêm người nếu làm chung.</span>` : null}
         ${roleBlock}
         ${reassignBox}
-      <//>
-      <${FormSec} n="4" title=${editing ? 'Job ID' : 'Job ID và credit'} desc=${html`Theo Job Register: <span class="nw code">YYMM_CLIENTCODE_Project-Name</span>.`} done=${codeOk && !dup}>
-        ${regMode ? html`<div class="field"><span class="lab">Job ID</span><div class="out"><code>${code || 'Dán hoặc chọn Job ID ở mục 1'}</code>${code ? html`<${CopyBtn} text=${code} label="Copy Job ID"/>` : null}</div></div>`
-          : f.jidMode === 'auto' ? html`<div class="field"><span class="lab">Job ID</span>
-            <div class="jid-parts">
-              <label><span class="hint">Kick-off YYMM</span><input class="inp code" value=${f.yymm} maxlength="4" inputmode="numeric" aria-label="Kick-off YYMM" onInput=${e => set('yymm', e.target.value.replace(/\D/g, '').slice(0, 4))}/></label>
-              <label><span class="hint">Client code</span><span class="jid-fixed code">${cc || '—'}</span></label>
-              <label class="grow"><span class="hint">Project</span><input class="inp code" value=${f.pnTouched ? f.pn : pnEff} placeholder="VD Demo-TVC" aria-label="Project, không dấu, nối bằng gạch ngang" onInput=${e => setF(x => Object.assign({}, x, {pn: cleanPname(e.target.value), pnTouched: true}))}/></label>
-            </div>
-            <div class="out"><code class=${dup ? 'bad-t' : ''}>${code || (ext ? 'Chọn khách hàng và nhập tên dự án' : 'Nhập tên dự án')}</code>${code ? html`<${CopyBtn} text=${code} label="Copy Job ID"/>` : null}</div>
-            ${!editing && baseCode ? html`<div class="jid-seq">
-              <label class="check"><input type="checkbox" checked=${useSeq} disabled=${baseTaken || hasNo} onChange=${e => set('seqOn', e.target.checked)}/>Đánh số trong tháng (-01, -02…)</label>
-              ${baseTaken ? html`<span class="hint warn-t">Đã có ${baseCode}, bảng lấy số tiếp theo.</span>` : null}
-              ${sibs.length ? html`<span class="hint">Tháng ${f.yymm} đã có: ${sibs.map(c => html`<span key=${c} class="code">${c.slice(baseCode.length) || '(không số)'}</span>`).reduce((a, x, i) => i ? a.concat([', ', x]) : [x], [])}</span>` : useSeq ? html`<span class="hint">Chưa có job cùng tên trong tháng ${f.yymm}, bắt đầu từ -01.</span>` : null}
-            </div>` : null}
-            <span class="hint">Kick-off là tháng ký quote hoặc confirm job, không lấy tháng giao. Thêm dòng Job Register với đúng ba giá trị này để cột A ra cùng Job ID.${editing && p0.code && p0.code !== code ? html` <span class="warn-t">Folder đã tạo theo Job ID cũ thì chạy Đồng bộ trong Job Register.</span>` : null}</span>
-            ${!editing ? (regOn ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm dòng này vào Job Register khi tạo dự án</label>` : html`<span class="hint">Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ "Folder trên Drive" trong trang dự án.</span>`) : null}
-            <div><button type="button" class="btn xs" onClick=${() => editing ? setF(x => Object.assign({}, x, {jidMode: 'manual', jidText: code || x.jidText})) : setF(x => Object.assign({}, x, {src: 'reg'}))}><${Ic} n="edit" s=${14}/>${editing ? 'Dán Job ID có sẵn' : 'Đã có Job ID trong Register'}</button></div>
-          </div>`
-          : html`<div class="field"><label class="lab" for="pf-jid">Job ID</label>
-            <input id="pf-jid" class="inp code" value=${f.jidText} placeholder="VD 2611_ACME_Demo-TVC" onInput=${e => set('jidText', e.target.value.trim())}/>
-            ${legacy ? html`<span class="hint warn-t">Mã cũ, chưa theo Job Register. Dán Job ID từ cột A của Job Register, hoặc tạo theo chuẩn mới.</span>`
-              : code && !JOB_RE.test(code) ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, chỉ chữ không dấu, số và gạch ngang.</span>`
-              : codeCc && isExt && cc && codeCc !== cc ? html`<span class="hint warn-t">Client code trong Job ID (${codeCc}) khác khách đã chọn (${cc}).</span>` : null}
-            <div><button type="button" class="btn xs" onClick=${() => set('jidMode', 'auto')}>Tạo theo chuẩn mới</button></div>
-          </div>`}
-        ${dup ? html`<span class="hint bad-t">Job ID trùng với dự án khác.</span>` : null}
-        <div class="field"><label class="lab" for="pf-parent">Job gốc${optTag}</label>
-          <select id="pf-parent" class="sel" value=${f.parent} onChange=${e => set('parent', e.target.value)}><option value="">Không có, đây là job mới</option>${parents.map(x => html`<option key=${x.id} value=${x.code}>${x.code}</option>`)}${f.parent && !parents.some(x => x.code === f.parent) ? html`<option value=${f.parent}>${f.parent}</option>` : null}</select>
-          <span class="hint">Chỉ chọn khi khách có PO hoặc báo giá mới (extend, book lại). Revision trong cùng báo giá thì nộp version mới, không tạo job.</span>
-        </div>
-        ${!editing ? html`<div class="field"><label class="lab" for="pf-est">Credit Higgsfield dự kiến${optTag}</label><input id="pf-est" class="inp" inputmode="numeric" value=${f.est} placeholder="Tổng cho cả dự án" onInput=${e => set('est', e.target.value.replace(/[^\d]/g, ''))}/>
-          ${!need ? html`<span class="hint">Để trống nếu chưa gen. Có thể book credit sau trong trang dự án.</span>` : null}
-          ${need ? (accEdit ? html`<select class="sel" value=${accId} aria-label="Account Higgsfield" onChange=${e => set('acc', e.target.value)}><option value="">Chưa chọn</option>${sg.rows.map(rw => html`<option key=${rw.a.id} value=${rw.a.id} disabled=${!rw.okScope}>${rw.a.code}, còn ${fN(rw.room)}${!rw.okScope ? ', chỉ job khách' : ''}${rw.okScope && !rw.fits ? ', không đủ' : ''}</option>`)}</select>`
-            : accRow ? html`<div class="acts"><span class="hint">Sẽ book vào <b>${accRow.a.code}</b> (còn ${fN(accRow.room)} credit)${accRow.fits ? '' : html`, <span class="bad-t">không đủ chỗ</span>`}.</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Đổi account</button></div>`
-            : html`<div class="acts"><span class="hint bad-t">Không account nào đủ chỗ. Đề xuất mua top-up hoặc dời sang kỳ reset sau.</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Chọn account</button></div>`) : null}</div>` : null}
-      <//>
-      <${FormSec} n="5" title="Chi tiết hợp đồng" optional=${true} desc="Workflow, thời lượng, giá trị HĐ, số vòng sửa, ghi chú." open=${more} onToggle=${() => setMore(!more)}>
-        <div class="grid2 al-top">
-          <div class="field"><span class="lab">Workflow</span><div class="opts c2">${['Full AI','Hybrid'].map(o => html`<label key=${o} class=${'opt'+(f.workflow === o ? ' on' : '')}><input type="radio" name="pf-wf" checked=${f.workflow === o} onChange=${() => set('workflow', o)}/><span><b>${o}</b></span></label>`)}</div></div>
-          <div class="field"><label class="lab" for="pf-dur">Thời lượng</label><input id="pf-dur" class="inp" value=${f.duration} placeholder="VD: 30s, 15s × 5" onInput=${e => set('duration', e.target.value)}/></div>
-        </div>
-        <div class="grid2 al-top">
-          ${ext ? html`<div class="field"><label class="lab" for="pf-val">Giá trị HĐ (triệu VND)</label><input id="pf-val" class="inp" inputmode="numeric" value=${f.value} onInput=${e => set('value', e.target.value.replace(/[^\d]/g, ''))}/></div>` : null}
-          <div class="field"><label class="lab" for="pf-rev">Số vòng sửa theo HĐ</label><input id="pf-rev" class="inp" inputmode="numeric" value=${f.revAllowed} onInput=${e => set('revAllowed', e.target.value.replace(/[^\d]/g, ''))}/></div>
-        </div>
-        <div class="field"><label class="lab" for="pf-note">Ghi chú</label><textarea id="pf-note" class="inp" rows="2" value=${f.note} onInput=${e => set('note', e.target.value)}></textarea></div>
-      <//>
+      </section>
+      <section class="pf-s pf-more" aria-label="Thêm chi tiết">
+        <button type="button" class="pf-more-h" aria-expanded=${more} aria-controls="pf-more-b" onClick=${() => setMore(!more)}><${Ic} n=${more ? 'down' : 'right'} s=${18}/><b>Thêm chi tiết</b>${more ? null : html`<span class="pf-more-s">${moreSum.length ? moreSum.join(', ') : (editing ? 'Type, job gốc, folder, hợp đồng, ghi chú' : 'Type, job gốc, credit, folder, hợp đồng, ghi chú')}</span>`}</button>
+        ${!more && creditBad ? html`<span class="hint bad-t">Credit dự kiến: không account nào đủ chỗ. Mở Thêm chi tiết để chọn account.</span>` : null}
+        ${more ? html`<div class="pf-more-b" id="pf-more-b">
+          <div class="grid2 al-top">
+            <div class="field"><label class="lab" for="pf-type">Type trong Job Register</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
+            <div class="field"><label class="lab" for="pf-parent">Job gốc<${Help} label="Job gốc" text="Chỉ chọn khi khách có PO hoặc báo giá mới (extend, book lại). Revision trong cùng báo giá thì nộp version mới, không tạo job."/></label>
+              <select id="pf-parent" class="sel" value=${f.parent} onChange=${e => set('parent', e.target.value)}><option value="">Không có, đây là job mới</option>${parents.map(x => html`<option key=${x.id} value=${x.code}>${x.code}</option>`)}${f.parent && !parents.some(x => x.code === f.parent) ? html`<option value=${f.parent}>${f.parent}</option>` : null}</select></div>
+          </div>
+          ${!editing ? html`<div class="field"><label class="lab" for="pf-est">Credit Higgsfield dự kiến<${Help} label="Credit dự kiến" text="Tổng cho cả dự án. Để trống nếu chưa gen, có thể book credit sau trong trang dự án."/></label>
+            <div class="pf-credit"><input id="pf-est" class="inp" inputmode="numeric" value=${f.est} placeholder="Tổng cho cả dự án" onInput=${e => set('est', e.target.value.replace(/[^\d]/g, ''))}/>
+            ${need ? (accEdit ? html`<select class="sel" value=${accId} aria-label="Account Higgsfield" onChange=${e => set('acc', e.target.value)}><option value="">Chưa chọn</option>${sg.rows.map(rw => html`<option key=${rw.a.id} value=${rw.a.id} disabled=${!rw.okScope}>${rw.a.code}, còn ${fN(rw.room)}${!rw.okScope ? ', chỉ job khách' : ''}${rw.okScope && !rw.fits ? ', không đủ' : ''}</option>`)}</select>`
+              : accRow ? html`<div class="acts"><span class="hint">Book vào <b>${accRow.a.code}</b> (còn ${fN(accRow.room)})${accRow.fits ? '' : html`, <span class="bad-t">không đủ chỗ</span>`}</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Đổi account</button></div>`
+              : html`<div class="acts"><span class="hint bad-t">Không account nào đủ chỗ. Đề xuất mua top-up hoặc dời sang kỳ reset sau.</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Chọn account</button></div>`) : null}</div></div>` : null}
+          <div class="field"><label class="lab" for="pf-folder">Link folder Drive</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder=${!editing && regCap('folder') ? 'Để trống thì bảng tự tạo folder trên Drive' : 'https://drive.google.com/drive/folders/…'} onInput=${e => set('folder', e.target.value)}/></div>
+          <div class="grid2 al-top">
+            <div class="field"><span class="lab">Workflow</span><div class="seg fill" role="group" aria-label="Workflow">${['Full AI','Hybrid'].map(o => html`<button key=${o} type="button" class=${f.workflow === o ? 'on' : ''} aria-pressed=${f.workflow === o} onClick=${() => set('workflow', o)}>${o}</button>`)}</div></div>
+            <div class="field"><label class="lab" for="pf-dur">Thời lượng</label><input id="pf-dur" class="inp" value=${f.duration} placeholder="VD: 30s, 15s × 5" onInput=${e => set('duration', e.target.value)}/></div>
+          </div>
+          <div class="grid2 al-top">
+            ${ext ? html`<div class="field"><label class="lab" for="pf-val">Giá trị HĐ (triệu VND)</label><input id="pf-val" class="inp" inputmode="numeric" value=${f.value} onInput=${e => set('value', e.target.value.replace(/[^\d]/g, ''))}/></div>` : null}
+            <div class="field"><label class="lab" for="pf-rev">Số vòng sửa theo HĐ</label><input id="pf-rev" class="inp" inputmode="numeric" value=${f.revAllowed} onInput=${e => set('revAllowed', e.target.value.replace(/[^\d]/g, ''))}/></div>
+          </div>
+          <div class="field"><label class="lab" for="pf-note">Ghi chú</label><textarea id="pf-note" class="inp" rows="2" value=${f.note} onInput=${e => set('note', e.target.value)}></textarea></div>
+        </div>` : null}
+      </section>
       </div>
       <div class="modal-f">
         ${editing && (S.isOwner || isLead(D, meId())) ? (confirmDel ? html`<button type="button" class="btn danger" onClick=${del}>Bấm lần nữa để xóa hẳn</button>` : html`<button type="button" class="btn danger" onClick=${() => setConfirmDel(true)}>Xóa dự án</button>`) : null}
-        ${!editing ? html`<span class=${'foot-msg '+(missing.length ? 'warn-t' : 'good-t')} role="status">${missing.length ? 'Còn thiếu: '+missing.join(', ') : 'Đã đủ thông tin bắt buộc'}</span>` : null}
+        ${!editing ? html`<span class="foot-msg warn-t" role="status">${missing.length ? 'Còn thiếu: '+missing.join(', ') : ''}</span>` : null}
         <span class="sp"></span>
         <button type="button" class="btn lg" onClick=${closeModal}>Hủy</button>
         <button type="submit" class="btn primary lg" disabled=${!canSave}><${Ic} n="check"/>${editing ? 'Lưu thay đổi' : 'Tạo dự án'}</button>
