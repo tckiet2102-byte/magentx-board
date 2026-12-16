@@ -3033,12 +3033,15 @@ function InlineEdit({value, placeholder, onDone, mono}){
   const finish = val => { if(finished.current) return; finished.current = true; onDone(val); };
   return html`<input ref=${ref} class=${'inp sm'+(mono ? ' code' : '')} value=${v} placeholder=${placeholder || ''} aria-label=${placeholder || 'Nhập'} onInput=${e => setV(e.target.value)} onBlur=${() => finish(String(v).trim())} onKeyDown=${e => { if(e.key === 'Enter') finish(String(v).trim()); if(e.key === 'Escape') finish(value || ''); }}/>`;
 }
-function InlineText({value, placeholder, onSave, cls, label, disabled}){
+/* ô gõ mã (mã mời...): bàn phím điện thoại không tự viết hoa chữ đầu, không tự sửa chữ. Đặt bằng setAttribute vì Preact gán
+   chuỗi 'off'/'false' vào thuộc tính kiểu boolean (autocorrect, spellcheck) thành true. */
+function plainInp(el){ if(el){ el.setAttribute('autocapitalize', 'none'); el.setAttribute('autocorrect', 'off'); el.setAttribute('spellcheck', 'false'); } }
+function InlineText({value, placeholder, onSave, cls, label, disabled, plain}){
   const [v, setV] = useState(value || '');
   const focused = useRef(false), cancel = useRef(false);
   useEffect(() => { if(!focused.current) setV(value || ''); }, [value]);
   const commit = () => { focused.current = false; if(cancel.current){ cancel.current = false; setV(value || ''); return; } const nv = String(v).trim(); if(nv !== String(value || '')) onSave(nv); };
-  return html`<input class=${'inp sm '+(cls || '')} value=${v} placeholder=${placeholder || ''} aria-label=${label || placeholder || ''} disabled=${disabled || !canW()}
+  return html`<input class=${'inp sm '+(cls || '')} value=${v} placeholder=${placeholder || ''} aria-label=${label || placeholder || ''} disabled=${disabled || !canW()} ref=${plain ? plainInp : null}
     onFocus=${() => { focused.current = true; }} onInput=${e => setV(e.target.value)} onBlur=${commit}
     onKeyDown=${e => { if(e.key === 'Enter') e.target.blur(); if(e.key === 'Escape'){ cancel.current = true; e.target.blur(); } }}/>`;
 }
@@ -3419,7 +3422,7 @@ function IdentityModal({D, me}){
         <div class="field"><label class="lab" for="su-name">Họ tên</label><input id="su-name" class="inp" value=${nf.name} placeholder="VD: Nguyễn Minh Anh" autocomplete="name" onInput=${e => { setNf(Object.assign({}, nf, {name: e.target.value})); setErr(''); }}/></div>
         <div class="field"><label class="lab" for="su-dept">Bộ phận</label><input id="su-dept" class="inp" value=${nf.dept} list="su-depts" placeholder="VD: Marketing" onInput=${e => { setNf(Object.assign({}, nf, {dept: e.target.value})); setErr(''); }}/><datalist id="su-depts">${Array.from(new Set(D.reqList.map(x => x.dept).filter(Boolean))).map(d => html`<option key=${d} value=${d}/>`)}</datalist></div>
       </div>
-      ${D.cfg.inviteCode ? html`<div class="field"><label class="lab" for="su-code">Mã mời của công ty</label><input id="su-code" class="inp" value=${nf.code} autocomplete="off" placeholder="Hỏi Hào mã mời" onInput=${e => { setNf(Object.assign({}, nf, {code: e.target.value})); setErr(''); }}/></div>` : null}
+      ${D.cfg.inviteCode ? html`<div class="field"><label class="lab" for="su-code">Mã mời của công ty</label><input id="su-code" class="inp" ref=${plainInp} value=${nf.code} autocomplete="off" placeholder="Hỏi Hào mã mời" onInput=${e => { setNf(Object.assign({}, nf, {code: e.target.value})); setErr(''); }}/></div>` : null}
       <div class="grid2 al-top pin-pair">${pinBox('Mã PIN 4 số', pin, setPin, null, false)}${pinBox('Nhập lại', pin2, setPin2, null, false)}</div>${errLine}
       <div class="form-foot">${back}<span class="sp"></span><button type="submit" class="btn primary" disabled=${busy || !nf.name.trim() || !nf.dept.trim() || pin.length !== 4 || pin2.length !== 4}><${Ic} n="check"/>${busy ? 'Đang tạo…' : 'Tạo tài khoản và vào'}</button></div>
     </form>`;
@@ -4656,7 +4659,7 @@ function ReqUsersPanel({D, me}){
   };
   return html`<section class="panel flush" aria-label="Người dùng phòng ban khác">
     <div class="panel-h"><div><h2>Người dùng phòng ban khác</h2><p class="meta">Quyền "Đặt booking": chỉ tab Booking nội bộ, gửi yêu cầu và xem yêu cầu của mình. Quyền "Xem lịch, dự án" (VD admin operation): xem thêm Lịch tháng, Dự án và mọi booking, không sửa được gì ngoài gửi yêu cầu. Không ai trong nhóm này thấy credit, cài đặt hay nhật ký.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
-    <div class="cl-links"><div class="field"><span class="lab">Mã mời khi tự tạo tài khoản</span><${InlineText} value=${D.cfg.inviteCode || ''} placeholder="Để trống: ai mở bảng cũng tạo được tài khoản" label="Mã mời tạo tài khoản" disabled=${!lead} onSave=${v => W.config({inviteCode: v.trim()})}/><span class="hint">Có mã mời thì người mới phải gõ đúng mã này ở màn hình Tạo tài khoản mới.</span></div></div>
+    <div class="cl-links"><div class="field"><span class="lab">Mã mời khi tự tạo tài khoản</span><${InlineText} value=${D.cfg.inviteCode || ''} placeholder="Để trống: ai mở bảng cũng tạo được tài khoản" label="Mã mời tạo tài khoản" plain disabled=${!lead} onSave=${v => W.config({inviteCode: v.trim()})}/><span class="hint">Có mã mời thì người mới phải gõ đúng mã này ở màn hình Tạo tài khoản mới.</span></div></div>
     ${D.reqList.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tên</th><th>Bộ phận</th><th>Quyền</th><th>Mã PIN</th><th class="num">Yêu cầu</th><th>Đang dùng</th><th></th></tr></thead><tbody>
       ${D.reqList.map(u => html`<tr key=${u.id}>
         <td style="min-width:150px"><${InlineText} value=${u.name} label=${'Tên '+u.name} disabled=${!lead} onSave=${v => v && W.staff(u.id, {name: v})}/></td>
