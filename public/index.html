@@ -2305,35 +2305,56 @@ function upPut(u, url, range, blob, onProg){
 }
 async function upFile(u, f){
   const dead = () => u.state !== 'run';
-  const fin = id => { f.sent = f.size; f.id = id; f.state = 'done'; upTick(true); return {ok: true}; };
+  const fin = id => { f.sent = f.size; f.id = id; f.state = 'done'; f.su = ''; upTick(true); return {ok: true}; };
+  /* lý do của một lần hỏng, hiện trong dòng "đang thử lại" để biết lỗi ở đâu khi cần báo lại */
+  const why = r => r._s ? 'mã '+r._s : 'mất mạng';
+  let authTry = 0;
   for(let turn = 0; turn < 2; turn++){
-    f.sent = 0; f.state = 'up'; upTick(true);
-    const s = await regPost({op: 'up', id: u.code, step: u.folder, sub: u.sub, name: f.name, size: f.size, mime: f.file.type || ''});
-    if(dead()) return {cancel: true};
-    /* job chưa có dòng trong sheet: thêm dòng (một lần) rồi mở phiên lại; folder job do Apps Script tự tạo khi mở phiên */
-    if(s.missing && !u.added){ u.added = true; u.note = 'Đang thêm job vào Job Register…'; upTick(true); const a = await regAdd(u.pid); u.note = ''; if(dead()) return {cancel: true}; if(a.ok || a.exists){ turn--; continue; } return {error: a.error || 'Chưa thêm được job vào Job Register.'}; }
-    if(!s.ok || !s.u) return {error: s.full ? 'Drive của tài khoản nhận file đã hết dung lượng. Báo Hào để dọn hoặc mua thêm.' : s.error || 'Không mở được phiên tải lên.', auth: !!s.auth};
-    if(s.jobUrl) u.jobUrl = s.jobUrl;
-    let pos = 0, fails = 0, gone = false;
+    let pos = 0, fails = 0, gone = false, q = null;
+    /* Thử lại sau lỗi: phiên tải lên của Drive còn sống thì hỏi Drive đã nhận tới đâu và tải tiếp từ đó, không tải lại từ đầu */
+    if(f.su){
+      f.state = 'up'; u.note = 'Đang hỏi Drive đã nhận tới đâu…'; upTick(true);
+      const a = await upPut(u, f.su, 'bytes */'+f.size, null);
+      u.note = '';
+      if(a.cancel || dead()) return {cancel: true};
+      if(a.ok && a.done) return fin(a.file);
+      if(a.ok){ pos = +a.next || 0; f.sent = pos; upTick(true); }
+      else if(a.gone) f.su = '';
+      else if(a.auth) return {error: a.error || 'Phiên đăng nhập đã hết hạn.', auth: true};
+      else if(a.retry) return {error: 'Chưa nối được tới Drive ('+why(a)+'). Kiểm tra mạng rồi bấm Thử lại.'};
+      else f.su = '';
+    }
+    if(!f.su){
+      f.sent = 0; f.state = 'up'; upTick(true);
+      const s = await regPost({op: 'up', id: u.code, step: u.folder, sub: u.sub, name: f.name, size: f.size, mime: f.file.type || ''});
+      if(dead()) return {cancel: true};
+      /* job chưa có dòng trong sheet: thêm dòng (một lần) rồi mở phiên lại; folder job do Apps Script tự tạo khi mở phiên */
+      if(s.missing && !u.added){ u.added = true; u.note = 'Đang thêm job vào Job Register…'; upTick(true); const a = await regAdd(u.pid); u.note = ''; if(dead()) return {cancel: true}; if(a.ok || a.exists){ turn--; continue; } return {error: a.error || 'Chưa thêm được job vào Job Register.'}; }
+      if(!s.ok || !s.u) return {error: s.full ? 'Drive của tài khoản nhận file đã hết dung lượng. Báo Hào để dọn hoặc mua thêm.' : s.error || 'Không mở được phiên tải lên.', auth: !!s.auth};
+      if(s.jobUrl) u.jobUrl = s.jobUrl;
+      f.su = s.u;
+    }
     while(!gone){
       const end = Math.min(pos + UP_CHUNK, f.size) - 1, from = pos;
-      const r = await upPut(u, s.u, 'bytes '+pos+'-'+end+'/'+f.size, f.file.slice(pos, end + 1), n => { f.sent = Math.min(f.size, from + n); upTick(); });
+      const r = await upPut(u, f.su, 'bytes '+pos+'-'+end+'/'+f.size, f.file.slice(pos, end + 1), n => { f.sent = Math.min(f.size, from + n); upTick(); });
       if(r.cancel || dead()) return {cancel: true};
       if(r.ok && r.done) return fin(r.file);
       if(r.ok){ pos = +r.next || 0; f.sent = pos; fails = 0; upTick(); continue; }
-      if(r.auth) return {error: r.error || 'Phiên đăng nhập đã hết hạn.', auth: true};
+      /* hết phiên đăng nhập thật thì dừng; một lần kho không trả lời kịp thì coi như lỗi tạm, thử lại */
+      if(r.auth && ++authTry > 1) return {error: r.error || 'Phiên đăng nhập đã hết hạn.', auth: true};
       if(r.gone){ gone = true; break; }
-      if(!r.retry) return {error: r.error || 'Drive từ chối file này.'};
+      if(!r.retry && !r.auth) return {error: r.error || 'Drive từ chối file này.'};
       /* lỗi tạm (rớt mạng, Drive bận): chờ rồi hỏi Drive đã nhận tới đâu, tải tiếp từ đó */
-      let q = null;
+      let w = why(r);
+      q = null;
       while(!q && !gone){
-        if(++fails > 6){ u.note = ''; return {error: 'Mạng chập chờn, đã thử lại nhiều lần mà chưa được. Kiểm tra mạng rồi bấm Thử lại.'}; }
-        u.note = 'Mất kết nối, đang thử lại (lần '+fails+')…'; upTick(true);
-        await upSleep(u, Math.min(30000, 1500 * Math.pow(2, fails - 1)));
+        if(++fails > 6){ u.note = ''; return {error: 'Mạng chập chờn, đã thử lại nhiều lần mà chưa được ('+w+'). Kiểm tra mạng rồi bấm Thử lại, bảng tải tiếp từ chỗ đã lên Drive.'}; }
+        u.note = 'Đường truyền bị ngắt ('+w+'), đang thử lại lần '+fails+'…'; upTick(true);
+        await upSleep(u, Math.min(30000, 1000 * Math.pow(2, fails - 1)));
         if(dead()) return {cancel: true};
-        const a = await upPut(u, s.u, 'bytes */'+f.size, null);
+        const a = await upPut(u, f.su, 'bytes */'+f.size, null);
         if(a.cancel || dead()) return {cancel: true};
-        if(a.ok) q = a; else if(a.gone) gone = true; else if(a.auth) return {error: a.error || 'Phiên đăng nhập đã hết hạn.', auth: true}; else if(!a.retry) return {error: a.error || 'Drive từ chối file này.'};
+        if(a.ok) q = a; else if(a.gone) gone = true; else if(a.auth && ++authTry > 1) return {error: a.error || 'Phiên đăng nhập đã hết hạn.', auth: true}; else if(!a.retry && !a.auth) return {error: a.error || 'Drive từ chối file này.'}; else w = why(a);
       }
       u.note = ''; upTick(true);
       if(gone) break;
@@ -2341,6 +2362,7 @@ async function upFile(u, f){
       pos = +q.next || 0; f.sent = pos;
     }
     /* phiên tải lên hết hạn giữa chừng: mở phiên mới, tải lại file này từ đầu (một lần) */
+    f.su = '';
   }
   return {error: 'Phiên tải lên hết hạn giữa chừng. Bấm Thử lại.'};
 }

@@ -35,6 +35,17 @@ const UP_AUTH = false;
 const callerOf = async req => null;
 /* được tải lên: tài khoản còn dùng và có quyền sửa (cùng quy tắc với can(id, 'edit') trên bảng) */
 const mayUp = w => !!w && w.active !== false && (w.id === 'hao' || (w.perm && w.perm.edit === true) || (w.kind !== 'req' && !(w.perm && w.perm.edit === false)));
+/* Mỗi khúc file là một lượt gọi: nhớ người được phép theo phiên trong 60 giây để không hỏi kho lại mỗi khúc
+   (đỡ chờ giữa các khúc, và một lần kho trả lời chậm không làm đứt cả lượt tải). Chỉ nhớ kết quả "được". */
+const UP_OK = new Map();
+async function mayUpReq(req) {
+  const k = (req.headers.get('x-mx-phien') || '') + '|' + (req.headers.get('x-mx-ai') || '') + '|' + new URL(req.url).hostname;
+  const t = UP_OK.get(k);
+  if (t && Date.now() - t < 60000) return true;
+  const ok = mayUp(await callerOf(req));
+  if (ok) { if (UP_OK.size > 500) UP_OK.clear(); UP_OK.set(k, Date.now()); }
+  return ok;
+}
 /* địa chỉ phiên tải lên phải đúng là của Drive: hàm này không chuyển dữ liệu tới nơi nào khác (BOARD_UP_ORIGIN chỉ dùng khi chạy thử trên máy) */
 function upUrlOk(u) {
   try {
@@ -463,17 +474,28 @@ export default async function handler(req) {
   const gas = body => GD ? gdRun(body) : call(URL0, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token: TOKEN }, body)) });
   const noAuth = () => json({ ok: false, auth: true, error: UP_AUTH ? 'Phiên đăng nhập đã hết hạn hoặc tài khoản không có quyền sửa. Đăng nhập lại rồi tải lên.' : 'Tải file lên Drive qua bảng chỉ chạy trên app công ty.' }, 403);
   if (req.method === 'PUT') {
-    if (!mayUp(await callerOf(req))) return noAuth();
+    if (!(await mayUpReq(req))) return noAuth();
     const u = req.headers.get('x-up-url') || '', cr = req.headers.get('content-range') || '';
     if (!upUrlOk(u)) return json({ ok: false, error: 'Phiên tải lên không hợp lệ.' }, 400);
     const ask = /^bytes \*\/\d+$/.test(cr);
     if (!ask && !/^bytes \d+-\d+\/\d+$/.test(cr)) return json({ ok: false, error: 'Thiếu content-range.' }, 400);
     let body = '';
     if (!ask) {
-      if (+(req.headers.get('content-length') || 0) > UP_MAX_CHUNK) return json({ ok: false, error: 'Khúc file quá lớn.' }, 413);
-      body = await req.arrayBuffer();
-      const m = /^bytes (\d+)-(\d+)\//.exec(cr);
-      if (body.byteLength > UP_MAX_CHUNK || body.byteLength !== +m[2] - +m[1] + 1) return json({ ok: false, error: 'Khúc file không khớp content-range.' }, 400);
+      const m = /^bytes (\d+)-(\d+)\//.exec(cr), len = +m[2] - +m[1] + 1, cl = req.headers.get('content-length');
+      if (len < 1 || len > UP_MAX_CHUNK || (cl !== null && +cl > UP_MAX_CHUNK)) return json({ ok: false, error: 'Khúc file quá lớn.' }, 413);
+      if (cl !== null && +cl !== len) return json({ ok: false, error: 'Khúc file không khớp content-range.' }, 400);
+      /* Cloudflare: chuyển thẳng dòng dữ liệu sang Drive trong lúc trình duyệt còn gửi, không gom cả khúc vào bộ nhớ.
+         Gom 8 MB rồi mới gửi tiếp làm mỗi khúc phải chờ thêm một lượt chuyển, và tốn thời gian CPU của hàm (giới hạn
+         của Cloudflare): quá giới hạn thì Cloudflare cắt lượt gọi, bảng phải hỏi Drive rồi gửi lại khúc đó (thanh tiến độ lùi lại).
+         FixedLengthStream giữ đúng Content-Length mà Drive cần. Nơi khác (Node, Vercel): gom như cũ. */
+      if (cl !== null && req.body && typeof FixedLengthStream === 'function') {
+        const t = new FixedLengthStream(len);
+        req.body.pipeTo(t.writable).catch(() => {});
+        body = t.readable;
+      } else {
+        body = await req.arrayBuffer();
+        if (body.byteLength !== len) return json({ ok: false, error: 'Khúc file không khớp content-range.' }, 400);
+      }
     }
     let r;
     try { r = await fetch(u, { method: 'PUT', headers: { 'content-range': cr }, body }); } catch (e) { return json({ ok: false, retry: true, error: 'Không kết nối được Google Drive.' }, 502); }
