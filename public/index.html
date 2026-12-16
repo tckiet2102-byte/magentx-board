@@ -125,7 +125,19 @@ p{margin:0}
 .rbtn.on{background:var(--action-soft);color:var(--action);--hole:var(--action-soft)}
 .me-b{display:inline-grid;place-items:center;flex:none;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .me-b:hover .me-av{filter:brightness(.9)}
-.me-av{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--primary);color:var(--on-primary);font:700 14px/1 var(--f);letter-spacing:.02em}
+.me-av{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--primary);color:var(--on-primary);font:700 14px/1 var(--f);letter-spacing:.02em;overflow:hidden}
+.me-av img{width:100%;height:100%;object-fit:cover;display:block}
+/* ảnh đại diện (Ava): cỡ đặt qua --av; ảnh tự đổi ở hộp Tài khoản (AvaForm) */
+.ava{width:var(--av,32px);height:var(--av,32px);font-size:calc(var(--av,32px) * .36)}
+.ava-b{display:inline-grid;padding:0;border:0;border-radius:50%;cursor:pointer;background:none;flex:none}
+.ava-b:hover .ava{filter:brightness(.92)}
+.ava-b:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.ava-big{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.me-row{display:flex;align-items:center;gap:12px}
+.nm-ava{display:flex;align-items:center;gap:10px}
+.cname.cn-av{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+.cn-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.who-av{display:flex;align-items:center;gap:10px}
 .me-t{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;line-height:1.3}
 .me-t b,.me-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* tên của nút chỉ có icon: hiện khi rê chuột (sau một nhịp) hoặc khi bấm Tab tới */
@@ -969,7 +981,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .toast{background:var(--ink);color:var(--surface);padding:12px 16px;border-radius:10px;font-size:14.5px;font-weight:600;box-shadow:var(--shadow);text-align:center}
 .toast.warn{background:var(--wait);color:var(--surface)}
 .toast.bad{background:var(--bad);color:var(--surface)}
-@media (max-width:640px){:root{--namew:118px;--dayw:32px}h1{font-size:26px}.cname{padding:8px 10px}.sub .cname{padding-left:16px}.sub.proj .cname{padding-left:10px}.pname{font-size:13.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pn{font-size:15px}.mnav h1{min-width:0}.uform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uform .btn{grid-column:1 / -1}}
+@media (max-width:640px){:root{--namew:118px;--dayw:32px}.cname.cn-av > .ava{display:none}h1{font-size:26px}.cname{padding:8px 10px}.sub .cname{padding-left:16px}.sub.proj .cname{padding-left:10px}.pname{font-size:13.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pn{font-size:15px}.mnav h1{min-width:0}.uform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uform .btn{grid-column:1 / -1}}
 /* iPhone tự phóng to trang khi chạm vào ô nhập chữ nhỏ hơn 16px: máy cảm ứng dùng 16px */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.pin),select,textarea{font-size:16px!important}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -2138,6 +2150,7 @@ function logDescStaff(sid, patch){
       PERM_KEYS.forEach(x => { if(now(x) !== was(x)) (now(x) ? on : offs).push(PERM_LABEL[x] || x); });
       if(on.length || offs.length) add('admin', 'đổi quyền của '+nm+': '+[on.length ? 'mở '+on.join(', ') : '', offs.length ? 'tắt '+offs.join(', ') : ''].filter(Boolean).join('; '));
     }
+    else if(k === 'ava') add('admin', (sid === meId() ? 'đổi' : 'đổi giúp') + ' ảnh đại diện của '+nm+(v ? '' : ' (bỏ ảnh)'));
     else if(k === 'access') add('admin', v === 'view' ? 'cho '+nm+' xem lịch và dự án' : 'đổi '+nm+' về quyền chỉ đặt booking');
     else add('admin', 'sửa thông tin nhân sự '+nm);
   });
@@ -3152,6 +3165,59 @@ function useWide(){
   }, []);
   return w;
 }
+/* ảnh đại diện: staff.ava là ảnh nhỏ (webp/jpeg 160px, vài KB) dạng data URL; chỉ nhận data:image để không tải link lạ */
+function avaOf(s){ const a = s && s.ava; return typeof a === 'string' && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(a) && a.length < 120000 ? a : ''; }
+function Ava({s, size, icon}){
+  const a = avaOf(s);
+  return html`<span class="me-av ava" style=${'--av:'+(size || 32)+'px'} aria-hidden="true">${a ? html`<img src=${a} alt=""/>` : s ? initials(s.name) : html`<${Ic} n="user" s=${icon || 18}/>`}</span>`;
+}
+/* đổi ảnh của chính mình (người có quyền sửa); Hào đổi được ảnh của mọi người */
+function canAva(sid){ return S.phase === 'ready' && !S.readOnly && !!meId() && !!sid && (isHao() || (sid === meId() && can(meId(), 'edit'))); }
+function avaShrink(file){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight, c = Math.min(w, h), N = 160, cv = document.createElement('canvas');
+      cv.width = cv.height = N; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);
+      /* cắt vuông; ảnh dọc lấy lệch lên trên vì mặt thường ở phần trên */
+      g.drawImage(img, (w - c) / 2, h > w ? (h - c) * .3 : (h - c) / 2, c, c, 0, 0, N, N);
+      URL.revokeObjectURL(url);
+      let r = cv.toDataURL('image/webp', .82); if(r.indexOf('data:image/webp') !== 0) r = cv.toDataURL('image/jpeg', .85);
+      ok(r);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('read')); };
+    img.src = url;
+  });
+}
+function AvaForm({sid}){
+  const s = S.staff[sid], [nw, setNw] = useState(null), [err, setErr] = useState(''), [busy, setBusy] = useState(false), fr = useRef(null);
+  if(!s) return null;
+  const cur = nw === null ? avaOf(s) : nw, mine = sid === meId();
+  const pick = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    if(!/^image\//.test(f.type)) return setErr('File này không phải ảnh. Chọn ảnh JPG, PNG hoặc HEIC.');
+    try { setNw(await avaShrink(f)); setErr(''); } catch(er){ setErr('Máy không đọc được ảnh này. Thử chụp màn hình ảnh đó rồi chọn lại.'); }
+  };
+  const back = () => mine ? openModal({type:'identity'}) : closeModal();
+  const save = async () => {
+    if(nw === null || busy) return; setBusy(true);
+    try { await W.staff(sid, {ava: nw}); toast(nw ? 'Đã đổi ảnh đại diện' : 'Đã bỏ ảnh đại diện'); back(); }
+    catch(er){ setErr('Chưa lưu được. Kiểm tra mạng rồi thử lại.'); setBusy(false); }
+  };
+  const open = () => { if(fr.current) fr.current.click(); };
+  return html`<${Modal} title=${mine ? 'Ảnh đại diện của bạn' : 'Ảnh đại diện của '+s.name} onClose=${closeModal}>
+    <div class="ava-big">
+      <button type="button" class="ava-b" onClick=${open} aria-label="Chọn ảnh"><span class="me-av ava" style="--av:120px" aria-hidden="true">${cur ? html`<img src=${cur} alt=""/>` : initials(s.name)}</span></button>
+      <b>${s.name}</b>
+      <input ref=${fr} type="file" accept="image/*" hidden onChange=${pick}/>
+      <div class="acts"><button type="button" class="btn sm" onClick=${open}><${Ic} n="upload" s=${16}/>${cur ? 'Chọn ảnh khác' : 'Chọn ảnh'}</button>${cur ? html`<button type="button" class="btn sm" onClick=${() => setNw('')}>Bỏ ảnh</button>` : null}</div>
+      <p class="meta">Ảnh được cắt vuông và thu nhỏ. Cả phòng thấy ảnh này ở thanh trên, lịch và danh sách nhân sự.</p>
+      ${err ? html`<p class="bad-t" role="alert">${err}</p>` : null}
+    </div>
+    <div class="form-foot"><span class="sp"></span><button type="button" class="btn" onClick=${back}>Huỷ</button><button type="button" class="btn primary" disabled=${nw === null || busy} onClick=${save}>${busy ? 'Đang lưu…' : 'Lưu'}</button></div>
+  <//>`;
+}
 function initials(name){ const w = String(name || '').trim().split(/\s+/).filter(Boolean); if(!w.length) return '?'; return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(); }
 /* icon tô đặc cho trang đang mở (như Facebook): f là phần tô, s là nét thêm cùng màu, h là nét khoét theo màu nền của ô (biến --hole) */
 const ICONS_ON = {
@@ -3208,7 +3274,7 @@ function TopBar({D, route, me}){
   const num = k => badge[k] && badge[k][0] ? badge[k][0] : 0;
   const cnt = (n, t) => n ? html`<span class="tab-n" title=${t || null}>${n > 99 ? '99+' : n}</span>` : null;
   const lab = k => NAV_LABEL[k]+(num(k) ? ', '+num(k)+' '+badge[k][1].toLowerCase() : '');
-  const av = sz => html`<span class="me-av" aria-hidden="true">${s ? initials(s.name) : html`<${Ic} n="user" s=${sz}/>`}</span>`;
+  const av = sz => { const a = avaOf(s); return html`<span class="me-av" aria-hidden="true">${a ? html`<img src=${a} alt=""/>` : s ? initials(s.name) : html`<${Ic} n="user" s=${sz}/>`}</span>`; };
   const openMe = () => { setMenu(false); openModal({type:'identity'}); };
   const newBtn = canW() ? html`<button type="button" class="rbtn tip-b" data-tip="Tạo dự án" aria-label="Tạo dự án" onClick=${() => { setMenu(false); openModal({type:'project'}); }}><${Ic} n="plus" s=${22}/></button>` : null;
   const logo = html`<a class="tb-logo" href="#lich" aria-label="MagentX Production, về Lịch tháng"><${Logo}/></a>`;
@@ -3308,15 +3374,15 @@ function IdentityModal({D, me}){
   const reqCards = reqs.length ? html`<div class="field"><span class="lab">Phòng ban khác</span>
     ${reqs.length > 6 ? html`<input class="inp sm" type="search" value=${qr} placeholder="Tìm tên hoặc bộ phận" aria-label="Tìm người dùng" onInput=${e => setQr(e.target.value)}/>` : null}
     <div class="who-list">${reqShown.slice(0, 40).map(s => html`<button key=${s.id} type="button" class=${'who-row'+(s.id === me ? ' on' : '')} onClick=${() => choose(s.id)}><b>${s.name}</b><span class="meta">${s.dept || 'Phòng ban khác'}${s.access === 'view' ? ', xem lịch và dự án' : ''}${hasPin(s.id) ? '' : ', chưa tạo mã PIN'}</span></button>`)}${!reqShown.length ? html`<p class="meta">Không thấy tên khớp.</p>` : null}</div></div>` : null;
-  const cards = html`<div class="opts who-grid">${list.map(s => html`<button key=${s.id} type="button" class=${'opt who'+(s.id === me ? ' on' : '')} onClick=${() => choose(s.id)}><span><b>${s.name}</b><small>${s.role || 'Nhân sự'}${hasPin(s.id) ? '' : ', chưa tạo mã PIN'}</small></span></button>`)}</div>`;
+  const cards = html`<div class="opts who-grid">${list.map(s => html`<button key=${s.id} type="button" class=${'opt who'+(s.id === me ? ' on' : '')} onClick=${() => choose(s.id)}><${Ava} s=${s} size=${32}/><span><b>${s.name}</b><small>${s.role || 'Nhân sự'}${hasPin(s.id) ? '' : ', chưa tạo mã PIN'}</small></span></button>`)}</div>`;
   const pinBox = (lab, v, set, done, af) => html`<div class="field"><span class="lab">${lab}</span><${PinInput} value=${v} onChange=${x => { set(x); setErr(''); }} onDone=${done} label=${lab} autoFocus=${af}/></div>`;
   const back = html`<button type="button" class="btn" onClick=${() => go(me ? 'home' : 'pick', '')}><${Ic} n="left" s=${16}/>Quay lại</button>`;
   const errLine = err ? html`<p class="bad-t pin-err" role="alert">${err}</p>` : null;
   let title, body;
   if(step === 'home'){
     title = 'Tài khoản của bạn';
-    body = html`<p>Bạn đang đăng nhập là <b>${name(me)}</b>.${ss ? html` Máy này giữ đăng nhập đến <b>${fT(ss.exp)}</b>.` : null}</p>
-      <div class="acts"><button type="button" class="btn sm" onClick=${() => go('change', me)}><${Ic} n="edit" s=${16}/>Đổi mã PIN</button><button type="button" class="btn sm danger" onClick=${() => { logout(); go('pick', ''); }}>Đăng xuất</button></div>
+    body = html`<div class="me-row">${canAva(me) ? html`<button type="button" class="ava-b" onClick=${() => openModal({type:'ava', sid: me})} aria-label="Đổi ảnh đại diện"><${Ava} s=${S.staff[me]} size=${56}/></button>` : html`<${Ava} s=${S.staff[me]} size=${56}/>`}<p>Bạn đang đăng nhập là <b>${name(me)}</b>.${ss ? html` Máy này giữ đăng nhập đến <b>${fT(ss.exp)}</b>.` : null}</p></div>
+      <div class="acts">${canAva(me) ? html`<button type="button" class="btn sm" onClick=${() => openModal({type:'ava', sid: me})}><${Ic} n="user" s=${16}/>Đổi ảnh đại diện</button>` : null}<button type="button" class="btn sm" onClick=${() => go('change', me)}><${Ic} n="edit" s=${16}/>Đổi mã PIN</button><button type="button" class="btn sm danger" onClick=${() => { logout(); go('pick', ''); }}>Đăng xuất</button></div>
       <div class="field"><span class="lab">Vào tài khoản khác</span>${cards}</div>${reqCards}
       <div class="form-foot"><span class="sp"></span><button type="button" class="btn" onClick=${closeModal}>Đóng</button></div>`;
   } else if(step === 'pin'){
@@ -3434,7 +3500,7 @@ function SubRow({pr, days, D, off, mode}){
 function PersonBlock({r, days, D, me, onCell}){
   return html`<div class="pblock">
     <div class="crow phead">
-      <div class="cname"><span class="pn">${r.s.name}${r.s.id === me ? html` <span class="you">(bạn)</span>` : null}</span><small>${r.jobs ? r.jobs+' job, '+r.busy+' ngày có việc' : 'Trống lịch tháng này'}${r.over ? html`, <span class="bad-t">${r.over} ngày quá tải</span>` : null}</small></div>
+      <div class="cname cn-av"><${Ava} s=${r.s} size=${34}/><span class="cn-t"><span class="pn">${r.s.name}${r.s.id === me ? html` <span class="you">(bạn)</span>` : null}</span><small>${r.jobs ? r.jobs+' job, '+r.busy+' ngày có việc' : 'Trống lịch tháng này'}${r.over ? html`, <span class="bad-t">${r.over} ngày quá tải</span>` : null}</small></span></div>
       ${days.map(d => { const n = r.heat[d.i], off = !!r.off[d.s]; return html`<button key=${d.s} type="button" class=${'heat'+(n >= 3 ? ' l3' : n === 2 ? ' l2' : n === 1 ? ' l1' : '')+(d.we ? ' we' : '')+(d.td ? ' td' : '')+(off ? ' off' : '')} style=${'grid-column:'+(d.i+2)} onClick=${e => onCell(e, d)} title=${(off ? 'Nghỉ. ' : '')+(n ? n+' job trong ngày' : 'Trống')+'. Bấm để xem việc hoặc đánh dấu nghỉ.'} aria-label=${r.s.name+' '+fDY(d.s)+': '+(off ? 'nghỉ, ' : '')+(n ? n+' job' : 'trống')}>${off ? 'nghỉ' : (n || '')}</button>`; })}
     </div>
     ${r.projects.map(pr => html`<${SubRow} key=${pr.p.id} pr=${pr} days=${days} D=${D} off=${r.off} mode="people"/>`)}
@@ -4472,7 +4538,7 @@ function SettingsView({D, me}){
     <section class="panel flush"><div class="panel-h"><h2>Nhân sự</h2><span class="meta">Duyệt QC: một người trong danh sách duyệt là bước xong. Booking credit và account do Hào duyệt.</span></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tên</th><th>Vai trò</th><th>Duyệt QC</th><th>Lead</th><th>Đang làm</th><th>Mã PIN</th></tr></thead><tbody>
         ${D.staffList.map(s => html`<tr key=${s.id}>
-          <td style="min-width:150px"><${InlineText} value=${s.name} label="Tên" onSave=${v => v && W.staff(s.id, {name: v})}/></td>
+          <td style="min-width:190px"><div class="nm-ava">${canAva(s.id) ? html`<button type="button" class="ava-b" onClick=${() => openModal({type:'ava', sid: s.id})} aria-label=${'Đổi ảnh đại diện của '+s.name}><${Ava} s=${s} size=${30}/></button>` : html`<${Ava} s=${s} size=${30}/>`}<${InlineText} value=${s.name} label="Tên" onSave=${v => v && W.staff(s.id, {name: v})}/></div></td>
           <td style="min-width:200px"><${InlineText} value=${s.role || ''} label="Vai trò" placeholder="Vai trò" onSave=${v => W.staff(s.id, {role: v})}/></td>
           <td><label class="check"><input type="checkbox" checked=${!!s.qc} disabled=${!w} aria-label=${'Duyệt QC: '+s.name} onChange=${e => W.staff(s.id, {qc: e.target.checked, qcOpt: null})}/></label></td>
           <td><label class="check"><input type="checkbox" checked=${!!s.lead} disabled=${!w} aria-label=${'Lead: '+s.name} onChange=${e => W.staff(s.id, {lead: e.target.checked})}/></label></td>
@@ -6597,6 +6663,7 @@ function ModalHost({D, me}){
   if(m.type === 'project') return html`<${ProjectForm} key=${m.pid || 'new'} D=${D} pid=${m.pid} pre=${m.pre}/>`;
   if(m.type === 'intake') return html`<${IntakeForm} key=${m.id || 'new'} D=${D} id=${m.id} me=${me}/>`;
   if(m.type === 'identity') return html`<${IdentityModal} D=${D} me=${me}/>`;
+  if(m.type === 'ava') return html`<${AvaForm} key=${m.sid} sid=${m.sid}/>`;
   if(m.type === 'account') return html`<${AccountForm} key=${m.aid || 'new'} D=${D} aid=${m.aid}/>`;
   if(m.type === 'kh-lead') return html`<${KhLeadForm} key=${m.id || 'new'} D=${D} id=${m.id} pre=${m.pre} move=${m.move}/>`;
   if(m.type === 'kh-hd') return html`<${KhContractForm} key=${m.id || 'new'} D=${D} id=${m.id} pre=${m.pre} fresh=${m.fresh}/>`;
