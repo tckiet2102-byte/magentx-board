@@ -266,7 +266,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .ph-t .help{width:24px;height:24px;font-size:13px}
 .panel{background:var(--surface);border:0;border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .panel.flush{padding:0;overflow:hidden;gap:0}
-.panel,.board,.plist,.fin-list,.facts-grid,.qcard,.kh-stat,.kh-tab,.lg-p,.alertbox,.fin-band,.banner,.modal,.menu,.pop,.bell-pop,.drp-pop,.rv-share,.npop,.msheet{--btn-bg:var(--tint);--btn-hover:var(--tint-2);--btn-sh:none;--seg-bg:var(--paper);--seg-sh:none}
+.panel,.board,.plist,.fin-list,.facts-grid,.qcard,.kh-stat,.kh-tab,.kh-sheet,.lg-p,.alertbox,.fin-band,.banner,.modal,.menu,.pop,.bell-pop,.drp-pop,.rv-share,.npop,.msheet{--btn-bg:var(--tint);--btn-hover:var(--tint-2);--btn-sh:none;--seg-bg:var(--paper);--seg-sh:none}
 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
 .panel.flush > .panel-h{padding:18px 22px 14px}
 @media (max-width:560px){.panel{padding:16px}.panel.flush > .panel-h{padding:16px 16px 12px}}
@@ -1163,20 +1163,112 @@ a.lg-pn:hover{color:var(--action)}
 .kh-tbl tbody tr:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
 .kh-name{font-weight:700}
 .kh-empty{margin:18px 22px 22px}
-/* ba thẻ số liệu cũng là tab */
-.kh-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kh-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:14px 18px 15px;border:0;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow-card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.kh-tab:hover{background:var(--subtle)}
-.kh-tab.on{box-shadow:var(--shadow-card),inset 0 -3px 0 var(--action)}
-.kh-tab-l{font-size:14px;font-weight:600;color:var(--ink-2)}
+/* ba tab Lead, Hợp đồng, Thanh toán (16/12/2026, theo ý Hào): thẻ có viền, tab đang mở liền viền với khung nội dung bên dưới */
+.kh-box{--kh-line:var(--field);display:flex;flex-direction:column;min-width:0}
+.kh-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kh-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:12px 18px 13px;border:1px solid var(--kh-line);border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in oklab,var(--surface) 40%,var(--paper));color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.kh-tab:hover{background:var(--surface)}
+.kh-tab.on{z-index:1;margin-bottom:-1px;padding-bottom:14px;background:var(--surface);box-shadow:inset 0 3px 0 var(--action);cursor:default}
+.kh-tab-l{font-size:15px;font-weight:700;color:var(--ink-2)}
 .kh-tab.on .kh-tab-l{color:var(--action)}
-.kh-tab b{font-family:var(--f-display);font-size:26px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kh-tab:not(.on):hover .kh-tab-l{color:var(--ink)}
+.kh-tab b{font-family:var(--f-display);font-size:24px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kh-tab:not(.on) b{color:var(--ink-2)}
 .kh-tab-s{font-size:13px;color:var(--ink-2)}
 .kh-tab-s.warn{color:var(--wait);font-weight:600}
 .kh-tab-s.bad{color:var(--bad);font-weight:600}
+.kh-sheet{display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px;border:1px solid var(--kh-line);border-radius:0 0 12px 12px;background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.kh-sheet > .panel{margin:0 -16px -16px;border-top:1px solid var(--rule);border-radius:0;box-shadow:none}
 .kh-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .kh-bar .sp{flex:1}
 .kh-bar .search{flex:0 1 300px}
+/* lead: bảng 4 cột kéo thả */
+.kb{display:grid;grid-template-columns:repeat(4,minmax(288px,1fr));gap:10px;align-items:start;margin:0 -16px -16px;padding:0 16px 16px;overflow-x:auto;overscroll-behavior-x:contain}
+.kb-idx{display:none}
+.kb-col{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border-radius:12px;background:var(--paper);outline:2px solid transparent;outline-offset:-2px}
+.kb-col.ok{outline-color:color-mix(in oklab,var(--action) 35%,transparent)}
+.kb-col.over{outline-color:var(--action);background:var(--action-soft)}
+.kb-col.over.no{outline-color:var(--bad);background:var(--bad-soft)}
+.kb-h{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 2px 0 4px}
+.kb-h::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none}
+.kb-col.in{--dot:var(--d-doing)}.kb-col.quote{--dot:var(--d-review)}.kb-col.lost{--dot:var(--d-todo)}.kb-col.won{--dot:var(--d-done)}
+.kb-h h3{font-size:15px;font-weight:700}
+.kb-h .num{font-size:14px;font-weight:600;color:var(--ink-3)}
+.kb-h .sp{flex:1}
+.kb-h .kb-due{padding:1px 8px;border-radius:999px;background:var(--bad-soft);color:var(--bad);font-size:12.5px;font-weight:700;white-space:nowrap}
+.kb-h .icon-btn{--btn-bg:var(--surface);--btn-hover:var(--subtle)}
+.kb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:56px}
+.kb-none{padding:12px 8px;font-size:13.5px;line-height:1.4;color:var(--ink-3);text-align:center}
+.kb-more{align-self:center}
+.kb-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow-card);cursor:pointer}
+.kb-card[draggable="true"]{cursor:grab}
+.kb-card:hover{box-shadow:0 1px 2px rgb(0 0 0 / .2),0 3px 8px rgb(0 0 0 / .1)}
+.kb-card:focus-visible{outline:2px solid var(--action);outline-offset:1px}
+.kb-card.drag{opacity:.4}
+.kb-top{display:flex;flex-direction:column;gap:1px;min-width:0}
+.kb-t{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.kb-s{font-size:13px;line-height:1.4;color:var(--ink-2);overflow-wrap:anywhere}
+.kb-need{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4}
+.kb-tel{align-self:flex-start;font-size:14px;font-weight:600;color:var(--action);white-space:nowrap}
+.kb-amt{font-size:16px;font-weight:700}
+.kb-amt .meta{font-size:13.5px;font-weight:400}
+.kb-flag{display:flex;flex-direction:column;gap:7px;padding:9px 10px;border-radius:8px;background:var(--bad-soft);font-size:13.5px;line-height:1.4;cursor:default}
+.kb-flag b{color:var(--bad);font-weight:600}
+.kb-pend{display:flex;gap:6px}
+.kb-pend .inp{flex:1 1 0;min-width:0;height:34px;padding:0 10px;font-size:14px}
+.kb-f{display:flex;align-items:center;gap:8px;min-height:28px}
+.kb-f .sp{flex:1}
+.kb-f .lnk{font-size:13.5px}
+.kb-mv{max-width:104px;height:28px;padding:0 4px 0 8px;border:0;border-radius:8px;background:var(--tint);color:var(--ink-2);font:600 13px var(--f);cursor:pointer}
+.kb-mv:hover{background:var(--tint-2);color:var(--ink)}
+/* hai nút Chưa trao đổi / Đã trao đổi */
+.kh-talk{display:flex;gap:0;padding:3px;border-radius:9px;background:var(--tint)}
+.kh-talk button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 auto;min-width:0;height:30px;padding:0 7px;border:0;border-radius:7px;background:none;color:var(--ink-2);font:600 12.5px var(--f);white-space:nowrap;cursor:pointer}
+.kh-talk button:hover{color:var(--ink)}
+.kh-talk button.on{background:var(--surface);box-shadow:var(--shadow-card);cursor:default}
+.kh-talk button.on.wait{color:var(--wait)}
+.kh-talk button.on.yes{color:var(--ok)}
+.kh-talk button i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.kh-talk button:disabled{cursor:default}
+/* ảnh chụp tin nhắn: ảnh nhỏ trên thẻ, bấm là xem lớn ngay */
+.kh-ths{display:flex;flex-wrap:wrap;gap:6px}
+.kh-th{position:relative;display:block;width:48px;height:48px;flex:none;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--tint);overflow:hidden;cursor:zoom-in}
+.kh-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.kh-th b{position:absolute;inset:0;display:grid;place-items:center;background:rgb(0 0 0 / .55);color:#fff;font-size:14px;font-weight:700}
+.kh-th:hover{border-color:var(--field-hover)}
+.kh-imgs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1.5px dashed var(--field);border-radius:10px}
+.kh-imgs.over{border-color:var(--action);background:var(--action-soft)}
+.kh-imgs.ro{padding:0;border:0}
+.kh-img{position:relative;display:block}
+.kh-img .kh-th{width:72px;height:72px}
+.kh-img-x{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:22px;height:22px;padding:0;border:2px solid var(--surface);border-radius:50%;background:var(--ink-2);color:var(--surface);cursor:pointer}
+.kh-img-x:hover{background:var(--bad)}
+.kh-img-add{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:72px;height:72px;flex:none;border-radius:8px;background:var(--tint);color:var(--ink-2);font-size:12.5px;font-weight:600;cursor:pointer}
+.kh-img-add:hover{background:var(--tint-2);color:var(--ink)}
+.kh-img-add:focus-within{outline:2px solid var(--action);outline-offset:2px}
+.kh-img-add input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.kh-imgs-h{flex:1 1 140px;min-width:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.kh-lb{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr);background:rgb(12 14 18 / .92);color:#fff}
+.kh-lb-h{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;font-size:14.5px}
+.kh-lb-h .sp{flex:1}
+.kh-lb-h button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255 / .14);color:#fff;cursor:pointer}
+.kh-lb-h button:hover{background:rgb(255 255 255 / .26)}
+.kh-lb-h button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kh-lb-b{display:grid;place-items:center;min-height:0;padding:0 12px 16px;overflow:auto}
+.kh-lb-b img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:zoom-in}
+.kh-lb-b.z{place-items:start center}
+.kh-lb-b.z img{max-width:min(100%,900px);max-height:none;width:auto;cursor:zoom-out}
+/* hộp lead: lead đang ở cột nào, lý do từ chối, chờ báo giá */
+.kh-ask{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:var(--r-box);background:var(--subtle)}
+.kh-ask.bad{background:var(--bad-soft)}
+.kh-ask.good{background:var(--ok-soft)}
+.kh-ask p{margin:0;font-size:14.5px}
+.kh-ask-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kh-ask-r .sel{flex:0 1 200px}
+.kh-ask-r .inp{flex:1 1 180px;min-width:0}
+.kh-ask-r .sp{flex:1}
+.kh-st{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.kh-st .kh-talk{flex:0 1 330px}
 /* danh sách: dòng gom theo việc cần làm */
 .kh-list{list-style:none;margin:0;padding:0}
 .kh-grp{display:flex;align-items:baseline;gap:8px;padding:14px 20px 6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
@@ -1188,7 +1280,6 @@ a.lg-pn:hover{color:var(--action)}
 .kh-row + .kh-row{border-top:1px solid var(--rule)}
 .kh-row:hover{background:var(--subtle)}
 .kh-row:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
-.kh-row.lead{grid-template-columns:minmax(0,1.5fr) 112px minmax(0,1.15fr) 92px 30px}
 .kh-row.hd{grid-template-columns:minmax(0,1.4fr) 124px minmax(150px,.9fr) minmax(0,1.1fr)}
 .kh-row.pay{grid-template-columns:88px minmax(0,1fr) 104px 104px}
 .kh-c1,.kh-next,.kh-due,.kh-prjs,.kh-money{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1212,16 +1303,16 @@ a.lg-pn:hover{color:var(--action)}
 .kh-act{justify-self:end}
 /* hộp lead, hợp đồng, khách */
 .kh-form{display:flex;flex-direction:column;gap:18px}
-.kh-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.kh-steps{display:flex;gap:3px;flex:1 1 340px;min-width:0}
+.kh-steps{display:flex;gap:3px;flex:none;min-width:0}
 .kh-steps button{flex:1 1 0;min-width:0;height:36px;padding:0 4px;border:0;border-radius:4px;background:var(--tint);color:var(--ink-2);font:600 13.5px var(--f);white-space:nowrap;cursor:pointer}
 .kh-steps button:first-child{border-radius:999px 4px 4px 999px;padding-left:8px}
 .kh-steps button:last-child{border-radius:4px 999px 999px 4px;padding-right:8px}
 .kh-steps button:hover{background:var(--tint-2);color:var(--ink)}
-.kh-steps button.past{background:var(--action-soft);color:var(--action)}
 .kh-steps button.on{background:var(--primary);color:var(--on-primary)}
+.kh-steps button.on.lost{background:var(--ink-2);color:var(--surface)}
+.kh-steps button.on.won{background:var(--ok);color:var(--surface)}
+.kh-steps button.to{box-shadow:inset 0 0 0 2px var(--action);color:var(--action)}
 .kh-steps button:disabled{cursor:default}
-.kh-ends{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .kh-out{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 16px;border-radius:var(--r-box);background:var(--tint)}
 .kh-out.won{background:var(--ok-soft)}
 .kh-out > span{display:flex;align-items:center;gap:8px;min-width:0}
@@ -1269,32 +1360,36 @@ a.lg-pn:hover{color:var(--action)}
   .kh-tbl td[data-l]{display:flex;gap:10px;align-items:baseline}
   .kh-tbl td[data-l]::before{content:attr(data-l);flex:0 0 108px;font-size:13px;color:var(--ink-2)}
   .kh-empty{margin:14px 16px 16px}
-  .kh-nav{gap:8px}
-  .kh-tab{padding:11px 12px 12px;gap:2px}
-  .kh-tab-l{font-size:13px}
-  .kh-tab b{font-size:19px}
+  .kh-nav{gap:5px}
+  .kh-tab{padding:10px 10px 11px;gap:1px}
+  .kh-tab.on{padding-bottom:12px}
+  .kh-tab-l{font-size:14px}
+  .kh-tab b{font-size:18px}
   .kh-tab-s{font-size:12px;line-height:1.3}
+  .kh-sheet{padding:12px;gap:12px}
+  .kh-sheet > .panel{margin:0 -12px -12px}
+  .kb{grid-template-columns:repeat(4,min(84vw,300px));margin:0 -12px -12px;padding:0 12px 12px;scroll-snap-type:x mandatory;scroll-padding-left:12px}
+  .kb-col{scroll-snap-align:start}
+  .kb-idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .kb-idx button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:6px 2px;border:0;border-radius:8px;background:var(--tint);color:var(--ink-2);font:600 12px/1.25 var(--f);white-space:nowrap;cursor:pointer}
+  .kb-idx button b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .kb-idx button.due b{color:var(--bad)}
+  .kb-mv{height:34px;max-width:120px}
+  .kh-talk button{height:36px;font-size:13px}
+  .kh-ask-r .sel{flex:1 1 100%}
   .kh-bar .search{flex:1 1 100%;min-width:0}
   .kh-bar .sp{display:none}
   .kh-bar .sel{flex:1 1 0}
   .kh-grp{padding:12px 16px 4px}
   .kh-row{padding:12px 16px;gap:4px 12px}
-  .kh-row.lead{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"c1 c1 cst" "next amt av"}
-  .kh-row.lead > .kh-cst{align-self:start;padding-top:2px}
-  .kh-row.lead > .kh-av{width:24px;height:24px;font-size:10px}
-  .kh-row.lead > .kh-amt:empty{display:none}
   .kh-row.hd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c1 cst" "money money" "prjs prjs"}
   .kh-row.pay{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c1 amt" "due act"}
   .kh-row > .kh-c1{grid-area:c1}.kh-row > .kh-cst{grid-area:cst}.kh-row > .kh-next{grid-area:next}.kh-row > .kh-amt{grid-area:amt}.kh-row > .kh-av{grid-area:av}
   .kh-row > .kh-money{grid-area:money;margin-top:4px}.kh-row > .kh-prjs{grid-area:prjs}.kh-row > .kh-due{grid-area:due}.kh-row > .kh-act{grid-area:act}
-  .kh-row.lead > .kh-next,.kh-row.pay > .kh-due{flex-direction:row;gap:8px;align-items:baseline}
-  .kh-row.lead > .kh-next b,.kh-row.pay > .kh-due b{flex:none;white-space:nowrap}
-  .kh-row.lead > .kh-next .meta{min-width:0}
-  .kh-steps{flex-basis:100%}
+  .kh-row.pay > .kh-due{flex-direction:row;gap:8px;align-items:baseline}
+  .kh-row.pay > .kh-due b{flex:none;white-space:nowrap}
   .kh-steps{gap:2px}
   .kh-steps button,.kh-steps button:first-child,.kh-steps button:last-child{height:40px;font-size:12px;letter-spacing:-.01em;padding:0}
-  .kh-ends{flex:1 1 100%}
-  .kh-ends .btn{flex:1 1 auto}
   .kh-care{padding:14px}
   .kh-when{flex-wrap:wrap}.kh-when .inp{flex:1 1 100%}
   .kh-acts li{grid-template-columns:auto auto minmax(0,1fr);gap:2px 8px}
@@ -5509,11 +5604,16 @@ function IntakeView({D, me}){
    Chỉ người có quyền trang 'khach' mới tải doc này (S.startKhach) và thấy trang; mặc định chỉ Hào. */
 const KH_ST = [['new', 'Mới', 'todo'], ['contact', 'Đã liên hệ', 'doing'], ['brief', 'Chờ brief', 'review'], ['quote', 'Đang báo giá', 'review'], ['close', 'Chờ chốt', 'review'], ['won', 'Đã ký', 'done'], ['lost', 'Không chốt', 'todo']];
 const KH_STL = {}; KH_ST.forEach(x => { KH_STL[x[0]] = x; });
-const KH_SRC = ['Zalo', 'Fanpage', 'Website', 'Giới thiệu', 'Sự kiện', 'Khách cũ', 'Khác'];
+const KH_SRC = ['Zalo', 'Fanpage', 'Email', 'Website', 'Đồng nghiệp chuyển', 'Giới thiệu', 'Sự kiện', 'Khách cũ', 'Khác'];
+/* lead trên bảng 4 cột: cột tính từ stage; KH_QWAIT = số ngày ở cột Gửi báo giá trước khi nhắc */
+const KH_COLS = [['in', 'Tiếp nhận'], ['quote', 'Gửi báo giá'], ['lost', 'Từ chối'], ['won', 'Triển khai']];
+const KH_COLN = {}; KH_COLS.forEach(x => { KH_COLN[x[0]] = x[1]; });
+const KH_COL = {new: 'in', contact: 'in', brief: 'in', quote: 'quote', close: 'quote', lost: 'lost', won: 'won'};
+const KH_QWAIT = 3;
 const KH_SVC = ['Full AI Campaign', 'AI TVC / Commercial Film', 'AI Channel', 'Creative Concept / Short-form', 'Performance Ads / Product Content', 'Film & Short Drama', 'Khác'];
 const KH_BUD = ['Chưa rõ', 'Dưới 50 triệu', '50–150 triệu', '150–300 triệu', '300–500 triệu', 'Trên 500 triệu'];
 const KH_ACT = ['Gọi', 'Zalo', 'Email', 'Gặp', 'Gửi brief', 'Gửi báo giá', 'Khác'];
-const KH_WHY = ['Giá cao', 'Chưa có ngân sách', 'Chọn đơn vị khác', 'Không phản hồi', 'Không đúng dịch vụ', 'Khác'];
+const KH_WHY = ['Giá cao', 'Chưa có ngân sách', 'Chọn đơn vị khác', 'Không phản hồi', 'Không đúng dịch vụ', 'Hoãn dự án', 'Khác'];
 const HD_ST = [['draft', 'Đang soạn', 'todo'], ['sent', 'Đã gửi khách', 'review'], ['signed', 'Đã ký', 'doing'], ['prod', 'Đang sản xuất', 'doing'], ['accept', 'Đã nghiệm thu', 'done'], ['closed', 'Đã thanh lý', 'done'], ['cancel', 'Hủy', 'todo']];
 const HD_STL = {}; HD_ST.forEach(x => { HD_STL[x[0]] = x; });
 const fM = n => (Math.round((+n || 0) * 10) / 10).toLocaleString('vi-VN')+' tr';
@@ -5555,13 +5655,26 @@ function khDerive(D){
     x.open = x.stage !== 'won' && x.stage !== 'lost';
     x.due = !!x.next && x.next <= t && x.stage !== 'lost';
     x.label = x.company || x.name;
+    x.col = KH_COL[x.stage];
+    x.since = x.created || (x.at ? ymd(new Date(x.at)) : t);
+    x.inDays = Math.max(0, diffDays(x.since, t));
+    /* đã trao đổi: trong Tiếp nhận xét đúng stage; lead Từ chối xét dấu vết đã từng liên hệ (để kéo về đúng trạng thái) */
+    x.talked = x.col === 'in' ? x.stage !== 'new' : x.col !== 'lost' || !!(x.talkAt || x.last || x.quoteAt || x.wonAt || x.quote || x.acts.some(a => a.type !== 'Bước' && a.type !== 'Chờ'));
+    x.qAt = x.quoteAt || x.last || x.since;
+    x.qDays = Math.max(0, diffDays(x.qAt, t));
+    x.pend = x.col === 'quote' && x.pendWhy && x.pendAt && x.pendAt >= x.qAt ? x.pendWhy : '';
+    x.pFrom = x.pend ? x.pendAt : x.qAt;
+    x.pDays = Math.max(0, diffDays(x.pFrom, t));
+    x.qDue = x.col === 'quote' && x.pDays >= KH_QWAIT;
+    const im = x.imgs || {};
+    x.imgs = Object.keys(im).filter(q => im[q]).map(q => Object.assign({id: q}, im[q])).sort((a, b) => (a.at || 0) - (b.at || 0) || a.id.localeCompare(b.id));
     return x;
   });
   const pays = []; hs.forEach(h => { if(!h.dead) h.pays.forEach(p => pays.push({h, p, late: !p.paid && !!p.due && p.due < t})); });
   const live = hs.filter(h => !h.dead);
   return {cs, hs, ls, pays,
     tot: {value: sum(live.map(h => h.value)), got: sum(live.map(h => h.got)), left: sum(live.map(h => h.left)), late: sum(live.map(h => h.lateAmt)),
-      due: ls.filter(L => L.due).length, quoting: ls.filter(L => L.stage === 'quote' || L.stage === 'close'), open: ls.filter(L => L.open).length}};
+      due: ls.filter(L => L.qDue || (L.due && L.col !== 'won')).length, fresh: ls.filter(L => L.col === 'in' && !L.talked).length, quoting: ls.filter(L => L.stage === 'quote' || L.stage === 'close'), open: ls.filter(L => L.open).length}};
 }
 /* nối khách với dự án trên bảng: dự án gắn vào hợp đồng, và dự án có Job ID mang mã khách */
 function khClientProjects(D, K, c){
@@ -5576,17 +5689,16 @@ function khNotif(D, me){
   if(!me || !can(me, 'khach') || !S.khOn) return [];
   const K = khDerive(D), mine = o => !o || o === me || (me === 'hao' && !S.staff[o]), out = [];
   K.ls.filter(L => L.due && mine(L.owner)).forEach(L => out.push({k: 'k:'+L.id+':'+L.next, kind: 'kh', at: 0, text: (L.next < D.t ? 'Quá ngày nhắc ' : 'Nhắc hôm nay: ')+L.label+(L.nextNote ? ', '+L.nextNote : ''), go: () => khGo({type: 'kh-lead', id: L.id})}));
+  K.ls.filter(L => L.qDue && mine(L.owner)).forEach(L => out.push({k: 'q:'+L.id+':'+L.pFrom, kind: 'kh', at: 0, text: 'Báo giá '+L.label+(L.pend ? ' chờ '+L.pDays+' ngày' : ' gửi '+L.qDays+' ngày chưa chốt')+': nhắc khách, còn chờ thì ghi lý do', go: () => khGo({type: 'kh-lead', id: L.id})}));
   K.pays.filter(x => x.late && (mine(x.h.owner) || me === 'hao')).forEach(x => out.push({k: 'p:'+x.h.id+':'+x.p.id+':'+x.p.due, kind: 'kh', at: 0, text: 'Quá hạn thu '+fM(x.p.a)+': '+x.h.name+(x.h.c ? ', '+x.h.c.name : ''), go: () => khGo({type: 'kh-hd', id: x.h.id})}));
   return out;
 }
 function khLeadAct(type, text){ return {[rid('a')]: {at: Date.now(), type, text, by: meId()}}; }
 function KhStage({k, map}){ const x = (map || KH_STL)[k]; return x ? html`<span class=${'st sm '+x[2]}>${x[1]}</span>` : null; }
 /* Giao diện trang Khách (15/12/2026, Hào nhờ làm gọn: ít chữ, ít nút, không bỏ ô nhập quan trọng):
-   - Ba thẻ trên cùng vừa là số liệu vừa là tab (Lead, Hợp đồng, Thanh toán). Mỗi tab một nút thêm.
-   - Danh sách là dòng gom theo việc cần làm (Cần liên hệ, Sắp tới…), không phải bảng nhiều cột.
-   - Lead: thanh bước thay ô Trạng thái, hai kết quả là nút cạnh thanh; ô "Nhắc lại" là một ô chọn (KhWhen);
-     thông tin ít sửa nằm trong khung thu gọn (.kh-more). Lead mới chỉ hỏi các ô chính. */
-const KH_STEP = {new: 'Mới', contact: 'Liên hệ', brief: 'Brief', quote: 'Báo giá', close: 'Chờ chốt'};
+   - Ba tab Lead, Hợp đồng, Thanh toán vừa là số liệu vừa là tab, liền viền với khung nội dung (.kh-box, .kh-sheet). Mỗi tab một nút thêm.
+   - Hợp đồng, Thanh toán: danh sách là dòng gom theo việc cần làm, không phải bảng nhiều cột. Lead: bảng 4 cột kéo thả (mục lead bên dưới).
+   - Ô "Nhắc lại" là một ô chọn (KhWhen); thông tin ít sửa nằm trong khung thu gọn (.kh-more). Lead mới chỉ hỏi các ô chính. */
 const KH_WHEN = [[0, 'Hôm nay'], [1, 'Mai'], [3, '3 ngày nữa'], [7, '1 tuần nữa'], [14, '2 tuần nữa'], [30, '1 tháng nữa']];
 function KhNext({L, t}){
   if(!L.next) return html`<span class="kh-next"><span class="meta">Chưa đặt nhắc</span></span>`;
@@ -5623,105 +5735,289 @@ function KhWhen({id, t, value, onChange, disabled}){
 const khRowKey = go => e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
 
 /* ----- lead ----- */
-function KhLeadForm({D, id, pre}){
+/* Lead là bảng kéo thả 4 cột (16/12/2026, theo ý Hào): Tiếp nhận, Gửi báo giá, Từ chối, Triển khai.
+   - `stage` giữ các giá trị cũ để khớp app chính; cột tính bằng KH_COL. Trong Tiếp nhận: 'new' = chưa trao đổi, còn lại = đã trao đổi (`talkAt`).
+   - Vào Gửi báo giá phải đã trao đổi; ngày chuyển vào là ngày gửi (`quoteAt`). Quá KH_QWAIT ngày chưa chốt thì thẻ báo đỏ, chuông báo,
+     phải ghi lý do còn chờ (`pendWhy`, `pendAt`); ghi xong thì KH_QWAIT ngày sau nhắc lại.
+   - Từ chối buộc có lý do (`lostWhy`); Triển khai tạo khách và hợp đồng như nút Đã ký cũ.
+   - Mọi lần chuyển cột đi qua khMove (kéo thả, ô "Chuyển" trên thẻ, thanh cột trong hộp lead).
+   - Ảnh chụp tin nhắn: nén trên máy rồi lưu ở doc riêng, không nằm trong config/khach để doc này không phình:
+     `config/khimg-<iid>` = {d: ảnh lớn dạng data URL, lid}, `config/khth-<lid>` = {t: {<iid>: ảnh nhỏ}}, lead giữ `imgs.{<iid>} = {at, by, w, h}`.
+     Hai doc ảnh chỉ tải khi cần (khThGet, khImgGet), nhớ ở S.khTh, S.khImg. */
+const KH_IMG_N = 6, KH_IMG_MAX = 300000, KH_IMG_TRY = [[1600, .76], [1600, .62], [1280, .6], [1024, .55], [800, .5]];
+function khImgMake(file){
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      try{
+        const W = im.naturalWidth, H = im.naturalHeight;
+        const draw = (k, q) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return {d: c.toDataURL('image/jpeg', q), w: c.width, h: c.height}; };
+        let o = null;
+        for(const s of KH_IMG_TRY){ o = draw(Math.min(1, s[0] / Math.max(W, H)), s[1]); if(o.d.length <= KH_IMG_MAX) break; }
+        const t = draw(Math.min(1, 150 / Math.min(W, H)), .62);
+        URL.revokeObjectURL(u);
+        if(!W || !H || o.d.length > KH_IMG_MAX * 2) return rej(new Error('big'));
+        res({id: rid('im'), d: o.d, t: t.d, w: o.w, h: o.h});
+      }catch(e){ URL.revokeObjectURL(u); rej(e); }
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('bad')); };
+    im.src = u;
+  });
+}
+function khThGet(L){
+  if(!S.db || !L.imgs.length) return;
+  const c = (S.khTh = S.khTh || {})[L.id] || (S.khTh[L.id] = {t: {}, busy: false});
+  if(c.busy || !L.imgs.some(i => !c.t[i.id])) return;
+  c.busy = true;
+  S.db.doc('config/khth-'+L.id).get().then(d => { Object.assign(c.t, (d.exists && (d.data() || {}).t) || {}); }, () => {}).then(() => { c.busy = false; emit(); });
+}
+function khImgGet(id){
+  const m = S.khImg = S.khImg || {};
+  if(!S.db || m[id] !== undefined) return;
+  m[id] = '';
+  S.db.doc('config/khimg-'+id).get().then(d => { m[id] = (d.exists && (d.data() || {}).d) || 'x'; }, () => { delete m[id]; }).then(emit);
+}
+function khView(list, i){ S.khView = {list, i: i || 0}; emit(); }
+function KhThumbs({L, max}){
+  const ids = L.imgs.map(i => i.id).join(',');
+  useEffect(() => { if(ids) khThGet(L); }, [ids]);
+  if(!L.imgs.length) return null;
+  const t = ((S.khTh || {})[L.id] || {}).t || {}, show = L.imgs.slice(0, max || L.imgs.length), more = L.imgs.length - show.length;
+  return html`<span class="kh-ths">${show.map((x, i) => html`<button key=${x.id} type="button" class="kh-th" aria-label=${'Xem ảnh chụp '+(i + 1)+' trên '+L.imgs.length} title="Xem ảnh chụp tin nhắn"
+    onClick=${e => { e.stopPropagation(); khView(L.imgs.map(y => ({id: y.id})), i); }}>${t[x.id] ? html`<img src=${t[x.id]} alt="" draggable=${false}/>` : null}${more > 0 && i === show.length - 1 ? html`<b>+${more}</b>` : null}</button>`)}</span>`;
+}
+/* xem ảnh lớn ngay trên trang (không mở tệp): Esc đóng, mũi tên chuyển ảnh, bấm ảnh để phóng to */
+function KhLightbox(){
+  const v = S.khView, n = v ? v.list.length : 0, cur = v ? v.list[v.i] : null;
+  const [z, setZ] = useState(false);
+  const xb = useRef(null);
+  const close = () => { S.khView = null; emit(); }, step = k => { S.khView = {list: v.list, i: (v.i + k + n) % n}; emit(); };
+  useEffect(() => {
+    if(!v) return;
+    const key = e => { if(e.key === 'Escape'){ e.stopImmediatePropagation(); e.preventDefault(); close(); } else if(n > 1 && e.key === 'ArrowRight') step(1); else if(n > 1 && e.key === 'ArrowLeft') step(-1); };
+    window.addEventListener('keydown', key, true);
+    return () => window.removeEventListener('keydown', key, true);
+  }, [v]);
+  useEffect(() => { if(cur && !cur.d) khImgGet(cur.id); setZ(false); }, [cur && cur.id]);
+  useEffect(() => { if(v && xb.current) xb.current.focus(); }, [!!v]);
+  if(!cur) return null;
+  const src = cur.d || (S.khImg || {})[cur.id] || '';
+  return html`<div class="kh-lb" role="dialog" aria-modal="true" aria-label="Ảnh chụp tin nhắn" onClick=${e => { if(e.target === e.currentTarget || e.target.classList.contains('kh-lb-b')) close(); }}>
+    <div class="kh-lb-h"><span>${n > 1 ? 'Ảnh '+(v.i + 1)+' / '+n : 'Ảnh chụp tin nhắn'}</span><span class="sp"></span>
+      ${n > 1 ? html`<button type="button" aria-label="Ảnh trước" onClick=${() => step(-1)}><${Ic} n="left" s=${20}/></button><button type="button" aria-label="Ảnh sau" onClick=${() => step(1)}><${Ic} n="right" s=${20}/></button>` : null}
+      <button type="button" ref=${xb} aria-label="Đóng ảnh" onClick=${close}><${Ic} n="x" s=${20}/></button></div>
+    <div class=${'kh-lb-b'+(z ? ' z' : '')}>${src === 'x' ? html`<p>Không tải được ảnh này.</p>` : src ? html`<img src=${src} alt="Ảnh chụp tin nhắn của khách" onClick=${() => setZ(!z)}/>` : html`<p>Đang tải ảnh…</p>`}</div>
+  </div>`;
+}
+/* chuyển lead sang cột khác. Trả về true khi đã ghi; false khi bị chặn hoặc phải mở hộp lead để ghi lý do / tạo hợp đồng */
+function khMove(D, K, L, to, ask){
+  if(!canKh()){ toast('Bạn chưa có quyền sửa trang Khách hàng.', 'warn'); return false; }
+  if(!KH_COLN[to] || to === L.col) return false;
+  const hd = L.hid && K.hs.find(h => h.id === L.hid), need = m => { if(ask) ask(m); else openModal({type: 'kh-lead', id: L.id, move: m}); return false; };
+  if(to === 'lost') return need('lost');
+  if(to === 'won'){
+    if(!hd) return need('won');
+    khSave({l: {[L.id]: {stage: 'won', wonAt: D.t, acts: khLeadAct('Bước', 'Chuyển sang Triển khai')}}}, 'lead '+L.label+' sang Triển khai'); return true;
+  }
+  if(to === 'quote' && !L.talked){ toast('Bấm "Đã trao đổi" trước, rồi mới chuyển sang Gửi báo giá.', 'warn'); return false; }
+  if(L.col === 'won' && hd && !window.confirm('Lead này đã có hợp đồng "'+hd.name+'". Chuyển về '+KH_COLN[to]+' thì hợp đồng vẫn giữ nguyên. Tiếp tục?')) return false;
+  if(to === 'quote') khSave({l: {[L.id]: {stage: 'quote', quoteAt: D.t, pendWhy: '', pendAt: '', acts: khLeadAct('Bước', 'Gửi báo giá')}}}, 'lead '+L.label+' sang Gửi báo giá');
+  else khSave({l: {[L.id]: {stage: L.talked ? 'contact' : 'new', acts: khLeadAct('Bước', 'Chuyển về Tiếp nhận')}}}, 'lead '+L.label+' về Tiếp nhận');
+  return true;
+}
+function khTalk(D, L, yes){
+  if(!canKh() || L.col !== 'in' || L.talked === yes) return;
+  khSave({l: {[L.id]: yes ? {stage: 'contact', talkAt: D.t, acts: khLeadAct('Bước', 'Đã trao đổi với khách')} : {stage: 'new', talkAt: ''}}}, 'lead '+L.label+(yes ? ': đã trao đổi' : ': về chưa trao đổi'));
+}
+function khPend(D, L, why){
+  why = String(why || '').trim();
+  if(!why){ toast('Ghi lý do khách còn chờ.', 'warn'); return Promise.resolve(false); }
+  return khSave({l: {[L.id]: {pendWhy: why, pendAt: D.t, acts: khLeadAct('Chờ', why)}}}, 'lead '+L.label+' còn chờ báo giá: '+why);
+}
+const khDays = n => n > 0 ? n+' ngày' : 'hôm nay';
+const khQFlag = L => L.pend ? 'Chờ '+L.pDays+' ngày: '+L.pend+'. Nhắc lại khách.' : 'Gửi '+L.qDays+' ngày chưa chốt. Nhắc khách.';
+function KhColTag({L}){
+  const tone = {in: L.talked ? 'doing' : 'todo', quote: L.qDue ? 'fix' : 'review', lost: 'todo', won: 'done'}[L.col];
+  return html`<span class=${'st sm '+tone}>${KH_COLN[L.col]}</span>`;
+}
+function KhTalk({D, L, edit}){
+  return html`<div class="kh-talk" role="group" aria-label="Đã trao đổi với khách chưa" onClick=${e => e.stopPropagation()}>
+    <button type="button" class=${L.talked ? '' : 'on wait'} aria-pressed=${!L.talked} disabled=${!edit} title=${L.talked ? 'Bấm nếu thật ra chưa trao đổi' : 'Tiếp nhận '+fD(L.since)+', chưa trao đổi với khách'} onClick=${() => khTalk(D, L, false)}>Chưa trao đổi${L.talked ? null : html`<i>${khDays(L.inDays)}</i>`}</button>
+    <button type="button" class=${L.talked ? 'on yes' : ''} aria-pressed=${L.talked} disabled=${!edit} title=${L.talked && L.talkAt ? 'Đã trao đổi '+fD(L.talkAt) : null} onClick=${() => khTalk(D, L, true)}>${L.talked ? html`<${Ic} n="check" s=${14}/>` : null}Đã trao đổi</button>
+  </div>`;
+}
+function KhLeadForm({D, id, pre, move}){
   const K = khDerive(D), L = id ? K.ls.find(x => x.id === id) : null, me = meId(), edit = canKh();
-  const blank = {company: '', name: '', phone: '', email: '', src: 'Zalo', svc: KH_SVC[1], need: '', budget: KH_BUD[0], quote: '', owner: me && S.staff[me] && !isReq(me) ? me : '', stage: 'new', next: D.t, nextNote: 'Liên hệ lần đầu', briefUrl: '', quoteUrl: '', note: ''};
-  const [f, setF] = useState(() => L ? Object.assign({}, blank, L, {quote: mIn(L.quote)}) : Object.assign(blank, pre || {}));
+  const nid = useRef(rid('ld')).current, lid = L ? L.id : nid;
+  const blank = {company: '', name: '', phone: '', email: '', src: 'Zalo', svc: KH_SVC[1], need: '', budget: KH_BUD[0], quote: '', owner: me && S.staff[me] && !isReq(me) ? me : '', stage: 'new', next: '', nextNote: '', briefUrl: '', quoteUrl: '', note: '', quoteAt: '', pendWhy: ''};
+  const [f, setF] = useState(() => L ? Object.assign({}, blank, L, {quote: mIn(L.quote), quoteAt: L.col === 'quote' ? L.qAt : '', pendWhy: L.pend || ''}) : Object.assign(blank, pre || {}));
   const [act, setAct] = useState({type: 'Gọi', text: ''});
-  const [lose, setLose] = useState(null);
+  const [mv, setMv] = useState(() => L && edit && (move === 'lost' || move === 'won') && move !== L.col ? move : null);
+  const [lose, setLose] = useState({why: KH_WHY[0], text: ''});
   const [more, setMore] = useState(false);
+  const [pend, setPend] = useState([]), [gone, setGone] = useState({}), [busy, setBusy] = useState(false), [dz, setDz] = useState(false);
   const set = (k, v) => setF(x => Object.assign({}, x, {[k]: v}));
   const ok = !!(f.company.trim() || f.name.trim());
   const links = ['briefUrl', 'quoteUrl'].filter(k => f[k].trim() && !safeUrl(f[k].trim()));
-  const fields = () => ({company: f.company.trim(), name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), src: f.src, svc: f.svc, need: f.need.trim(), budget: f.budget, quote: numM(f.quote), owner: f.owner || '', stage: f.stage, next: f.next || '', nextNote: f.nextNote.trim(), briefUrl: f.briefUrl.trim(), quoteUrl: f.quoteUrl.trim(), note: f.note.trim()});
+  const fields = () => { const o = {company: f.company.trim(), name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), src: f.src, svc: f.svc, need: f.need.trim(), budget: f.budget, quote: numM(f.quote), owner: f.owner || '', next: f.next || '', nextNote: f.nextNote.trim(), briefUrl: f.briefUrl.trim(), quoteUrl: f.quoteUrl.trim(), note: f.note.trim()}; if(!L) o.stage = f.stage; return o; };
   const label = (f.company || f.name).trim();
-  const save = () => {
-    if(!ok) return;
-    if(links.length){ toast('Link cần bắt đầu bằng http:// hoặc https://', 'warn'); return; }
-    const o = fields();
-    if(!L){ const nid = rid('ld'); khSave({l: {[nid]: Object.assign(o, {created: D.t, at: Date.now(), by: me, acts: khLeadAct('Bước', 'Thêm lead')})}}, 'thêm lead '+label); closeModal(); toast('Đã thêm lead'); return; }
-    /* dòng liên hệ đang gõ được ghi cùng lúc bấm Lưu; lead còn ở bước Mới thì tự sang Đã liên hệ */
-    const said = note(), auto = !!said && L.stage === 'new' && o.stage === 'new';
-    if(auto) o.stage = 'contact';
-    const moved = o.stage !== L.stage && !auto;
-    if(said || moved) o.acts = Object.assign(moved ? khLeadAct('Bước', 'Chuyển sang '+KH_STL[o.stage][1]) : {}, said || {});
-    if(said) o.last = D.t;
-    khSave({l: {[L.id]: o}}, moved ? 'lead '+label+' sang '+KH_STL[o.stage][1] : said ? 'ghi chăm sóc lead '+label : 'sửa lead '+label); closeModal(); toast('Đã lưu');
+  /* ảnh: thêm, bỏ đều chờ tới lúc bấm Lưu mới ghi */
+  const kept = L ? L.imgs.filter(i => !gone[i.id]) : [], shots = kept.map(i => ({id: i.id})).concat(pend.map(p => ({id: p.id, d: p.d})));
+  const room = KH_IMG_N - shots.length, thSaved = ((S.khTh || {})[lid] || {}).t || {};
+  const imgIds = L ? L.imgs.map(i => i.id).join(',') : '';
+  useEffect(() => { if(L && imgIds) khThGet(L); }, [imgIds]);
+  const addFiles = list => {
+    const fs = Array.prototype.slice.call(list || []).filter(x => /^image\//.test(x.type));
+    if(!fs.length || busy) return;
+    if(room <= 0){ toast('Mỗi lead tối đa '+KH_IMG_N+' ảnh.', 'warn'); return; }
+    if(fs.length > room) toast('Chỉ thêm được '+room+' ảnh nữa (tối đa '+KH_IMG_N+').', 'warn');
+    setBusy(true);
+    Promise.all(fs.slice(0, room).map(x => khImgMake(x).catch(() => null))).then(rs => {
+      const good = rs.filter(Boolean);
+      if(good.length < rs.length) toast('Có ảnh không đọc được, thử ảnh JPG hoặc PNG.', 'warn');
+      setPend(p => p.concat(good)); setBusy(false);
+    });
+  };
+  const addRef = useRef(null); addRef.current = addFiles;
+  useEffect(() => {
+    if(!edit) return;
+    const p = e => { const fs = e.clipboardData && e.clipboardData.files; if(fs && Array.prototype.some.call(fs, x => /^image\//.test(x.type))){ e.preventDefault(); addRef.current(fs); } };
+    window.addEventListener('paste', p);
+    return () => window.removeEventListener('paste', p);
+  }, []);
+  const dropShot = x => { if(x.d) setPend(p => p.filter(y => y.id !== x.id)); else setGone(g => Object.assign({}, g, {[x.id]: true})); };
+  const imgSave = () => {
+    const del = Object.keys(gone);
+    if(!pend.length && !del.length) return null;
+    const meta = {}, th = {}, now = Date.now(), c = (S.khTh = S.khTh || {})[lid] || (S.khTh[lid] = {t: {}, busy: false});
+    S.khImg = S.khImg || {};
+    pend.forEach(p => { meta[p.id] = {at: now, by: me, w: p.w, h: p.h}; th[p.id] = p.t; c.t[p.id] = p.t; S.khImg[p.id] = p.d; wdoc('config/khimg-'+p.id, r => r.set({d: p.d, lid, w: p.w, h: p.h, at: now, by: me})); });
+    del.forEach(k => { meta[k] = null; th[k] = null; delete c.t[k]; wdoc('config/khimg-'+k, r => r.delete()); });
+    wdoc('config/khth-'+lid, r => r.merge ? r.merge({t: th}) : r.set({t: th}));
+    return meta;
   };
   const note = () => { const tx = act.text.trim(); return tx ? khLeadAct(act.type, tx) : null; };
+  const save = () => {
+    if(!ok || busy) return;
+    if(links.length){ toast('Link cần bắt đầu bằng http:// hoặc https://', 'warn'); return; }
+    const o = fields(), im = imgSave();
+    if(im) o.imgs = im;
+    if(!L){
+      Object.assign(o, {created: D.t, at: Date.now(), by: me, acts: khLeadAct('Bước', 'Tiếp nhận lead')});
+      if(o.stage !== 'new') o.talkAt = D.t;
+      if(o.stage === 'quote') o.quoteAt = D.t;
+      khSave({l: {[lid]: o}}, 'thêm lead '+label); closeModal(); toast('Đã thêm lead'); return;
+    }
+    /* dòng liên hệ đang gõ được ghi cùng lúc bấm Lưu; lead còn Chưa trao đổi thì tự tính là Đã trao đổi */
+    const said = note(), acts = Object.assign({}, said || {});
+    let text = said ? 'ghi chăm sóc lead '+label : 'sửa lead '+label;
+    if(said){ o.last = D.t; if(L.col === 'in' && !L.talked){ o.stage = 'contact'; o.talkAt = D.t; } }
+    if(L.col === 'quote'){
+      if(f.quoteAt && f.quoteAt !== (L.quoteAt || '')) o.quoteAt = f.quoteAt;
+      const pw = f.pendWhy.trim();
+      if(pw && (pw !== L.pend || L.qDue)){ o.pendWhy = pw; o.pendAt = D.t; Object.assign(acts, khLeadAct('Chờ', pw)); text = 'lead '+label+' còn chờ báo giá: '+pw; }
+    }
+    if(Object.keys(acts).length) o.acts = acts;
+    khSave({l: {[L.id]: o}}, text); closeModal(); toast('Đã lưu');
+  };
   const win = () => {
-    if(!ok) return;
-    const o = fields(), c0 = khFindClient(K, o.company || o.name), cid = c0 ? c0.id : rid('kc'), hid = rid('hd'), now = Date.now();
-    const patch = {l: {[L.id]: Object.assign(o, {stage: 'won', wonAt: D.t, cid, hid, next: addDays(D.t, 30), nextNote: 'Hỏi thăm sau dự án, gợi ý việc tiếp theo', acts: Object.assign(khLeadAct('Bước', 'Đã ký hợp đồng'), note() || {})})},
+    if(!ok || busy) return;
+    const o = fields(), c0 = khFindClient(K, o.company || o.name), cid = c0 ? c0.id : rid('kc'), hid = rid('hd'), now = Date.now(), im = imgSave();
+    if(im) o.imgs = im;
+    const patch = {l: {[L.id]: Object.assign(o, {stage: 'won', wonAt: D.t, cid, hid, next: addDays(D.t, 30), nextNote: 'Hỏi thăm sau dự án, gợi ý việc tiếp theo', acts: Object.assign(khLeadAct('Bước', 'Khách đồng ý triển khai, tạo hợp đồng'), note() || {})})},
       h: {[hid]: {cid, lid: L.id, name: o.need || o.company || o.name, svc: o.svc, value: o.quote, signed: D.t, st: 'signed', owner: o.owner, url: '', note: '', at: now, by: me}}};
     if(!c0) patch.c = {[cid]: {name: o.company || o.name, contact: o.name, phone: o.phone, email: o.email, code: '', note: 'Từ lead '+(o.src || ''), at: now, by: me}};
-    khSave(patch, 'lead '+label+' đã ký hợp đồng').then(okw => { if(okw) openModal({type: 'kh-hd', id: hid, fresh: true}); });
+    khSave(patch, 'lead '+label+' sang Triển khai, tạo hợp đồng').then(okw => { if(okw) openModal({type: 'kh-hd', id: hid, fresh: true}); });
   };
-  const doLose = () => { khSave({l: {[L.id]: Object.assign(fields(), {stage: 'lost', lostAt: D.t, lostWhy: lose, acts: Object.assign(khLeadAct('Bước', 'Không chốt: '+lose), note() || {})})}}, 'lead '+label+' không chốt: '+lose); closeModal(); };
-  const reopen = () => { khSave({l: {[L.id]: {stage: 'contact', next: D.t, nextNote: 'Liên hệ lại', acts: khLeadAct('Bước', 'Mở lại lead')}}}, 'mở lại lead '+L.label); closeModal(); };
-  const del = () => { if(!window.confirm('Xóa lead "'+L.label+'"? Không lấy lại được.')) return; khSave({l: {[L.id]: null}}, 'xóa lead '+L.label); closeModal(); };
+  const loseWhy = (lose.why === 'Khác' ? '' : lose.why)+(lose.text.trim() ? (lose.why === 'Khác' ? '' : ', ')+lose.text.trim() : '');
+  const doLose = () => {
+    if(!loseWhy){ toast('Ghi lý do khách từ chối.', 'warn'); return; }
+    const o = fields(), im = imgSave();
+    if(im) o.imgs = im;
+    khSave({l: {[L.id]: Object.assign(o, {stage: 'lost', lostAt: D.t, lostWhy: loseWhy, acts: Object.assign(khLeadAct('Bước', 'Từ chối: '+loseWhy), note() || {})})}}, 'lead '+label+' từ chối: '+loseWhy); closeModal();
+  };
+  const go = to => { if(!L || to === L.col){ setMv(null); return; } setMv(null); if(khMove(D, K, L, to, setMv) && to === 'quote') setF(x => Object.assign({}, x, {quoteAt: D.t, pendWhy: ''})); };
+  const del = () => {
+    if(!window.confirm('Xóa lead "'+L.label+'"? Không lấy lại được.')) return;
+    L.imgs.forEach(i => wdoc('config/khimg-'+i.id, r => r.delete())); if(L.imgs.length) wdoc('config/khth-'+L.id, r => r.delete());
+    khSave({l: {[L.id]: null}}, 'xóa lead '+L.label); closeModal();
+  };
   const staff = D.staffList.filter(s => s.active !== false || s.id === f.owner);
   const hd = L && L.hid && K.hs.find(h => h.id === L.hid);
-  const steps = KH_ST.filter(x => KH_STEP[x[0]]), si = steps.findIndex(x => x[0] === f.stage);
   const inp = (k, idn, lab, o) => html`<div class="field"><label class="lab" for=${idn}>${lab}</label><input id=${idn} class="inp" type=${(o && o.type) || 'text'} inputmode=${(o && o.mode) || null} list=${(o && o.list) || null} value=${f[k]} disabled=${!edit} placeholder=${(o && o.ph) || ''} onInput=${e => set(k, e.target.value)}/>${o && o.after ? o.after : null}</div>`;
   const pick = (k, idn, lab, opts) => html`<div class="field"><label class="lab" for=${idn}>${lab}</label><select id=${idn} class="sel" value=${f[k]} disabled=${!edit} onChange=${e => set(k, e.target.value)}>${opts}</select></div>`;
   const qv = numM(f.quote);
   const fQuote = inp('quote', 'kl-q', 'Báo giá (triệu)', {mode: 'decimal', ph: 'VD: 120', after: qv && mIn(qv) !== String(f.quote).trim() ? html`<span class="hint">${fM(qv)}</span>` : null});
   const fOwner = pick('owner', 'kl-ow', 'Phụ trách', html`<option value="">Chưa giao</option>${staff.map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}`);
   const remind = html`<div class="grid2 al-top">
-    <div class="field"><label class="lab" for="kl-nx">Nhắc lại</label><${KhWhen} id="kl-nx" t=${D.t} value=${f.next} disabled=${!edit} onChange=${v => set('next', v)}/>${L && act.text.trim() && f.next && f.next < D.t ? html`<span class="hint warn-t">Chọn ngày nhắc lần sau.</span>` : null}</div>
+    <div class="field"><label class="lab" for="kl-nx">Nhắc lại</label><${KhWhen} id="kl-nx" t=${D.t} value=${f.next} disabled=${!edit} onChange=${v => set('next', v)}/></div>
     ${inp('nextNote', 'kl-nn', 'Việc cần làm', {ph: 'VD: gọi hỏi brief'})}
   </div>`;
+  const srcs = KH_SRC.indexOf(f.src) < 0 && f.src ? [f.src].concat(KH_SRC) : KH_SRC;
+  const fShots = !edit && !shots.length ? null : html`<div class="field"><span class="lab">Ảnh chụp tin nhắn${edit ? html`<${Help} label="ảnh chụp tin nhắn" text=${'Chụp màn hình tin nhắn, email của khách rồi dán vào đây (Ctrl+V), kéo thả hoặc bấm Thêm ảnh. Ảnh hiện ngay trên thẻ lead, bấm là xem lớn. Tối đa '+KH_IMG_N+' ảnh, ảnh được nén cho nhẹ.'}/>` : null}</span>
+    <div class=${'kh-imgs'+(edit ? '' : ' ro')+(dz ? ' over' : '')} onDragOver=${e => { if(edit){ e.preventDefault(); if(!dz) setDz(true); } }} onDragLeave=${e => { if(!e.currentTarget.contains(e.relatedTarget)) setDz(false); }} onDrop=${e => { if(!edit) return; e.preventDefault(); setDz(false); addFiles(e.dataTransfer && e.dataTransfer.files); }}>
+      ${shots.map((x, i) => { const th = x.d ? (pend.find(p => p.id === x.id) || {}).t : thSaved[x.id]; return html`<span key=${x.id} class="kh-img"><button type="button" class="kh-th" aria-label=${'Xem ảnh '+(i + 1)} onClick=${() => khView(shots, i)}>${th ? html`<img src=${th} alt="" draggable=${false}/>` : null}</button>${edit ? html`<button type="button" class="kh-img-x" aria-label=${'Bỏ ảnh '+(i + 1)} title="Bỏ ảnh này" onClick=${() => dropShot(x)}><${Ic} n="x" s=${12}/></button>` : null}</span>`; })}
+      ${edit && room > 0 ? html`<label class="kh-img-add"><input type="file" accept="image/*" multiple aria-label="Thêm ảnh chụp tin nhắn" onChange=${e => { addFiles(e.target.files); e.target.value = ''; }}/><${Ic} n="plus" s=${18}/><span>${busy ? 'Đang nén…' : 'Thêm ảnh'}</span></label>` : null}
+      ${edit && !shots.length ? html`<span class="kh-imgs-h">Dán ảnh chụp màn hình (Ctrl+V), hoặc kéo thả vào đây.</span>` : null}
+    </div></div>`;
   const main = html`<div class="grid2 al-top">
-      ${inp('company', 'kl-co', 'Công ty, thương hiệu', {list: 'kh-clients', ph: 'VD: Công ty ABC'})}
+      ${inp('company', 'kl-co', 'Đơn vị của khách', {list: 'kh-clients', ph: 'Công ty, thương hiệu'})}
       ${inp('name', 'kl-nm', 'Người liên hệ', {ph: 'Tên, chức vụ'})}
       ${inp('phone', 'kl-ph', 'Điện thoại, Zalo', {mode: 'tel'})}
-      ${pick('src', 'kl-src', 'Nguồn', KH_SRC.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
-      ${pick('svc', 'kl-svc', 'Dịch vụ', KH_SVC.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
-      ${pick('budget', 'kl-bud', 'Ngân sách khách nói', KH_BUD.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
+      ${pick('src', 'kl-src', 'Nguồn tiếp nhận', srcs.map(x => html`<option key=${x} value=${x}>${x}</option>`))}
     </div>
-    <div class="field"><label class="lab" for="kl-need">Nhu cầu</label><textarea id="kl-need" class="inp" rows="2" value=${f.need} disabled=${!edit} placeholder="Khách muốn làm gì, khi nào cần" onInput=${e => set('need', e.target.value)}></textarea></div>`;
+    <div class="field"><label class="lab" for="kl-need">Dự án khách đang hỏi</label><textarea id="kl-need" class="inp" rows="2" value=${f.need} disabled=${!edit} placeholder="Khách muốn làm gì, khi nào cần" onInput=${e => set('need', e.target.value)}></textarea></div>`;
+  const svcBud = html`${pick('svc', 'kl-svc', 'Dịch vụ', KH_SVC.map(x => html`<option key=${x} value=${x}>${x}</option>`))}${pick('budget', 'kl-bud', 'Ngân sách khách nói', KH_BUD.map(x => html`<option key=${x} value=${x}>${x}</option>`))}`;
   const extra = first => html`<div class="grid2 al-top">
       ${first || null}${inp('email', 'kl-em', 'Email', {type: 'email'})}
       ${inp('briefUrl', 'kl-bl', 'Link brief', {type: 'url', ph: 'https://…', after: safeUrl(f.briefUrl) ? html`<a class="hint" href=${f.briefUrl} target="_blank" rel="noopener">Mở brief</a>` : null})}
       ${inp('quoteUrl', 'kl-ql', 'Link báo giá', {type: 'url', ph: 'https://…', after: safeUrl(f.quoteUrl) ? html`<a class="hint" href=${f.quoteUrl} target="_blank" rel="noopener">Mở báo giá</a>` : null})}
     </div>
     <div class="field"><label class="lab" for="kl-no">Ghi chú</label><textarea id="kl-no" class="inp" rows="2" value=${f.note} disabled=${!edit} placeholder="Người ra quyết định, dịp có thể bán thêm" onInput=${e => set('note', e.target.value)}></textarea></div>`;
-  const stepper = html`<div class="kh-steps" role="group" aria-label="Bước của lead">${steps.map((x, i) => html`<button key=${x[0]} type="button" class=${i < si ? 'past' : i === si ? 'on' : ''} aria-pressed=${i === si} disabled=${!edit} title=${x[1]} onClick=${() => set('stage', x[0])}>${KH_STEP[x[0]]}</button>`)}</div>`;
-  const flow = !L ? null
-    : L.stage === 'won' ? html`<div class="kh-out won"><span><${Ic} n="check" s=${18}/><b>Đã ký</b>${L.wonAt ? fDY(L.wonAt) : ''}</span>${hd ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'kh-hd', id: hd.id})}>Xem hợp đồng</button>` : null}</div>`
-    : L.stage === 'lost' ? html`<div class="kh-out lost"><span><b>Không chốt</b>${L.lostWhy || ''}</span>${edit ? html`<button type="button" class="btn sm" onClick=${reopen}>Mở lại</button>` : null}</div>`
-    : html`<div class="kh-flow">${stepper}${!edit ? null : lose !== null
-        ? html`<span class="kh-ends"><select class="sel sm auto" aria-label="Lý do không chốt" value=${lose} onChange=${e => setLose(e.target.value)}>${KH_WHY.map(w => html`<option key=${w} value=${w}>${w}</option>`)}</select><button type="button" class="btn sm danger" onClick=${doLose}>Ghi không chốt</button><button type="button" class="btn sm bare" onClick=${() => setLose(null)}>Thôi</button></span>`
-        : html`<span class="kh-ends"><button type="button" class="btn sm primary" disabled=${!ok} onClick=${win}><${Ic} n="check" s=${16}/>Đã ký</button><button type="button" class="btn sm" onClick=${() => setLose(KH_WHY[0])}>Không chốt</button></span>`}</div>`;
+  const strip = !L ? null : html`<div class="kh-steps" role="group" aria-label="Lead đang ở cột">${KH_COLS.map(x => html`<button key=${x[0]} type="button" class=${(L.col === x[0] ? 'on '+x[0] : mv === x[0] ? 'to' : '')} aria-pressed=${L.col === x[0]} disabled=${!edit} onClick=${() => go(x[0])}>${x[1]}</button>`)}</div>`;
+  const state = !L ? null
+    : mv === 'lost' ? html`<div class="kh-ask bad"><p><b>Khách từ chối vì sao?</b></p>
+        <div class="kh-ask-r"><select class="sel" aria-label="Lý do từ chối" value=${lose.why} onChange=${e => setLose({why: e.target.value, text: lose.text})}>${KH_WHY.map(w => html`<option key=${w} value=${w}>${w}</option>`)}</select><input class="inp" value=${lose.text} aria-label="Ghi rõ lý do từ chối" placeholder=${lose.why === 'Khác' ? 'Ghi lý do' : 'Ghi rõ thêm (không bắt buộc)'} onInput=${e => setLose({why: lose.why, text: e.target.value})}/></div>
+        <div class="kh-ask-r"><span class="sp"></span><button type="button" class="btn sm bare" onClick=${() => setMv(null)}>Thôi</button><button type="button" class="btn sm danger" disabled=${!loseWhy} onClick=${doLose}>Chuyển sang Từ chối</button></div></div>`
+    : mv === 'won' ? html`<div class="kh-ask good"><p><b>Khách đồng ý triển khai.</b> Tạo hợp đồng từ lead này${qv ? html`, giá trị <b>${fM(qv)}</b>` : ', chưa ghi số báo giá'}. Sửa lại được trong hợp đồng.</p>
+        <div class="kh-ask-r"><span class="sp"></span><button type="button" class="btn sm bare" onClick=${() => setMv(null)}>Thôi</button><button type="button" class="btn sm primary" disabled=${!ok} onClick=${win}><${Ic} n="check" s=${16}/>Tạo hợp đồng</button></div></div>`
+    : L.col === 'in' ? html`<div class="kh-st"><${KhTalk} D=${D} L=${L} edit=${edit}/><span class="meta">Tiếp nhận ${fD(L.since)}${L.talked && L.talkAt ? ', trao đổi '+fD(L.talkAt) : ''}</span></div>`
+    : L.col === 'quote' ? html`<div class=${'kh-ask'+(L.qDue ? ' bad' : '')}>
+        ${L.qDue ? html`<p class="bad-t"><b>${khQFlag(L)}</b> ${L.pend ? 'Còn chờ thì ghi lại lý do bên dưới rồi Lưu.' : 'Khách còn chờ thì ghi lý do bên dưới.'}</p>` : null}
+        <div class="grid2 al-top"><div class="field"><label class="lab" for="kl-qa">Ngày gửi báo giá</label><input id="kl-qa" class="inp" type="date" value=${f.quoteAt} max=${D.t} disabled=${!edit} onInput=${e => set('quoteAt', e.target.value)}/></div>${fQuote}</div>
+        <div class="field"><label class="lab" for="kl-pw">Lý do khách còn chờ<${Help} label="lý do còn chờ" text=${'Báo giá gửi quá '+KH_QWAIT+' ngày chưa chốt thì chuông báo để nhắc khách. Khách còn chờ thì ghi lý do; '+KH_QWAIT+' ngày sau chuông nhắc lại.'}/></label><input id="kl-pw" class="inp" value=${f.pendWhy} disabled=${!edit} placeholder="VD: chờ sếp duyệt ngân sách" onInput=${e => set('pendWhy', e.target.value)}/>${L.pend ? html`<span class="hint">Ghi ${fD(L.pendAt)}</span>` : null}</div></div>`
+    : L.col === 'won' ? html`<div class="kh-out won"><span><${Ic} n="check" s=${18}/><b>Triển khai</b>${L.wonAt ? 'từ '+fDY(L.wonAt) : ''}</span>${hd ? html`<button type="button" class="btn sm" onClick=${() => openModal({type: 'kh-hd', id: hd.id})}>Xem hợp đồng</button>` : null}</div>`
+    : html`<div class="kh-out lost"><span><b>Từ chối</b>${[L.lostWhy, L.lostAt ? fDY(L.lostAt) : ''].filter(Boolean).join(', ')}</span></div>`;
   const who = L ? [L.company && L.name ? L.name : '', L.src, L.svc].filter(Boolean).join(', ') : '';
   return html`<${Modal} title=${L ? L.label : 'Lead mới'} wide=${!!L} onClose=${closeModal}>
     <form class="kh-form" onSubmit=${e => { e.preventDefault(); save(); }}>
       ${L ? html`
-        ${flow}
+        ${strip}
+        ${state}
         ${who || L.phone || L.need || L.note ? html`<div class="kh-who">
           ${who || L.phone ? html`<p>${who}${who && L.phone ? ', ' : ''}${L.phone ? html`<a href=${'tel:'+L.phone.replace(/[^\d+]/g, '')}>${L.phone}</a>` : null}</p>` : null}
           ${L.need ? html`<p class="meta">${L.need}</p>` : null}
           ${L.note ? html`<p class="meta">${L.note}</p>` : null}
         </div>` : null}
+        ${fShots}
         <section class="kh-care" aria-label="Chăm sóc">
-          ${remind}
-          <div class="grid2 al-top">${fQuote}${fOwner}</div>
           ${edit ? html`<div class="kh-log-add"><select class="sel auto" value=${act.type} aria-label="Kênh liên hệ" onChange=${e => setAct({type: e.target.value, text: act.text})}>${KH_ACT.map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select><input class="inp" value=${act.text} placeholder="Ghi lần liên hệ mới" aria-label="Nội dung lần liên hệ mới" onInput=${e => setAct({type: act.type, text: e.target.value})}/></div>` : null}
           ${L.acts.length ? html`<ul class="kh-acts">${(more ? L.acts : L.acts.slice(0, 3)).map(a => html`<li key=${a.id}><span class="kh-at nw">${fD(ymd(new Date(a.at)))}</span><span class="in-tag">${a.type}</span><span class="kh-tx">${a.text}</span><span class="meta nw">${nameOf(D, a.by)}</span></li>`)}</ul>` : null}
           ${L.acts.length > 3 ? html`<button type="button" class="btn xs bare kh-all" aria-expanded=${more} onClick=${() => setMore(!more)}>${more ? 'Thu gọn' : 'Xem cả '+L.acts.length+' lần'}</button>` : null}
+          <div class="grid2 al-top">${L.col === 'quote' && !mv ? null : fQuote}${fOwner}</div>
         </section>
-        <details class="kh-more"><summary>Thông tin khách</summary><div class="kh-more-b">${main}${extra()}</div></details>`
+        <details class="kh-more"><summary>Thông tin khách</summary><div class="kh-more-b">${main}${extra(svcBud)}${remind}</div></details>`
       : html`
         ${main}
-        ${remind}
+        ${fShots}
         <details class="kh-more"><summary>Thêm chi tiết</summary><div class="kh-more-b">
-          ${extra(html`${pick('stage', 'kl-st', 'Đang ở bước', steps.map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`))}${fOwner}${fQuote}`)}
+          ${extra(html`${pick('stage', 'kl-st', 'Đang ở', [['new', 'Tiếp nhận, chưa trao đổi'], ['contact', 'Tiếp nhận, đã trao đổi'], ['quote', 'Đã gửi báo giá']].map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`))}${fOwner}${svcBud}${fQuote}`)}
+          ${remind}
         </div></details>`}
       <div class="form-foot">
         ${L && edit && meId() === 'hao' ? html`<button type="button" class="icon-btn bare" aria-label="Xóa lead" title="Xóa lead" onClick=${del}><${Ic} n="trash" s=${17}/></button>` : null}
         <span class="sp"></span>
-        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok}>${L ? 'Lưu' : 'Thêm lead'}</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
+        ${edit ? html`<button type="button" class="btn" onClick=${closeModal}>Hủy</button><button type="submit" class="btn primary" disabled=${!ok || busy}>${L ? 'Lưu' : 'Thêm lead'}</button>` : html`<button type="button" class="btn" onClick=${closeModal}>Đóng</button>`}
       </div>
     </form>
     <datalist id="kh-clients">${Object.keys(K.cs).map(k => html`<option key=${k} value=${K.cs[k].name}/>`)}</datalist>
@@ -5839,8 +6135,8 @@ function KhClientForm({D, id}){
         ${val ? html`<${KhMoney} big got=${sum(live.map(h => h.got))} value=${val} late=${sum(live.map(h => h.lateAmt))}/>` : null}
         <section class="kh-sub first" aria-label="Hợp đồng"><div class="kh-sub-h"><h3>Hợp đồng</h3><span class="sp"></span>${edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm hợp đồng cho khách này" title="Thêm hợp đồng" onClick=${() => openModal({type: 'kh-hd', pre: {cid: c.id}})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
           ${hs.length ? html`<ul class="kh-mini">${hs.map(h => html`<li key=${h.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-hd', id: h.id})}>${h.name}</button><${KhStage} k=${h.st} map=${HD_STL}/><span class="meta num">${fM(h.got)} / ${fM(h.value)}</span>${h.lateAmt ? html`<span class="bad-t meta">quá hạn ${fM(h.lateAmt)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có.</p>`}</section>
-        <section class="kh-sub" aria-label="Lead"><div class="kh-sub-h"><h3>Lead</h3><span class="sp"></span>${edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm lead mới cho khách này" title="Thêm lead" onClick=${() => openModal({type: 'kh-lead', pre: {company: c.name, name: c.contact || '', phone: c.phone || '', email: c.email || '', src: 'Khách cũ', nextNote: 'Hỏi nhu cầu mới'}})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
-          ${ls.length ? html`<ul class="kh-mini">${ls.map(L => html`<li key=${L.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-lead', id: L.id})}>${L.need || L.svc || L.label}</button><${KhStage} k=${L.stage}/><${KhNext} L=${L} t=${D.t}/></li>`)}</ul>` : html`<p class="meta">Chưa có.</p>`}</section>
+        <section class="kh-sub" aria-label="Lead"><div class="kh-sub-h"><h3>Lead</h3><span class="sp"></span>${edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm lead mới cho khách này" title="Thêm lead" onClick=${() => openModal({type: 'kh-lead', pre: {company: c.name, name: c.contact || '', phone: c.phone || '', email: c.email || '', src: 'Khách cũ'}})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
+          ${ls.length ? html`<ul class="kh-mini">${ls.map(L => html`<li key=${L.id}><button type="button" class="lnk" onClick=${() => openModal({type: 'kh-lead', id: L.id})}>${L.need || L.svc || L.label}</button><${KhColTag} L=${L}/>${L.next ? html`<${KhNext} L=${L} t=${D.t}/>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có.</p>`}</section>
         <section class="kh-sub" aria-label="Dự án"><div class="kh-sub-h"><h3>Dự án</h3></div>
           ${prj.length ? html`<ul class="kh-mini">${prj.map(p => html`<li key=${p.id}><a href=${'#job-'+p.id} onClick=${() => closeModal()}>${p.name}</a><span class=${'st sm '+pStatus(p)[0]}>${pStatus(p)[1]}</span>${p.value ? html`<span class="meta num">${fM(p.value)}</span>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có. Gắn dự án trong hợp đồng, hoặc điền mã khách.</p>`}</section>
         <details class="kh-more"><summary>Thông tin khách</summary><div class="kh-more-b">${info}</div></details>`
@@ -5862,21 +6158,67 @@ function KhGroups({groups, row, empty}){
   if(!gs.length) return html`<div class="empty kh-empty">${empty}</div>`;
   return html`<ul class="kh-list">${gs.map(g => html`${g[1] ? html`<li key=${'g'+g[0]} class=${'kh-grp '+(g[3] || '')}>${g[1]}<span class="num">${g[2].length}</span></li>` : null}${g[2].map(row)}`)}</ul>`;
 }
-function KhLeadTab({D, K, q, fs, fo}){
-  const k = norm(q);
+function KhCard({D, K, L, edit, dragging, onDrag}){
+  const [why, setWhy] = useState('');
+  const go = () => openModal({type: 'kh-lead', id: L.id}), stop = e => e.stopPropagation();
+  const hd = L.hid && K.hs.find(h => h.id === L.hid);
+  const sub = [L.company && L.name ? L.name : '', L.col === 'in' ? L.src : ''].filter(Boolean).join(', ');
+  const tel = L.phone ? html`<a class="kb-tel" href=${'tel:'+L.phone.replace(/[^\d+]/g, '')} draggable=${false} onClick=${stop}>${L.phone}</a>` : null;
+  const pend = e => { e.preventDefault(); e.stopPropagation(); khPend(D, L, why).then(ok => { if(ok) setWhy(''); }); };
+  /* ô nhập nằm trong thẻ kéo được: chặn kéo từ ô nhập để còn bôi chữ được */
+  const noDrag = e => { e.preventDefault(); e.stopPropagation(); };
+  const body = L.col === 'in' ? html`
+      ${L.need ? html`<span class="kb-need">${L.need}</span>` : null}
+      ${tel}
+      <${KhThumbs} L=${L} max=${4}/>
+      <${KhTalk} D=${D} L=${L} edit=${edit}/>`
+    : L.col === 'quote' ? html`
+      <span class="kb-amt num">${L.quote ? fM(L.quote) : html`<span class="meta">Chưa ghi số báo giá</span>`}</span>
+      <span class="kb-s">Gửi ${fD(L.qAt)}, ${khDays(L.qDays)}</span>
+      ${L.qDue ? html`<div class="kb-flag" onClick=${stop}><b>${khQFlag(L)}</b>
+          ${edit ? html`<form class="kb-pend" onSubmit=${pend}><input class="inp" value=${why} draggable="true" onDragStart=${noDrag} onKeyDown=${stop} aria-label=${'Lý do '+L.label+' còn chờ'} placeholder="Lý do khách còn chờ" onInput=${e => setWhy(e.target.value)}/><button type="submit" class="btn sm" disabled=${!why.trim()}>Ghi</button></form>` : null}</div>`
+        : L.pend ? html`<span class="kb-s">Chờ: ${L.pend}</span>` : null}`
+    : L.col === 'lost' ? html`<span class="kb-s">${[L.lostWhy || 'Chưa ghi lý do', L.lostAt ? fD(L.lostAt) : ''].filter(Boolean).join(', ')}</span>`
+    : html`${L.quote ? html`<span class="kb-amt num">${fM(L.quote)}</span>` : null}<span class="kb-s">${L.wonAt ? 'Từ '+fD(L.wonAt) : ''}</span>`;
+  return html`<li class=${'kb-card'+(dragging ? ' drag' : '')} role="button" tabindex="0" draggable=${edit ? 'true' : 'false'} aria-label=${'Lead '+L.label+', cột '+KH_COLN[L.col]}
+    onClick=${go} onKeyDown=${e => { if(e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go(); } }}
+    onDragStart=${e => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', L.id); onDrag(L.id); }} onDragEnd=${() => onDrag(null)}>
+    <span class="kb-top"><span class="kb-t">${L.label}</span>${sub ? html`<span class="kb-s">${sub}</span>` : null}</span>
+    ${body}
+    ${L.due && L.col !== 'won' ? html`<span class=${'kb-s '+(L.next < D.t ? 'bad-t' : 'warn-t')}>${L.next < D.t ? 'Trễ nhắc '+diffDays(L.next, D.t)+' ngày' : 'Nhắc hôm nay'}${L.nextNote ? ': '+L.nextNote : ''}</span>` : null}
+    <span class="kb-f"><${KhAv} D=${D} id=${L.owner}/>${hd ? html`<button type="button" class="lnk" onClick=${e => { e.stopPropagation(); openModal({type: 'kh-hd', id: hd.id}); }}>Hợp đồng</button>` : null}<span class="sp"></span>
+      ${edit ? html`<select class="kb-mv" value="" aria-label=${'Chuyển '+L.label+' sang cột khác'} onClick=${stop} onKeyDown=${stop} onChange=${e => { const to = e.target.value; e.target.value = ''; if(to) khMove(D, K, L, to); }}><option value="">Chuyển</option>${KH_COLS.filter(x => x[0] !== L.col).map(x => html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select>` : null}</span>
+  </li>`;
+}
+const KH_NONE = {in: 'Chưa có lead mới. Khách hỏi thì thêm vào đây.', quote: 'Gửi báo giá rồi thì kéo lead đã trao đổi vào đây.', lost: 'Khách từ chối thì kéo vào đây, kèm lý do.', won: 'Khách đồng ý thì kéo vào đây để tạo hợp đồng.'};
+function KhLeadTab({D, K, q, fo}){
+  const edit = canKh(), k = norm(q);
+  const [drag, setDrag] = useState(null), [over, setOver] = useState(null), [all, setAll] = useState({});
   const base = K.ls.filter(L => (!fo || (fo === '-' ? !L.owner : L.owner === fo)) && (!k || norm([L.company, L.name, L.phone, L.need, L.svc].join(' ')).indexOf(k) >= 0));
-  const list = ({open: base.filter(L => L.open), won: base.filter(L => L.stage === 'won'), lost: base.filter(L => L.stage === 'lost'), all: base}[fs] || [])
-    .slice().sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1) || String(a.next || '').localeCompare(String(b.next || '')) || (b.at || 0) - (a.at || 0));
-  const groups = fs === 'open' ? [['due', 'Cần liên hệ', list.filter(L => L.due), 'warn'], ['next', 'Sắp tới', list.filter(L => !L.due && L.next)], ['none', 'Chưa đặt nhắc', list.filter(L => !L.next)]] : [['all', '', list]];
-  const row = L => { const go = () => openModal({type: 'kh-lead', id: L.id}); return html`<li key=${L.id} class="kh-row lead" role="button" tabindex="0" onClick=${go} onKeyDown=${khRowKey(go)}>
-    <span class="kh-c1"><b>${L.label}</b><span class="meta">${[L.company && L.name ? L.name : '', L.svc].filter(Boolean).join(', ')}</span></span>
-    <span class="kh-cst"><${KhStage} k=${L.stage}/></span>
-    <${KhNext} L=${L} t=${D.t}/>
-    <span class="kh-amt num">${L.quote ? fM(L.quote) : html`<span class="meta">${L.budget && L.budget !== KH_BUD[0] ? L.budget : ''}</span>`}</span>
-    <${KhAv} D=${D} id=${L.owner}/>
-  </li>`; };
-  return html`<section class="panel flush" aria-label="Danh sách lead"><${KhGroups} groups=${groups} row=${row}
-    empty=${K.ls.length ? 'Không có lead nào ở mục này.' : html`Chưa có lead. Khách hỏi về production thì thêm một lead để không sót.${canKh() ? html`<button type="button" class="btn primary" onClick=${() => openModal({type: 'kh-lead'})}><${Ic} n="plus"/>Lead mới</button>` : null}`}/></section>`;
+  const by = {in: [], quote: [], lost: [], won: []}; base.forEach(L => by[L.col].push(L));
+  const cmp = (a, b) => String(a || '').localeCompare(String(b || ''));
+  by.in.sort((a, b) => (a.talked ? 1 : 0) - (b.talked ? 1 : 0) || cmp(a.since, b.since) || (a.at || 0) - (b.at || 0));
+  by.quote.sort((a, b) => (b.qDue ? 1 : 0) - (a.qDue ? 1 : 0) || cmp(a.pFrom, b.pFrom));
+  by.lost.sort((a, b) => cmp(b.lostAt, a.lostAt) || (b.at || 0) - (a.at || 0));
+  by.won.sort((a, b) => cmp(b.wonAt, a.wonAt) || (b.at || 0) - (a.at || 0));
+  const dl = drag ? K.ls.find(x => x.id === drag) : null;
+  const fits = c => !!dl && dl.col !== c && !(c === 'quote' && !dl.talked);
+  const onDrag = id => { if(id) setTimeout(() => setDrag(id), 0); else { setDrag(null); setOver(null); } };
+  const drop = (e, c) => { e.preventDefault(); const L = dl; setDrag(null); setOver(null); if(L && L.col !== c) khMove(D, K, L, c); };
+  const jump = c => { const el = document.getElementById('kb-'+c); if(el) el.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'}); };
+  /* màn hẹp: bảng cuộn ngang, hàng nút này cho biết mỗi cột có mấy lead và nhảy tới cột */
+  return html`<div class="kb-idx" role="group" aria-label="Tới cột">${KH_COLS.map(x => html`<button key=${x[0]} type="button" class=${x[0]+(x[0] === 'quote' && by.quote.some(L => L.qDue) ? ' due' : '')} onClick=${() => jump(x[0])}>${x[1]}<b>${by[x[0]].length}</b></button>`)}</div>
+  <div class="kb" role="group" aria-label="Lead theo cột">${KH_COLS.map(x => {
+    const c = x[0], ls = by[c], cut = (c === 'lost' || c === 'won') && !all[c] && ls.length > 6 ? ls.slice(0, 6) : ls, due = c === 'quote' ? ls.filter(L => L.qDue).length : 0;
+    return html`<section key=${c} id=${'kb-'+c} class=${'kb-col '+c+(dl && over === c ? ' over'+(fits(c) ? '' : ' no') : fits(c) ? ' ok' : '')} aria-label=${x[1]}
+      onDragOver=${e => { if(!dl || dl.col === c) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if(over !== c) setOver(c); }}
+      onDragLeave=${e => { if(!e.currentTarget.contains(e.relatedTarget)) setOver(o => o === c ? null : o); }} onDrop=${e => drop(e, c)}>
+      <div class="kb-h"><h3>${x[1]}</h3><span class="num">${ls.length}</span>${due ? html`<span class="kb-due">${due} cần nhắc</span>` : null}<span class="sp"></span>
+        ${c === 'in' && edit ? html`<button type="button" class="icon-btn sm" aria-label="Thêm lead mới" title="Thêm lead mới" onClick=${() => openModal({type: 'kh-lead'})}><${Ic} n="plus" s=${16}/></button>` : null}</div>
+      <ul class="kb-list">${cut.map(L => html`<${KhCard} key=${L.id} D=${D} K=${K} L=${L} edit=${edit} dragging=${drag === L.id} onDrag=${onDrag}/>`)}
+        ${ls.length ? null : html`<li class="kb-none">${k || fo ? 'Không có lead nào khớp.' : KH_NONE[c]}</li>`}</ul>
+      ${cut.length < ls.length ? html`<button type="button" class="btn xs bare kb-more" onClick=${() => setAll(Object.assign({}, all, {[c]: true}))}>Xem thêm ${ls.length - cut.length}</button>` : null}
+    </section>`; })}</div>`;
 }
 function KhContractTab({D, K, q, by, fs}){
   const k = norm(q);
@@ -5922,31 +6264,37 @@ function KhachView({D, me}){
   const K = khDerive(D);
   const [tab, setTab] = useState(() => S.khTab || 'lead');
   const [q, setQ] = useState('');
-  const [lf, setLf] = useState('open'), [lo, setLo] = useState('');
+  const [lo, setLo] = useState('');
   const [hby, setHby] = useState('hd'), [hf, setHf] = useState('live');
   const [pf, setPf] = useState('open');
   const go = k => { S.khTab = k; setTab(k); };
   const edit = canKh();
   if(!S.khOn) return html`<div class="boot"><div class="boot-card"><b>Đang tải dữ liệu khách hàng…</b></div></div>`;
   const liveN = K.hs.filter(h => !h.dead && h.st !== 'closed').length;
-  const tabs = [['lead', 'Lead', String(K.tot.open), K.tot.due ? K.tot.due+' cần liên hệ' : 'đang theo dõi', K.tot.due ? 'warn' : ''],
+  const tabs = [['lead', 'Lead', String(K.tot.open), K.tot.due ? K.tot.due+' cần nhắc' : K.tot.fresh ? K.tot.fresh+' chưa trao đổi' : 'đang theo dõi', K.tot.due ? 'bad' : K.tot.fresh ? 'warn' : ''],
     ['hd', 'Hợp đồng', String(liveN), K.tot.value ? 'tổng '+fM(K.tot.value) : 'đang chạy', ''],
     ['pay', 'Thanh toán', fM(K.tot.left), K.tot.late ? 'quá hạn '+fM(K.tot.late) : 'còn phải thu', K.tot.late ? 'bad' : '']];
   const add = tab === 'lead' ? ['Lead mới', {type: 'kh-lead'}] : tab === 'hd' && hby === 'c' ? ['Khách mới', {type: 'kh-c'}] : ['Hợp đồng mới', {type: 'kh-hd'}];
   const owners = D.staffList.filter(s => K.ls.some(L => L.owner === s.id)), noOwner = K.ls.some(L => !L.owner);
   const sel = (v, set, lab, opts) => html`<select class="sel auto" value=${v} onChange=${e => set(e.target.value)} aria-label=${lab}>${opts.map(o => html`<option key=${o[0]} value=${o[0]}>${o[1]}</option>`)}</select>`;
+  const tabKey = e => { const i = tabs.findIndex(o => o[0] === tab), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d) return; e.preventDefault(); const nx = tabs[(i + d + tabs.length) % tabs.length][0]; go(nx); const el = document.getElementById('kh-tab-'+nx); if(el) el.focus(); };
   return html`
-    <div class="ph"><div class="ph-t"><h1>Khách hàng</h1><${Help} label="trang Khách hàng" text="Khách hỏi thì thêm lead. Mỗi lần liên hệ: ghi lại và hẹn ngày nhắc, tới ngày chuông sẽ báo. Khách ký: bấm Đã ký để tạo hợp đồng rồi chia đợt thu. Chỉ Hào và người được cấp quyền thấy trang này."/></div>
+    <div class="ph"><div class="ph-t"><h1>Khách hàng</h1><${Help} label="trang Khách hàng" text=${'Lead đi qua 4 cột: Tiếp nhận, Gửi báo giá, Từ chối, Triển khai. Kéo thẻ sang cột khác, hoặc dùng ô Chuyển trên thẻ. Báo giá gửi quá '+KH_QWAIT+' ngày chưa chốt thì chuông báo để nhắc khách. Khách đồng ý thì kéo sang Triển khai để tạo hợp đồng rồi chia đợt thu. Chỉ Hào và người được cấp quyền thấy trang này.'}/></div>
       ${edit ? html`<button type="button" class="btn primary" onClick=${() => openModal(add[1])}><${Ic} n="plus" s=${18}/>${add[0]}</button>` : null}</div>
-    <div class="kh-nav" role="tablist" aria-label="Mục">${tabs.map(o => html`<button key=${o[0]} type="button" role="tab" class=${'kh-tab'+(tab === o[0] ? ' on' : '')} aria-selected=${tab === o[0]} onClick=${() => go(o[0])}><span class="kh-tab-l">${o[1]}</span><b>${o[2]}</b><span class=${'kh-tab-s '+o[4]}>${o[3]}</span></button>`)}</div>
-    <div class="kh-bar">
-      <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Tìm khách, hợp đồng"/></div>
-      <span class="sp"></span>
-      ${tab === 'lead' ? html`${sel(lf, setLf, 'Lọc lead', [['open', 'Đang theo dõi'], ['won', 'Đã ký'], ['lost', 'Không chốt'], ['all', 'Tất cả']])}${owners.length + (noOwner ? 1 : 0) > 1 ? sel(lo, setLo, 'Lọc theo người phụ trách', [['', 'Mọi người']].concat(owners.map(s => [s.id, s.name])).concat(noOwner ? [['-', 'Chưa giao']] : [])) : null}`
-        : tab === 'hd' ? html`<div class="seg soft" role="group" aria-label="Xem theo"><button type="button" class=${hby === 'hd' ? 'on' : ''} aria-pressed=${hby === 'hd'} onClick=${() => setHby('hd')}>Hợp đồng</button><button type="button" class=${hby === 'c' ? 'on' : ''} aria-pressed=${hby === 'c'} onClick=${() => setHby('c')}>Khách</button></div>${hby === 'hd' ? sel(hf, setHf, 'Lọc hợp đồng', [['live', 'Đang chạy'], ['done', 'Đã xong, hủy'], ['all', 'Tất cả']]) : null}`
-        : sel(pf, setPf, 'Lọc đợt thu', [['open', 'Chưa thu'], ['paid', 'Đã thu'], ['all', 'Tất cả']])}
+    <div class="kh-box">
+      <div class="kh-nav" role="tablist" aria-label="Mục" onKeyDown=${tabKey}>${tabs.map(o => html`<button key=${o[0]} id=${'kh-tab-'+o[0]} type="button" role="tab" class=${'kh-tab'+(tab === o[0] ? ' on' : '')} aria-selected=${tab === o[0]} aria-controls="kh-sheet" tabindex=${tab === o[0] ? 0 : -1} onClick=${() => go(o[0])}><span class="kh-tab-l">${o[1]}</span><b>${o[2]}</b><span class=${'kh-tab-s '+o[4]}>${o[3]}</span></button>`)}</div>
+      <div class="kh-sheet" id="kh-sheet" role="tabpanel" aria-labelledby=${'kh-tab-'+tab}>
+        <div class="kh-bar">
+          <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm" value=${q} onInput=${e => setQ(e.target.value)} aria-label="Tìm khách, hợp đồng"/></div>
+          <span class="sp"></span>
+          ${tab === 'lead' ? (owners.length + (noOwner ? 1 : 0) > 1 ? sel(lo, setLo, 'Lọc theo người phụ trách', [['', 'Mọi người']].concat(owners.map(s => [s.id, s.name])).concat(noOwner ? [['-', 'Chưa giao']] : [])) : null)
+            : tab === 'hd' ? html`<div class="seg soft" role="group" aria-label="Xem theo"><button type="button" class=${hby === 'hd' ? 'on' : ''} aria-pressed=${hby === 'hd'} onClick=${() => setHby('hd')}>Hợp đồng</button><button type="button" class=${hby === 'c' ? 'on' : ''} aria-pressed=${hby === 'c'} onClick=${() => setHby('c')}>Khách</button></div>${hby === 'hd' ? sel(hf, setHf, 'Lọc hợp đồng', [['live', 'Đang chạy'], ['done', 'Đã xong, hủy'], ['all', 'Tất cả']]) : null}`
+            : sel(pf, setPf, 'Lọc đợt thu', [['open', 'Chưa thu'], ['paid', 'Đã thu'], ['all', 'Tất cả']])}
+        </div>
+        ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} fo=${lo}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q} by=${hby} fs=${hf}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q} fs=${pf}/>`}
+      </div>
     </div>
-    ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} fs=${lf} fo=${lo}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q} by=${hby} fs=${hf}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q} fs=${pf}/>`}`;
+    <${KhLightbox}/>`;
 }
 
 /* ---------- Sổ job: bảng tổng mọi job, vai trò như sheet Job Register ----------
@@ -6131,7 +6479,7 @@ function ModalHost({D, me}){
   if(m.type === 'intake') return html`<${IntakeForm} key=${m.id || 'new'} D=${D} id=${m.id} me=${me}/>`;
   if(m.type === 'identity') return html`<${IdentityModal} D=${D} me=${me}/>`;
   if(m.type === 'account') return html`<${AccountForm} key=${m.aid || 'new'} D=${D} aid=${m.aid}/>`;
-  if(m.type === 'kh-lead') return html`<${KhLeadForm} key=${m.id || 'new'} D=${D} id=${m.id} pre=${m.pre}/>`;
+  if(m.type === 'kh-lead') return html`<${KhLeadForm} key=${m.id || 'new'} D=${D} id=${m.id} pre=${m.pre} move=${m.move}/>`;
   if(m.type === 'kh-hd') return html`<${KhContractForm} key=${m.id || 'new'} D=${D} id=${m.id} pre=${m.pre} fresh=${m.fresh}/>`;
   if(m.type === 'kh-c') return html`<${KhClientForm} key=${m.id || 'new'} D=${D} id=${m.id}/>`;
   if(m.type === 'review') return html`<${ReviewPlayer} key=${m.pid+'/'+m.sid} D=${D} pid=${m.pid} sid=${m.sid} me=${me}/>`;
