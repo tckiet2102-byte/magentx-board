@@ -1,5 +1,6 @@
 <title>MagentX Production Board</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#242526" media="(prefers-color-scheme: dark)">
@@ -1253,7 +1254,12 @@ html.kb-dragging .kb-card:not(.drag):hover{transform:none}
 .kb-t{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .kb-s{font-size:13px;line-height:1.4;color:var(--ink-2);overflow-wrap:anywhere}
 .kb-need{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4}
-.kb-tel{align-self:flex-start;font-size:14px;font-weight:600;color:var(--action);white-space:nowrap}
+/* số điện thoại: bấm là copy số (Hào 16/12: không mở FaceTime / gọi) */
+.kh-tel{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--action);font:inherit;font-weight:600;white-space:nowrap;cursor:copy}
+.kh-tel svg{opacity:.55;flex:none}
+.kh-tel:hover{text-decoration:underline}
+.kh-tel:hover svg{opacity:1}
+.kb-tel{align-self:flex-start;font-size:14px}
 .kb-amt{font-size:16px;font-weight:700}
 .kb-amt .meta{font-size:13.5px;font-weight:400}
 .kb-flag{display:flex;flex-direction:column;gap:7px;padding:9px 10px;border-radius:10px;background:var(--bad-soft);font-size:13.5px;line-height:1.4;cursor:default}
@@ -5818,6 +5824,10 @@ function khImgGet(id){
   S.db.doc('config/khimg-'+id).get().then(d => { m[id] = (d.exists && (d.data() || {}).d) || 'x'; }, () => { delete m[id]; }).then(emit);
 }
 function khView(list, i){ S.khView = {list, i: i || 0}; emit(); }
+function KhTel({n, cls}){
+  return html`<button type="button" class=${'kh-tel'+(cls ? ' '+cls : '')} title="Bấm để copy số" aria-label=${'Copy số '+n}
+    onClick=${e => { e.stopPropagation(); copyText(n); }} onKeyDown=${e => e.stopPropagation()}>${n}<${Ic} n="copy" s=${13}/></button>`;
+}
 function KhThumbs({L, max}){
   const ids = L.imgs.map(i => i.id).join(',');
   useEffect(() => { if(ids) khThGet(L); }, [ids]);
@@ -6035,7 +6045,7 @@ function KhLeadForm({D, id, pre, move}){
         ${strip}
         ${state}
         ${who || L.phone || L.need || L.note ? html`<div class="kh-who">
-          ${who || L.phone ? html`<p>${who}${who && L.phone ? ', ' : ''}${L.phone ? html`<a href=${'tel:'+L.phone.replace(/[^\d+]/g, '')}>${L.phone}</a>` : null}</p>` : null}
+          ${who || L.phone ? html`<p>${who}${who && L.phone ? ', ' : ''}${L.phone ? html`<${KhTel} n=${L.phone}/>` : null}</p>` : null}
           ${L.need ? html`<p class="meta">${L.need}</p>` : null}
           ${L.note ? html`<p class="meta">${L.note}</p>` : null}
         </div>` : null}
@@ -6169,7 +6179,7 @@ function KhClientForm({D, id}){
     <form class="kh-form" onSubmit=${e => { e.preventDefault(); save(); }}>
       ${c ? html`
         ${who || c.phone || c.note ? html`<div class="kh-who">
-          ${who || c.phone ? html`<p>${who}${who && c.phone ? ', ' : ''}${c.phone ? html`<a href=${'tel:'+c.phone.replace(/[^\d+]/g, '')}>${c.phone}</a>` : null}</p>` : null}
+          ${who || c.phone ? html`<p>${who}${who && c.phone ? ', ' : ''}${c.phone ? html`<${KhTel} n=${c.phone}/>` : null}</p>` : null}
           ${c.note ? html`<p class="meta">${c.note}</p>` : null}
         </div>` : null}
         ${val ? html`<${KhMoney} big got=${sum(live.map(h => h.got))} value=${val} late=${sum(live.map(h => h.lateAmt))}/>` : null}
@@ -6277,7 +6287,7 @@ function KhCard({D, K, L, edit, dragging, ctl}){
   const go = () => openModal({type: 'kh-lead', id: L.id}), stop = e => e.stopPropagation();
   const hd = L.hid && K.hs.find(h => h.id === L.hid);
   const sub = [L.company && L.name ? L.name : '', L.col === 'in' ? L.src : ''].filter(Boolean).join(', ');
-  const tel = L.phone ? html`<a class="kb-tel" href=${'tel:'+L.phone.replace(/[^\d+]/g, '')} draggable=${false} onClick=${stop}>${L.phone}</a>` : null;
+  const tel = L.phone ? html`<${KhTel} n=${L.phone} cls="kb-tel"/>` : null;
   const pend = e => { e.preventDefault(); e.stopPropagation(); khPend(D, L, why).then(ok => { if(ok) setWhy(''); }); };
   const body = L.col === 'in' ? html`
       ${L.need ? html`<span class="kb-need">${L.need}</span>` : null}
