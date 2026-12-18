@@ -647,6 +647,12 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .cmt-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:13.5px;color:var(--ink-2)}
 .cmt-h b{color:var(--ink);font-size:14.5px}
 .cmt p{margin-top:3px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt-act{display:inline-flex;gap:2px;margin-left:auto}
+.cmt-act .btn{color:var(--ink-3);gap:4px}
+.cmt-act .btn:hover{color:var(--ink)}
+.cmt-act .cmt-del:hover{color:var(--bad)}
+.cmt-ed{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.cmt-ed textarea{width:100%;resize:vertical}
 .composer{display:flex;flex-direction:column;gap:10px}
 .composer textarea.inp[rows="1"]{height:44px;resize:none;overflow:hidden}
 .editor{display:flex;flex-direction:column;gap:16px;padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--rule)}
@@ -4109,6 +4115,7 @@ function StepBody({p, st, D, me}){
   const [editing, setEditing] = useState(false);
   const [all, setAll] = useState(false);
   const [showOld, setShowOld] = useState(null);
+  const [cmEd, setCmEd] = useState(null);
   const patch = o => W.project(p.id, {steps: {[st.id]: o}});
   const myReview = !!(me && st.qcBy.indexOf(me) >= 0);
   const nextV = vTag(st.ver + 1), curV = vTag(st.ver);
@@ -4166,7 +4173,25 @@ function StepBody({p, st, D, me}){
   const cmItem = c => {
     const cv = +c.ver || 0, old = isOldCm(c), fx = c.kind === 'fix';
     const tag = !fx ? null : old ? html`<span class="st todo sm">Yêu cầu sửa, đã nộp ${vTag(cv + 1)}</span>` : fixLive ? html`<span class="st fix sm">Yêu cầu sửa</span>` : html`<span class="st done sm">Yêu cầu sửa, đã xử lý</span>`;
-    return html`<div key=${c.cid} class=${'cmt'+(fx && !old && fixLive ? ' fix' : '')+(old ? ' old' : '')}><div class="cmt-h"><b>${nameOf(D, c.by)}</b><span>${fT(c.at)}</span>${tag}</div><p>${c.text}</p></div>`;
+    const mine = w && !!me && (c.by === me || me === 'hao'), ed = cmEd && cmEd.cid === c.cid;
+    return html`<div key=${c.cid} class=${'cmt'+(fx && !old && fixLive ? ' fix' : '')+(old ? ' old' : '')}><div class="cmt-h"><b>${nameOf(D, c.by)}</b><span>${fT(c.at)}${c.edAt ? ', đã sửa' : ''}</span>${tag}
+        ${mine && !ed ? html`<span class="cmt-act"><button type="button" class="btn xs bare" aria-label=${'Sửa góp ý của '+nameOf(D, c.by)} onClick=${() => setCmEd({cid: c.cid, text: c.text})}><${Ic} n="edit" s=${14}/>Sửa</button><button type="button" class="btn xs bare cmt-del" aria-label=${'Xóa góp ý của '+nameOf(D, c.by)} onClick=${() => cmDel(c)}><${Ic} n="trash" s=${14}/>Xóa</button></span>` : null}</div>
+      ${ed ? html`<div class="cmt-ed"><textarea class="inp" rows="3" aria-label="Sửa góp ý" value=${cmEd.text} onInput=${e => setCmEd({cid: c.cid, text: e.target.value})} onKeyDown=${e => { if(e.key === 'Escape'){ e.stopPropagation(); setCmEd(null); } else if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)) cmSave(c); }}></textarea>
+          <div class="acts"><button type="button" class="btn sm primary" disabled=${!cmEd.text.trim()} onClick=${() => cmSave(c)}><${Ic} n="check" s=${16}/>Lưu</button><button type="button" class="btn sm" onClick=${() => setCmEd(null)}>Hủy</button></div></div>`
+        : html`<p>${c.text}</p>`}</div>`;
+  };
+  /* sửa, xóa góp ý: người viết và Hào. Xóa yêu cầu sửa của bản đang duyệt là rút lại yêu cầu (bước quay lại chờ duyệt). */
+  const cmSave = c => {
+    const text = (cmEd && cmEd.text || '').trim(); if(!text) return;
+    if(text !== c.text) patch({cm: {[c.cid]: {text, edAt: Date.now(), edBy: me || null}}});
+    setCmEd(null);
+  };
+  const cmDel = c => {
+    const live = c.kind === 'fix' && fixLive && (+c.ver || 0) === st.ver && st.fix && st.fix.by === c.by;
+    if(!window.confirm(live ? 'Xóa yêu cầu sửa này? Bước quay lại chờ duyệt.' : 'Xóa góp ý này? Không lấy lại được.')) return;
+    const o = {cm: {[c.cid]: null}};
+    if(live){ o.fix = null; if(st.qc && st.qc[c.by] && !st.qc[c.by].ok) o.qc = {[c.by]: null}; }
+    patch(o); if(cmEd && cmEd.cid === c.cid) setCmEd(null); toast(live ? 'Đã rút lại yêu cầu sửa' : 'Đã xóa góp ý');
   };
   const active = compose || !!note.trim();
   const vurl = videoLinkOf(st);
