@@ -732,9 +732,11 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .stat b{font:800 28px/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{font-size:13.5px;color:var(--ink-2)}
 .stat.bad b{color:var(--bad)}
-.resbar{position:relative;display:flex;gap:2px;height:8px;width:clamp(96px,11vw,176px);margin:9px 0 2px auto}
-.resbar i{display:block;height:100%;min-width:4px;border-radius:4px;cursor:pointer;outline-offset:3px}
+.resbar{position:relative;display:flex;gap:2px;height:10px;width:100%}
+.resbar i{position:relative;display:block;height:100%;min-width:4px;border-radius:5px;cursor:pointer;outline-offset:3px;overflow:hidden}
+.resbar i::after{content:'';position:absolute;top:0;bottom:0;left:var(--u,100%);right:0;background:var(--surface);opacity:.62;pointer-events:none}
 .resbar i.rs-free{background:var(--tint);min-width:0;cursor:default}
+.resbar i.rs-free::after,.resbar i.rs-u::after{display:none}
 .resbar i.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
 .rs1{background:var(--s1)} .rs2{background:var(--s2)} .rs3{background:var(--s3)} .rs4{background:var(--s4)} .rs5{background:var(--s5)} .rs6{background:var(--s6)} .rs7{background:var(--s7)} .rs8{background:var(--s8)}
 .rs-o{background:var(--ink-3)}
@@ -743,7 +745,46 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .rs-tip b{display:block;font-size:13.5px}
 .rs-tip .code{opacity:.75;font-size:12px}
 .rs-key{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
-.rs-key i{display:inline-block;width:18px;height:8px;border-radius:4px;vertical-align:middle}
+.rs-key i{position:relative;display:inline-block;width:18px;height:8px;border-radius:4px;vertical-align:middle;overflow:hidden}
+.rs-key i.rs-free{background:var(--tint)}
+.rs-key i.rs-pend::after{content:'';position:absolute;inset:0;background:var(--surface);opacity:.62}
+/* account: thanh credit + phương trình (máy tính: 5 cột ngang; điện thoại: mỗi số một dòng, nhãn trái số phải) */
+.acc{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:14px 32px;padding:18px 22px 20px;border-top:1px solid var(--rule)}
+.acc-id{min-width:0}
+.acc-per{margin-top:6px}
+.acc-id .cell-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.acc-cr{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:6px}
+.acc-eq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 18px}
+.eq{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:6px;align-content:start;min-width:0}
+.eq > *{grid-column:2}
+.eq > .eq-op{grid-column:1;grid-row:1;align-self:baseline;font-size:20px;line-height:1.2;color:var(--ink-3);font-weight:500;text-align:center}
+.eq-n{grid-row:1;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq-n .inp{width:100%;max-width:150px}
+.eq-ap{font-size:13px;font-weight:600;color:var(--ink-2);margin-right:4px;letter-spacing:0}
+.eq-l{font-size:13px;font-weight:600;color:var(--ink-2);margin-top:2px}
+.eq .meta{font-size:12.5px}
+.eq .meta.bad{color:var(--bad);font-weight:600}
+.eq .cell-actions{margin-top:8px}
+.eq.fin .eq-n{color:var(--action)}
+.eq.fin.bad .eq-n{color:var(--bad)}
+.acc-pool{grid-column:1 / -1;margin:0 -22px -20px;padding:14px 22px;background:var(--subtle);border-top:1px solid var(--rule)}
+@media (max-width:1100px){.acc{grid-template-columns:minmax(0,1fr);gap:12px}.acc-id{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.acc-id .acc-mail,.acc-id .acc-per{margin-top:0}.acc-id .cell-actions{margin:0 0 0 auto}}
+@media (max-width:640px){
+  .acc{padding:16px}
+  .acc-id{display:block}
+  .acc-id .acc-mail,.acc-id .acc-per{margin-top:6px}
+  .acc-id .cell-actions{margin-top:10px}
+  .acc-eq{grid-template-columns:minmax(0,1fr);gap:0}
+  .eq{grid-template-columns:16px minmax(0,1fr) auto;column-gap:8px;padding:9px 0;border-top:1px dashed var(--rule)}
+  .eq:first-child{border-top:0;padding-top:2px}
+  .eq > *{grid-column:2 / 4}
+  .eq > .eq-op{grid-column:1;font-size:17px}
+  .eq > .eq-l{grid-column:2;grid-row:1;align-self:baseline;font-size:15px;margin:0;color:var(--ink)}
+  .eq > .eq-n{grid-column:3;grid-row:1;font-size:18px;text-align:right;align-self:baseline}
+  .eq.fin{border-top:1px solid var(--rule)}
+  .eq.fin > .eq-l{font-weight:700}
+  .acc-pool{margin:0 -16px -16px;padding:14px 16px}
+}
 .cap-tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
 .acc-mail{display:flex;align-items:center;gap:6px;margin-top:4px}
 .acc-mail .code{min-width:0;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink-2)}
@@ -2600,12 +2641,19 @@ function accMetrics(a, bookings, t, cfg){
   const usedSince = balOk ? Math.max(0, used - Math.max(spentAtCheck, usedAtCheck)) : 0;
   const unlogged = balOk ? Math.max(0, spentAtCheck - used) : 0;
   const balNow = balOk ? (+a.balance) - usedSince : null;
-  /* Còn book = số còn lại ước tính − phần các booking đang mở còn giữ (giữ chỗ − đã log) */
-  const bookable = balOk ? balNow - (reserved - used) : cap - reserved;
-  /* phần chiếm cap ngoài các booking (Dùng chưa log, âm khi log thừa): dùng cho kiểm tra vượt cap và gợi ý account */
+  /* Phương trình hiện ở trang Credit (Hào 18/12/2026: số dư nhập là số còn thật trên Higgsfield, phần đã mất là job đã xài):
+     Credit kỳ này − Đã dùng = Còn trên Higgsfield; Còn trên Higgsfield − Booking chưa gen = Còn book được.
+     Credit đã trừ trên Higgsfield mà job chưa ghi (Dùng chưa log) được coi là các booking đang mở đã dùng, nên giảm phần booking còn giữ;
+     chỉ phần vượt mọi booking mới là dùng ngoài booking. Chưa check số dư kỳ này thì Đã dùng là credit job đã ghi. */
+  const left = balOk ? balNow : cap - used;
+  const spent = cap - left;
+  const hold = Math.max(0, reserved - used - unlogged);
+  const bookable = left - hold;
+  /* phần đã dùng ngoài mọi booking (0 khi booking còn đủ chỗ cho phần dùng chưa log): dùng cho kiểm tra vượt cap và gợi ý account */
   const extra = cap - reserved - bookable;
+  const outside = Math.max(0, spent - (reserved - hold));
   const state = a.active === false ? 'off' : bookable <= 0 ? 'lock' : bookable < cfg.nearFull ? 'near' : 'open';
-  return {rd, per, reserved, parts, used, usedAtCheck, spentAtCheck, usedSince, balNow, topup, base, cap, balOk, unlogged, extra, bookable, state, daysLeft: diffDays(t, per.end)};
+  return {rd, per, reserved, parts, used, usedAtCheck, spentAtCheck, usedSince, balNow, left, spent, hold, outside, topup, base, cap, balOk, unlogged, extra, bookable, state, daysLeft: diffDays(t, per.end)};
 }
 function bookingCheck(b, ctx){
   const a = ctx.amap[b.acc];
@@ -2931,8 +2979,8 @@ function usageRows(D){
   return rows;
 }
 function accountsRows(D){
-  const rows = [['Mã account','Email','Dành cho','Đang dùng','Kỳ từ','Kỳ đến','Credit/kỳ','Top-up','Cap','Giữ chỗ','Đã dùng (đã log)','Dùng chưa log','Còn book được','Số dư trên Higgsfield','Ngày check số dư','Log sau lần check','Số dư ước tính','Ghi chú']];
-  D.accounts.forEach(a => { const m = a.m; rows.push([a.code || a.id, a.email || '', a.scope === 'ext' ? 'Chỉ job khách' : 'Mọi job', a.active === false ? 'Ngoài pool' : 'Có', fDY(m.per.start), fDY(m.per.end), +a.perPeriod || 0, m.topup, m.cap, m.reserved, m.used, m.balOk ? m.unlogged : '', m.bookable, a.balance === null || a.balance === undefined || a.balance === '' ? '' : +a.balance, fDY(a.balanceAt), m.balOk ? m.usedSince : '', m.balOk ? m.balNow : '', a.note || '']); });
+  const rows = [['Mã account','Email','Dành cho','Đang dùng','Kỳ từ','Kỳ đến','Credit/kỳ','Top-up','Credit kỳ này','Đã dùng','Job đã ghi','Job chưa ghi','Còn trên Higgsfield','Giữ chỗ','Booking chưa gen','Còn book được','Số dư nhập','Ngày check số dư','Job ghi thêm sau lần check','Ghi chú']];
+  D.accounts.forEach(a => { const m = a.m; rows.push([a.code || a.id, a.email || '', a.scope === 'ext' ? 'Chỉ job khách' : 'Mọi job', a.active === false ? 'Ngoài pool' : 'Có', fDY(m.per.start), fDY(m.per.end), +a.perPeriod || 0, m.topup, m.cap, m.spent, m.used, m.balOk ? m.unlogged : '', m.left, m.reserved, m.hold, m.bookable, a.balance === null || a.balance === undefined || a.balance === '' ? '' : +a.balance, fDY(a.balanceAt), m.balOk ? m.usedSince : '', a.note || '']); });
   return rows;
 }
 let XLSX_P = null;
@@ -4345,35 +4393,42 @@ function QCView({D, me}){
 }
 
 /* ---------- Higgsfield view ---------- */
-/* Thanh giữ chỗ: mỗi dự án một màu (tối đa 8, còn lại gộp "job khác"), phần sọc là credit dùng chưa log, phần nền là còn trống tới cap.
+/* Thanh credit của account, dài bằng Credit kỳ này: mỗi dự án đang giữ chỗ một màu (tối đa 8, còn lại gộp "job khác"),
+   phần đậm là đã dùng, phần nhạt là booking chưa gen; sọc là đã dùng ngoài mọi booking; nền xám là còn book được.
+   Đã dùng của dự án = credit job đã ghi + phần đã trừ trên Higgsfield mà job chưa ghi, chia cho các booking theo thứ tự book (giống accMetrics).
    Rê chuột (hoặc chạm, hoặc Tab tới) một đoạn để xem tên dự án; bấm để mở dự án. */
+function resSegs(m){
+  let un = m.balOk ? Math.min(m.unlogged, Math.max(0, m.reserved - m.used)) : 0;
+  const one = (g, extra) => { const used = g.used || 0; const add = Math.min(un, Math.max(0, g.n - used)); un -= add; return Object.assign({}, g, extra, {logged: used, add, done: Math.min(g.n, used + add)}); };
+  const segs = m.parts.slice(0, 8).map((g, i) => one(g, {k: g.pid, cls: 'rs'+(i+1)}));
+  if(m.parts.length > 8){ const rest = m.parts.slice(8); segs.push(one({n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), name: rest.length+' job khác', many: rest}, {k: 'other', cls: 'rs-o'})); }
+  if(m.outside > 0) segs.push({k: 'out', cls: 'rs-u', name: 'Dùng ngoài booking', n: m.outside, done: m.outside, out: true});
+  return segs;
+}
 function ResBar({m}){
   const [tip, setTip] = useState(null);
   const touch = useRef(false);
   useEffect(() => { if(!tip) return; const off = () => setTip(null); window.addEventListener('scroll', off, true); window.addEventListener('resize', off); return () => { window.removeEventListener('scroll', off, true); window.removeEventListener('resize', off); }; }, [tip]);
-  const segs = m.parts.slice(0, 8).map((g, i) => Object.assign({k: g.pid, cls: 'rs'+(i+1)}, g));
-  if(m.parts.length > 8){ const rest = m.parts.slice(8); segs.push({k: 'other', cls: 'rs-o', name: rest.length+' job khác', n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), many: rest}); }
-  if(m.balOk && m.unlogged > 0) segs.push({k: 'unl', cls: 'rs-u', name: 'Dùng chưa log', n: m.unlogged, unl: true});
-  const taken = sum(segs.map(x => x.n)), free = Math.max(0, m.cap - taken), total = Math.max(m.cap, taken) || 1;
-  const pct = n => m.cap > 0 ? Math.round(n / m.cap * 100) : 0;
+  const segs = resSegs(m);
+  const taken = sum(segs.map(x => x.n)), free = Math.max(0, m.bookable), total = Math.max(m.cap, taken + free) || 1;
   const show = (x, el) => { const r = el.getBoundingClientRect(); setTip({x, left: Math.min(window.innerWidth - 150, Math.max(150, r.left + r.width / 2)), top: r.top}); };
-  const label = x => x.unl ? x.name+' '+fN(x.n)+' credit' : x.name+', giữ '+fN(x.n)+' credit'+(x.used ? ', đã log '+fN(x.used) : '');
+  const label = x => x.out ? x.name+' '+fN(x.n)+' credit' : x.name+', giữ '+fN(x.n)+' credit, đã dùng '+fN(x.done)+(x.n > x.done ? ', chưa gen '+fN(x.n - x.done) : '');
   const go = (x, e) => {
     const tapFirst = touch.current || (window.matchMedia && window.matchMedia('(hover: none)').matches);
     if(tapFirst && !(tip && tip.x.k === x.k)){ touch.current = false; show(x, e.currentTarget); return; }
     touch.current = false;
-    if(!x.unl && !x.many) openJob(x.pid);
+    if(!x.out && !x.many) openJob(x.pid);
   };
-  if(!segs.length) return html`<div class="resbar" role="img" aria-label=${'Chưa giữ chỗ, còn trống '+fN(m.cap)+' credit'}><i class="rs-free" style="flex-grow:1"></i></div>`;
-  return html`<div class="resbar" role="group" aria-label=${'Giữ chỗ theo dự án, cap '+fN(m.cap)}>
-    ${segs.map(x => html`<i key=${x.k} class=${x.cls+(tip && tip.x.k === x.k ? ' on' : '')} style=${'flex-grow:'+x.n} tabindex="0" role=${x.unl || x.many ? 'img' : 'link'} aria-label=${label(x)}
+  if(!segs.length) return html`<div class="resbar" role="img" aria-label=${'Chưa có booking, còn book được '+fN(m.bookable)+' credit'}><i class="rs-free" style="flex-grow:1"></i></div>`;
+  return html`<div class="resbar" role="group" aria-label=${'Credit theo dự án, tổng '+fN(m.cap)}>
+    ${segs.map(x => html`<i key=${x.k} class=${x.cls+(tip && tip.x.k === x.k ? ' on' : '')} style=${'flex-grow:'+x.n+';--u:'+(x.n > 0 ? Math.round(x.done / x.n * 1000) / 10 : 100)+'%'} tabindex="0" role=${x.out || x.many ? 'img' : 'link'} aria-label=${label(x)}
       onPointerDown=${e => { touch.current = e.pointerType === 'touch'; }} onPointerEnter=${e => { if(e.pointerType !== 'touch') show(x, e.currentTarget); }} onPointerLeave=${e => { if(e.pointerType !== 'touch') setTip(null); }}
-      onFocus=${e => { let kb = true; try { kb = e.currentTarget.matches(':focus-visible'); } catch(err){} if(kb) show(x, e.currentTarget); }} onBlur=${() => setTip(null)} onClick=${e => go(x, e)} onKeyDown=${e => { if(e.key === 'Enter' && !x.unl && !x.many) openJob(x.pid); if(e.key === 'Escape') setTip(null); }}></i>`)}
+      onFocus=${e => { let kb = true; try { kb = e.currentTarget.matches(':focus-visible'); } catch(err){} if(kb) show(x, e.currentTarget); }} onBlur=${() => setTip(null)} onClick=${e => go(x, e)} onKeyDown=${e => { if(e.key === 'Enter' && !x.out && !x.many) openJob(x.pid); if(e.key === 'Escape') setTip(null); }}></i>`)}
     ${free > 0 ? html`<i class="rs-free" style=${'flex-grow:'+free} aria-hidden="true"></i>` : null}
     ${taken > m.cap && m.cap > 0 ? html`<span class="cap-tick" style=${'left:calc('+(m.cap / total * 100)+'% - 1px)'} aria-hidden="true"></span>` : null}
-    ${tip ? html`<div class="rs-tip" role="tooltip" style=${'left:'+tip.left+'px;top:'+tip.top+'px'}>${tip.x.unl
-      ? html`<b>Dùng chưa log ${fN(tip.x.n)}</b><span>Đã trừ trên Higgsfield nhưng chưa ai log vào dự án.</span>`
-      : html`<b>${tip.x.name}</b>${tip.x.code ? html`<span class="code">${tip.x.code}</span><br/>` : null}<span>Giữ ${fN(tip.x.n)} credit, ${pct(tip.x.n)}% cap${tip.x.used ? ', đã log '+fN(tip.x.used) : ''}${tip.x.many ? '' : tip.x.open ? '' : ', booking đã đóng'}</span>`}</div>` : null}
+    ${tip ? html`<div class="rs-tip" role="tooltip" style=${'left:'+tip.left+'px;top:'+tip.top+'px'}>${tip.x.out
+      ? html`<b>Dùng ngoài booking ${fN(tip.x.n)}</b><span>Đã trừ trên Higgsfield, vượt quá mọi booking của account.</span>`
+      : html`<b>${tip.x.name}</b>${tip.x.code ? html`<span class="code">${tip.x.code}</span><br/>` : null}<span>Giữ ${fN(tip.x.n)} credit. Đã dùng ${fN(tip.x.done)}${tip.x.add ? ' (job ghi '+fN(tip.x.logged)+', tính thêm '+fN(tip.x.add)+' job chưa ghi)' : ''}.${tip.x.n > tip.x.done ? ' Chưa gen '+fN(tip.x.n - tip.x.done)+'.' : ''}${tip.x.many || tip.x.open ? '' : ' Booking đã đóng.'}</span>`}</div>` : null}
   </div>`;
 }
 /* Loại account khỏi pool (dùng riêng, không log trên bảng): bắt buộc ghi lý do */
@@ -4386,26 +4441,48 @@ function PoolOut({a, D, onClose}){
     <b>Loại ${a.code || a.id} khỏi pool?</b>
     <label class="field"><span class="lab">Lý do</span><input class="inp sm" value=${why} placeholder="VD: dùng riêng cho dự án X, không log trên bảng" onInput=${e => setWhy(e.target.value)} autoFocus/></label>
     <ul class="fin-notes">
-      <li>Account không nhận booking mới và không tính vào Còn book, Giữ chỗ, Dùng chưa log. Đưa lại vào pool được bất cứ lúc nào.</li>
+      <li>Account không nhận booking mới và không tính vào các số credit của bảng. Đưa lại vào pool được bất cứ lúc nào.</li>
       ${open.length ? html`<li class="warn">Còn ${open.length} lần book đang mở trên account này (${jobs.join(', ')}). Các lần book này sẽ báo "Account đã loại khỏi pool": đổi sang account khác hoặc báo gen xong.</li>` : null}
     </ul>
     <div class="acts"><button type="submit" class="btn sm danger" disabled=${!why.trim()}>Loại khỏi pool</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
   </form>`;
 }
+function Eq({op, n, l, cls, children}){ return html`<div class=${'eq'+(cls ? ' '+cls : '')}><span class="eq-op" aria-hidden="true">${op || ''}</span><b class="eq-n num">${n}</b><span class="eq-l">${l}</span>${children}</div>`; }
+/* Một account: thanh credit và phương trình Credit kỳ này − Đã dùng = Còn trên Higgsfield − Booking chưa gen = Còn book được */
 function AccRow({a, D}){
   const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const w = canCredit();
   const stx = {open:['done','Mở'], near:['review','Sắp đầy'], lock:['fix','Khóa'], off:['todo','Ngoài pool']}[m.state];
   const saveBal = v => { setEdit(false); if(v === ''){ if(a.balance !== null && a.balance !== undefined) W.account(a.id, {balance: null, balanceAt: null, balanceTs: null}); return; } const n = toInt(v); if(n === null){ toast('Cần nhập số.', 'warn'); return; } W.account(a.id, {balance: n, balanceAt: today(), balanceTs: Date.now(), balanceBy: meId() || null}); toast('Đã cập nhật số dư '+(a.code || a.id)+': '+fN(n)+' credit'); };
-  return html`<tr>
-    <td><div class="acts" style="gap:6px 12px"><b class="code" style="font-size:16px">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span></div><div class="acc-mail"><span class="code" title=${a.email || null}>${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => setOut(!out)}>Loại khỏi pool</button></div>` : null}</td>
-    <td class="nw">${fD(m.per.start)} – ${fD(m.per.end)}<div class="meta">reset ngày ${m.rd}, còn ${m.daysLeft} ngày</div></td>
-    <td class="n">${fN(m.cap)}${m.topup ? html`<div class="meta">có top-up ${fN(m.topup)}</div>` : null}</td>
-    <td class="n">${fN(m.reserved)}<${ResBar} m=${m}/></td>
-    <td class=${'n'+(m.unlogged > D.cfg.unloggedWarn ? ' bad' : '')}>${m.balOk ? fN(m.unlogged) : '—'}</td>
-    <td class=${'n strong'+(m.bookable <= 0 ? ' bad' : '')}>${fN(m.bookable)}</td>
-    <td>${edit ? html`<${InlineEdit} value=${a.balance === null || a.balance === undefined ? '' : String(a.balance)} placeholder="Số còn lại trên Higgsfield" onDone=${saveBal}/>`
-      : html`<div>${a.balance === null || a.balance === undefined || a.balance === '' ? html`<span class="faint">Chưa nhập</span>` : html`<b class="num">${fN(a.balance)}</b>`}</div>${a.balanceAt ? html`<div class="meta">check ${fD(a.balanceAt)}${a.balanceBy && S.staff[a.balanceBy] ? ', '+S.staff[a.balanceBy].name : ''}${m.balOk ? '' : ', kỳ cũ'}</div>` : null}${m.balOk && m.usedSince ? html`<div class="bal-now"><span>Còn khoảng <b class="num">${fN(m.balNow)}</b></span><span class="meta">đã trừ ${fN(m.usedSince)} credit job dùng thêm sau lần check</span></div>` : null}${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => setEdit(true)}><${Ic} n="edit" s=${14}/>Điều chỉnh số dư</button></div>` : null}`}</td>
-  </tr>${out ? html`<tr class="pool-row"><td colspan="7"><${PoolOut} a=${a} D=${D} onClose=${() => setOut(false)}/></td></tr>` : null}`;
+  const hasBal = !(a.balance === null || a.balance === undefined || a.balance === '');
+  const who = a.balanceBy && S.staff[a.balanceBy] ? ', '+S.staff[a.balanceBy].name : '';
+  const nJobs = m.parts.length;
+  return html`<div class="acc">
+    <div class="acc-id">
+      <div class="acts" style="gap:6px 12px"><b class="code" style="font-size:16px">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span></div>
+      <div class="acc-mail"><span class="code" title=${a.email || null}>${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>
+      <div class="meta acc-per">${fD(m.per.start)} – ${fD(m.per.end)}, reset ngày ${m.rd}, còn ${m.daysLeft} ngày</div>
+      ${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => setOut(!out)}>Loại khỏi pool</button></div>` : null}
+    </div>
+    <div class="acc-cr">
+      <${ResBar} m=${m}/>
+      <div class="acc-eq">
+        <${Eq} n=${fN(m.cap)} l="Credit kỳ này">${m.topup ? html`<span class="meta">có top-up ${fN(m.topup)}</span>` : null}<//>
+        <${Eq} op="−" n=${fN(m.spent)} l="Đã dùng">${m.balOk
+          ? html`<span class=${'meta'+(m.unlogged > D.cfg.unloggedWarn ? ' bad' : '')}>${m.unlogged > 0 ? 'job chưa ghi '+fN(m.unlogged) : 'job đã ghi đủ'}</span>${m.outside > 0 ? html`<span class="meta">ngoài booking ${fN(m.outside)}</span>` : null}`
+          : html`<span class="meta">job đã ghi, chưa check số dư</span>`}<//>
+        <div class="eq"><span class="eq-op" aria-hidden="true">=</span>
+          <div class=${'eq-n num'+(m.balOk ? '' : ' faint')}>${edit ? html`<${InlineEdit} value=${hasBal ? String(a.balance) : ''} placeholder="Số còn trên Higgsfield" onDone=${saveBal}/>`
+            : html`<span>${m.balOk && !m.usedSince ? '' : html`<span class="eq-ap">khoảng</span>`}${fN(m.left)}</span>`}</div>
+          <span class="eq-l">Còn trên Higgsfield</span>
+          <span class="meta">${m.balOk ? 'check '+fD(a.balanceAt)+who+(m.usedSince ? ': '+fN(a.balance)+', sau đó job ghi thêm '+fN(m.usedSince) : '') : a.balanceAt && hasBal ? 'check '+fD(a.balanceAt)+' (kỳ cũ), chưa check kỳ này' : 'chưa check kỳ này'}</span>
+          ${w && !edit ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => setEdit(true)}><${Ic} n="edit" s=${14}/>Điều chỉnh số dư</button></div>` : null}
+        </div>
+        <${Eq} op="−" n=${fN(m.hold)} l="Booking chưa gen"><span class="meta">${m.reserved > 0 ? 'giữ '+fN(m.reserved)+(nJobs ? ' cho '+nJobs+' job' : '')+(m.hold <= 0 ? ', đã dùng hết' : m.reserved > m.hold ? ', đã dùng '+fN(m.reserved - m.hold) : '') : 'chưa có booking'}</span><//>
+        <${Eq} op="=" n=${fN(m.bookable)} l="Còn book được" cls=${'fin'+(m.bookable <= 0 ? ' bad' : '')}/>
+      </div>
+    </div>
+    ${out ? html`<div class="acc-pool"><${PoolOut} a=${a} D=${D} onClose=${() => setOut(false)}/></div>` : null}
+  </div>`;
 }
 /* Account ngoài pool: chỉ hiện lý do, ai loại, lúc nào; không tính credit */
 function PoolOutList({list, D}){
@@ -4424,24 +4501,23 @@ function CreditView({D, me}){
   const lead = isLead(D, me);
   const [scope, setScope] = useState('cur');
   const acts = D.accounts.filter(a => a.active !== false);
-  const tot = {res: sum(acts.map(a => a.m.reserved)), book: sum(acts.map(a => Math.max(0, a.m.bookable))), lock: acts.filter(a => a.m.state === 'lock').length, near: acts.filter(a => a.m.state === 'near').length, open: acts.filter(a => a.m.state === 'open').length, unl: sum(acts.map(a => a.m.unlogged))};
+  const tot = {res: sum(acts.map(a => a.m.reserved)), hold: sum(acts.map(a => a.m.hold)), book: sum(acts.map(a => Math.max(0, a.m.bookable))), lock: acts.filter(a => a.m.state === 'lock').length, near: acts.filter(a => a.m.state === 'near').length, open: acts.filter(a => a.m.state === 'open').length, unl: sum(acts.map(a => a.m.unlogged))};
   const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.date >= a.m.per.start && b.date < a.m.per.end) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
   const pend = D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT');
   return html`
     <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${lead ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
     <div class="stats">
       <div class="stat"><b>${fN(tot.book)}</b><span>Còn book được</span></div>
-      <div class="stat"><b>${fN(tot.res)}</b><span>Đã giữ chỗ kỳ này</span></div>
-      <div class=${'stat'+(tot.unl > D.cfg.unloggedWarn ? ' bad' : '')}><b>${fN(tot.unl)}</b><span>Dùng chưa log</span></div>
+      <div class="stat"><b>${fN(tot.hold)}</b><span>Booking chưa gen</span></div>
+      <div class=${'stat'+(tot.unl > D.cfg.unloggedWarn ? ' bad' : '')}><b>${fN(tot.unl)}</b><span>Job chưa ghi credit</span></div>
       <div class="stat"><b>${tot.open} / ${acts.length}</b><span>Account còn chỗ</span></div>
     </div>
     ${pend.length ? html`<div class="banner warn">${pend.length} booking chờ Hào duyệt: ${pend.map((b, i) => html`<span key=${b.pid+b.bid}>${i ? ', ' : ''}<a href=${'#job-'+b.pid}>${b.p.name}</a></span>`)}</div>` : null}
     <section class="panel flush" aria-label="Account">
-      <div class="panel-h"><h2>Account</h2><span class="rs-key"><span><i class="rs1"></i><i class="rs2" style="margin-left:2px"></i><i class="rs3" style="margin-left:2px"></i> mỗi màu một dự án giữ chỗ, rê chuột để xem tên</span><span><i class="rs-u"></i> dùng chưa log</span></span>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
-      ${acts.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Account</th><th>Kỳ hiện tại</th><th class="n">Cap</th><th class="n">Giữ chỗ</th><th class="n">Dùng chưa log</th><th class="n">Còn book</th><th>Số dư trên Higgsfield<div class="meta" style="font-weight:500">Chỉ Hào điều chỉnh</div></th></tr></thead><tbody>${acts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</tbody></table></div>` : html`<p class="empty" style="margin:0 22px 22px">${D.accounts.length ? 'Mọi account đang ở ngoài pool.' : 'Chưa có account. Hào thêm bằng nút Thêm account.'}</p>`}
+      <div class="panel-h"><div class="ph-t"><h2>Account</h2><${Help} label="cách tính credit" text="Còn trên Higgsfield là số Hào check trên Higgsfield. Đã dùng = Credit kỳ này − số đó, gồm cả phần job chưa ghi (tính là các booking đang mở đã dùng). Booking chưa gen = giữ chỗ − phần đã dùng. Còn book được = Còn trên Higgsfield − Booking chưa gen."/></div><span class="rs-key"><span><i class="rs1"></i><i class="rs2" style="margin-left:2px"></i> mỗi màu một dự án</span><span><i class="rs1"></i> đã dùng</span><span><i class="rs1 rs-pend"></i> booking chưa gen</span><span><i class="rs-u"></i> dùng ngoài booking</span><span><i class="rs-free"></i> còn book được</span></span>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
+      ${acts.length ? html`<div class="accl">${acts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</div>` : html`<p class="empty" style="margin:0 22px 22px">${D.accounts.length ? 'Mọi account đang ở ngoài pool.' : 'Chưa có account. Hào thêm bằng nút Thêm account.'}</p>`}
       ${D.accounts.length > acts.length ? html`<${PoolOutList} list=${D.accounts.filter(a => a.active === false)} D=${D}/>` : null}
     </section>
-    <div class="legend"><span class="lg"><i class="sw" style="background:var(--d-doing)"></i>Đã dùng</span><span class="lg"><i class="sw doing"></i>Giữ chỗ chưa dùng</span><span class="lg"><i class="sw" style="background:var(--d-review)"></i>Dùng chưa log</span><span class="lg"><i class="sw done"></i>Còn book được</span><span class="lg">Vạch đen là Cap</span></div>
     <section class="panel flush" aria-label="Booking">
       <div class="panel-h"><h2>Booking</h2><div class="acts"><div class="seg" role="group" aria-label="Phạm vi"><button type="button" class=${scope === 'cur' ? 'on' : ''} aria-pressed=${scope === 'cur'} onClick=${() => setScope('cur')}>Kỳ hiện tại</button><button type="button" class=${scope === 'all' ? 'on' : ''} aria-pressed=${scope === 'all'} onClick=${() => setScope('all')}>Tất cả</button></div>${isHao() ? html`<button type="button" class="btn sm" onClick=${() => copyText(bookingsTSV(D))}><${Ic} n="copy" s=${16}/>Copy sang Sheets</button>` : null}<${XlsxBtn} D=${D} sm=${true}/></div></div>
       ${rows.length ? html`<div class="tbl-wrap"><table class="tbl bk"><thead><tr><th>Ngày book</th><th>Dự án</th><th>Người order</th><th>Account</th><th>Check</th><th class="n">Dự kiến</th><th class="n">Đã dùng</th><th class="n">Còn lại</th><th class="n">Giữ chỗ</th><th class="n">Lũy kế acc</th></tr></thead><tbody>
@@ -4454,7 +4530,7 @@ function CreditView({D, me}){
       <li>Chọn account theo gợi ý. Chỉ bắt đầu gen khi Check là OK, tức Hào đã duyệt.</li>
       <li>Người gen cập nhật số tổng Cinema Studio của job trong trang dự án; app tự tính phần tăng thêm.</li>
       <li>Còn lại âm là job đã vượt dự kiến: tăng credit dự kiến ngay và xem lại Check.</li>
-      <li>Hào check số còn lại của từng account trên Higgsfield và nhập ở bảng trên. Số này đã gồm mọi credit đã dùng, của job đã book lẫn phần chưa ai book. Phần đã trừ trên Higgsfield mà các job chưa ghi hiện ở Dùng chưa log. Job cập nhật credit sau lần check thì trước hết tính vào phần đã trừ đó (Dùng chưa log giảm, số dư giữ nguyên); chỉ khi tổng job ghi vượt mức đã trừ lúc check mới trừ tiếp vào số dư (dòng Còn khoảng). Còn book = số còn lại trừ phần các booking đang mở còn giữ.</li>
+      <li>Hào check số còn lại của từng account trên Higgsfield và nhập ở Còn trên Higgsfield. Đã dùng = Credit kỳ này − số đó, tức mọi credit job đã gen. Phần đã dùng mà job chưa ghi được tính là các booking đang mở đã dùng, nên Booking chưa gen = giữ chỗ − đã dùng; vượt mọi booking thì là Dùng ngoài booking. Còn book được = Còn trên Higgsfield − Booking chưa gen. Job ghi credit sau lần check thì trước hết bù vào phần job chưa ghi; chỉ phần vượt mới trừ tiếp vào số còn lại.</li>
       <li>Credit log tính vào kỳ có ngày log, kể cả khi log trên booking của kỳ trước.</li>
       <li>Xong job: bấm Hoàn tất dự án (trang dự án hoặc khay Chờ hoàn tất ở trang Dự án), giữ chỗ về đúng số thực tế. Hủy job: credit đã ghi vẫn được tính.</li>
       <li>Account dùng riêng, không log trên bảng: bấm Loại khỏi pool và ghi lý do. Account đó không nhận booking và không tính vào các số trên.</li>
@@ -4591,7 +4667,7 @@ function SettingsView({D, me}){
         <div class="field"><span class="lab">Vòng sửa mặc định</span><${InlineNum} value=${c.revDefault} label="Vòng sửa mặc định" onSave=${v => W.config({revDefault: v || 0})}/></div>
         <div class="field"><span class="lab">Thu 50/30/20 khi HĐ từ (triệu)</span><${InlineNum} value=${c.payMin} label="Ngưỡng giá trị HĐ" onSave=${v => W.config({payMin: v || 0})}/></div>
         <div class="field"><span class="lab">Ngưỡng sắp đầy</span><${InlineNum} value=${c.nearFull} disabled=${!lead} label="Ngưỡng sắp đầy" onSave=${v => W.config({nearFull: v || 0})}/></div>
-        <div class="field"><span class="lab">Cảnh báo dùng chưa log</span><${InlineNum} value=${c.unloggedWarn} disabled=${!lead} label="Cảnh báo dùng chưa log" onSave=${v => W.config({unloggedWarn: v || 0})}/></div>
+        <div class="field"><span class="lab">Cảnh báo job chưa ghi credit</span><${InlineNum} value=${c.unloggedWarn} disabled=${!lead} label="Cảnh báo job chưa ghi credit" onSave=${v => W.config({unloggedWarn: v || 0})}/></div>
       </div>
       <p class="meta">Các ô tự lưu khi bấm ra ngoài hoặc nhấn Enter.</p>
     </section>
