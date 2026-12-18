@@ -748,6 +748,60 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .rs-key i{position:relative;display:inline-block;width:18px;height:8px;border-radius:4px;vertical-align:middle;overflow:hidden}
 .rs-key i.rs-free{background:var(--tint)}
 .rs-key i.rs-pend::after{content:'';position:absolute;inset:0;background:var(--surface);opacity:.62}
+/* brief dạng bảng ở bước 01 */
+.br{display:flex;flex-direction:column;gap:10px}
+.br-empty{flex-direction:row;align-items:center;gap:8px}
+.br-h{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.br-h h4{margin:0;font-size:14.5px;font-weight:700}
+.br-h .sp{flex:1}
+.br-t{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;background:var(--surface);overflow:hidden}
+.br-r{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr) minmax(200px,32%);border-top:1px solid var(--rule)}
+.br-r:first-child{border-top:0}
+.br-r > div{min-width:0;padding:12px 14px}
+.br-r > div + div{border-left:1px solid var(--rule)}
+.br-hd{background:var(--subtle)}
+.br-hd > span{padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.br-hd > span + span{border-left:1px solid var(--rule)}
+.br-k{font-weight:600;font-size:14.5px;line-height:1.4}
+.br-x{font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.br-a{display:flex;flex-direction:column;gap:8px}
+.br-a.over{background:var(--action-soft)}
+.br-links{display:flex;flex-direction:column;gap:6px}
+.br-link{display:flex;flex-direction:column;min-width:0}
+.br-link .flink{max-width:100%}
+.br-link small{margin-left:38px;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br-li{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.br-li .br-link{flex:1}
+.br-x-btn{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-top:2px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink-2);cursor:pointer}
+.br-x-btn:hover{background:var(--bad);color:#fff}
+.br-imgs{display:flex;flex-wrap:wrap;gap:8px}
+.br-imgs .kh-th{width:64px;height:64px}
+.br.editing .br-r > div{padding:10px}
+.br.editing .br-k{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.br.editing .br-k .inp{width:100%;font-weight:600}
+.br.editing .br-x textarea{width:100%;min-height:76px;resize:vertical;white-space:pre-wrap}
+.br.editing .kh-imgs{padding:8px;border-radius:10px}
+.br.editing .br-r{grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(200px,32%)}
+.br.editing .kh-img .kh-th,.br.editing .kh-img-add{width:64px;height:64px}
+.br.editing .kh-img-add{font-size:11.5px;white-space:nowrap}
+.br-add{display:flex;gap:6px;align-items:center}
+.br-add .inp{flex:1;min-width:0}
+.br-del{color:var(--ink-3);gap:4px}
+.br-del:hover{color:var(--bad)}
+.br-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.br-foot .sp{flex:1}
+@media (max-width:780px){
+  .br-r,.br.editing .br-r{grid-template-columns:minmax(0,1fr)}
+  .br-hd{display:none}
+  .br-r > div + div{border-left:0}
+  .br-r > div{padding:10px 14px 0}
+  .br-r{padding-bottom:12px}
+  .br-a.nil{display:none}
+  .br-x.nil:has(+ .br-a:not(.nil)){display:none}
+  .br.editing .br-k{flex-direction:row;align-items:center}
+  .br.editing .br-k .inp{flex:1}
+  .br-foot > .btn:first-child{flex:1 1 100%;justify-content:center}
+}
 /* account: thanh credit + phương trình (máy tính: 5 cột ngang; điện thoại: mỗi số một dòng, nhãn trái số phải) */
 .acc{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:12px 32px;padding:16px 22px;border-top:1px solid var(--rule)}
 .acc-id{min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -2168,6 +2222,7 @@ function logDescProject(pid, patch){
     }
     if(k === 'revs'){ Object.keys(v || {}).forEach(r => { const o = v[r], was = (raw.revs || {})[r]; if(o === null){ if(was) add('project', 'xóa một vòng sửa'); } else if(o && !was) add('project', 'ghi vòng sửa'+(o.to && STEP[o.to] ? ', quay về bước '+STEP[o.to].no : '')+(o.note ? ': '+logQ(o.note) : '')); }); return; }
     if(k === 'shares'){ Object.keys(v || {}).forEach(tok => logDescShare(v[tok], (raw.shares || {})[tok], add)); return; }
+    if(k === 'brief'){ if(v) add('project', (raw.brief && raw.brief.r && Object.keys(raw.brief.r).some(x => raw.brief.r[x])) ? 'sửa brief' : 'tạo brief'); return; }
     if(k === 'reg'){ if(v) add('project', v.how === 'auto' ? 'thêm job vào Job Register' : v.how === 'had' ? 'xác nhận job đã có trong Job Register' : 'đánh dấu đã nhập Job Register'); return; }
     if(logSame(v, raw[k])) return;
     if(k === 'status') add('project', v === 'done' ? 'hoàn tất dự án' : (raw.status === 'done' || raw.status === 'cancelled') && v === 'active' ? 'mở lại dự án' : 'đổi trạng thái thành '+(P_STATUS[v] || v));
@@ -3869,6 +3924,168 @@ function LinkInput({value, onInput, onEnter, label, placeholder}){
   useEffect(() => { if(ref.current) ref.current.focus(); }, []);
   return html`<input ref=${ref} class="inp sm" type="url" placeholder=${placeholder} value=${value} aria-label=${label} onInput=${e => onInput(e.target.value)} onKeyDown=${e => { if(e.key === 'Enter') onEnter(); if(e.key === 'Escape') onEnter('cancel'); }}/>`;
 }
+/* ---------- brief dạng bảng (bước 01) ---------- */
+/* Hào 18/12/2026: brief ở bước 01 thành bảng: mỗi dòng một mục, gõ nội dung, thêm link, tải ảnh xem nhanh trên trang.
+   Lưu ở projects.brief = {r: {<rid>: {o, t, x, l: {<lid>: {u, n, o}}, im: {<iid>: {at, by, w, h, o}}}}, at, by}.
+   Ảnh nén trên máy như ảnh lead (khImgMake), lưu ở doc riêng để doc dự án không phình:
+   ảnh lớn `config/brimg-<iid>` = {d, pid, w, h, at, by}, ảnh nhỏ `config/brth-<pid>` = {t: {<iid>: ảnh nhỏ}}; chỉ tải khi cần (brThGet, khImgGet). */
+const BR_ROWS = ['Sản phẩm giao', 'Mục tiêu, thông điệp', 'Phong cách, tham khảo', 'Thông số: thời lượng, tỉ lệ, kênh đăng'];
+const BR_IMG_ROW = 8, BR_IMG_ALL = 24;
+function brRows(p){
+  const r = (p.brief && p.brief.r) || {};
+  const lst = (m, f) => Object.keys(m || {}).filter(k => m[k] && f(m[k])).map(k => Object.assign({id: k}, m[k])).sort((a, b) => (+a.o || 0) - (+b.o || 0) || (+a.at || 0) - (+b.at || 0));
+  return Object.keys(r).filter(k => r[k]).map(k => ({id: k, o: +r[k].o || 0, t: r[k].t || '', x: r[k].x || '', links: lst(r[k].l, v => !!v.u), imgs: lst(r[k].im, () => true)})).sort((a, b) => a.o - b.o);
+}
+/* tên dễ đọc cho link không phải Google Drive: lấy tên file trong đường dẫn hoặc tham số (VD link SharePoint, OneDrive dài) */
+function linkLabel(u){
+  if(driveRef(u)) return '';
+  let x; try { x = new URL(u); } catch(e){ return ''; }
+  const dec = v => { try { return decodeURIComponent(v); } catch(e){ return v; } };
+  const segs = x.pathname.split('/').map(dec);
+  x.searchParams.forEach(v => String(v).split('/').forEach(z => segs.push(z)));
+  return segs.map(z => z.trim()).filter(z => /\.[a-z0-9]{2,5}$/i.test(z) && !/\.(aspx|php|html?|jsp|cgi)$/i.test(z)).pop() || '';
+}
+function brThGet(pid){
+  if(!S.db) return;
+  const c = (S.brTh = S.brTh || {})[pid] || (S.brTh[pid] = {t: {}, busy: false, at: 0});
+  if(c.busy){ c.again = true; return; }
+  c.busy = true; c.again = false;
+  S.db.doc('config/brth-'+pid).get().then(d => { Object.assign(c.t, (d.exists && (d.data() || {}).t) || {}); }, () => {}).then(() => { c.busy = false; c.at = Date.now(); emit(); if(c.again) brThGet(pid); });
+}
+function BrLink({l}){
+  let host = ''; try { host = new URL(l.u).hostname.replace(/^www\./, ''); } catch(e){}
+  const nm = l.n || linkLabel(l.u);
+  return html`<span class="br-link"><${FileLink} url=${l.u} name=${nm || undefined}/>${nm && host && !driveRef(l.u) ? html`<small>${host}</small>` : null}</span>`;
+}
+function BriefTable({p, D, me}){
+  const w = canW();
+  const saved = brRows(p);
+  const [ed, setEd] = useState(null);
+  const [nl, setNl] = useState({});
+  const [busy, setBusy] = useState(0);
+  const [dz, setDz] = useState('');
+  const lastRow = useRef('');
+  const imgIds = saved.map(r => r.imgs.map(i => i.id).join(',')).join(';');
+  useEffect(() => { if(imgIds.replace(/[;,]/g, '')) brThGet(p.id); }, [imgIds]);
+  const th = ((S.brTh || {})[p.id] || {}).t || {};
+  const thumbOf = i => i.t || th[i.id] || '';
+  const allImgs = rows => rows.reduce((n, r) => n + r.imgs.length, 0);
+  const view = (r, i) => khView(r.imgs.map(x => ({id: x.id, d: x.d, p: 'config/brimg-'+x.id})), i, 'Ảnh brief: '+(r.t || 'Brief'));
+  const start = () => {
+    if(saved.length){ setEd(saved.map(r => Object.assign({}, r, {links: r.links.slice(), imgs: r.imgs.slice()}))); setNl({}); return; }
+    const ib = p.intake && S.intake && S.intake[p.intake];
+    const rows = BR_ROWS.map(t => ({id: rid('r'), t, x: '', links: [], imgs: []}));
+    if(ib){
+      if(ib.deliv) rows[0].x = ib.deliv;
+      if(ib.brief) rows[1].x = ib.brief;
+      String(ib.links || '').split(/\s+/).filter(u => /^https?:\/\//i.test(u)).forEach(u => rows[2].links.push({id: rid('l'), u}));
+    }
+    setEd(rows); setNl({});
+  };
+  const upd = (id, f) => setEd(rs => rs.map(r => r.id === id ? Object.assign({}, r, f(r)) : r));
+  const addLink = id => {
+    const v = (nl[id] || '').trim(); if(!v) return;
+    const us = v.split(/\s+/).filter(Boolean);
+    if(us.some(u => !/^https?:\/\//i.test(u))){ toast('Link cần bắt đầu bằng http:// hoặc https://', 'warn'); return; }
+    upd(id, r => ({links: r.links.concat(us.map(u => ({id: rid('l'), u})))})); setNl(o => Object.assign({}, o, {[id]: ''}));
+  };
+  const addImgs = (id, list) => {
+    const fs = Array.prototype.slice.call(list || []).filter(x => /^image\//.test(x.type));
+    if(!fs.length || !ed) return;
+    const row = ed.find(r => r.id === id) || ed[ed.length - 1]; if(!row) return;
+    const room = Math.min(BR_IMG_ROW - row.imgs.length, BR_IMG_ALL - allImgs(ed));
+    if(room <= 0){ toast('Mỗi dòng tối đa '+BR_IMG_ROW+' ảnh, cả brief tối đa '+BR_IMG_ALL+' ảnh.', 'warn'); return; }
+    if(fs.length > room) toast('Chỉ thêm được '+room+' ảnh nữa.', 'warn');
+    setBusy(b => b + 1);
+    Promise.all(fs.slice(0, room).map(x => khImgMake(x).catch(() => null))).then(rs => {
+      const good = rs.filter(Boolean);
+      if(good.length < rs.length) toast('Có ảnh không đọc được, thử ảnh JPG hoặc PNG.', 'warn');
+      upd(row.id, r => ({imgs: r.imgs.concat(good)})); setBusy(b => b - 1);
+    });
+  };
+  const addRef = useRef(null); addRef.current = addImgs;
+  useEffect(() => {
+    if(!ed) return;
+    const pst = e => {
+      const fs = e.clipboardData && e.clipboardData.files;
+      if(!fs || !Array.prototype.some.call(fs, x => /^image\//.test(x.type))) return;
+      const el = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-brr]') : null;
+      e.preventDefault(); addRef.current(el ? el.getAttribute('data-brr') : lastRow.current, fs);
+    };
+    window.addEventListener('paste', pst);
+    return () => window.removeEventListener('paste', pst);
+  }, [!!ed]);
+  const save = () => {
+    if(busy) return;
+    const pend = Object.keys(nl).filter(k => (nl[k] || '').trim());
+    if(pend.length){ toast('Còn link đang gõ chưa thêm: bấm Thêm link hoặc xóa ô đó.', 'warn'); return; }
+    const now = Date.now(), patch = {}, ths = {}, keep = {};
+    const rows = ed.filter(r => r.t.trim() || r.x.trim() || r.links.length || r.imgs.length);
+    rows.forEach((r, i) => {
+      const old = saved.find(o => o.id === r.id);
+      const l = {}, im = {};
+      r.links.forEach((x, j) => { l[x.id] = {u: x.u, n: x.n || null, o: j}; });
+      if(old) old.links.forEach(x => { if(!l[x.id]) l[x.id] = null; });
+      r.imgs.forEach((x, j) => {
+        keep[x.id] = true;
+        if(x.d){ im[x.id] = {at: now, by: me || null, w: x.w, h: x.h, o: j}; ths[x.id] = x.t; S.khImg = S.khImg || {}; S.khImg[x.id] = x.d; wdoc('config/brimg-'+x.id, d => d.set({d: x.d, pid: p.id, w: x.w, h: x.h, at: now, by: me || null})); }
+        else im[x.id] = {o: j};
+      });
+      patch[r.id] = {o: i, t: r.t.trim(), x: r.x.trim(), l, im};
+    });
+    saved.forEach(o => { if(!rows.some(r => r.id === o.id)) patch[o.id] = null; o.imgs.forEach(x => { if(!keep[x.id]){ ths[x.id] = null; wdoc('config/brimg-'+x.id, d => d.delete()); if(patch[o.id]) patch[o.id].im[x.id] = null; } }); });
+    if(Object.keys(ths).length){ const c = (S.brTh = S.brTh || {})[p.id] || (S.brTh[p.id] = {t: {}, busy: false, at: 0}); Object.keys(ths).forEach(k => { if(ths[k]) c.t[k] = ths[k]; else delete c.t[k]; }); wdoc('config/brth-'+p.id, d => d.merge ? d.merge({t: ths}) : d.set({t: ths}, {merge: true})); }
+    W.project(p.id, {brief: {r: patch, at: now, by: me || null}});
+    setEd(null); setNl({}); toast(rows.length ? 'Đã lưu brief' : 'Đã xóa brief');
+  };
+  const meta = p.brief && p.brief.at ? html`<span class="meta">${nameOf(D, p.brief.by)} sửa ${rel(p.brief.at)}</span>` : null;
+  const help = html`<${Help} label="bảng brief" text="Mỗi dòng một mục của brief: gõ nội dung, dán link (Drive, SharePoint, Figma…), thêm ảnh tham khảo. Khi sửa: dán ảnh (Ctrl+V) vào dòng đang gõ, kéo thả hoặc bấm Thêm ảnh. Ảnh được nén cho nhẹ, bấm là xem lớn ngay trên trang. Đổi tên mục, thêm hay xóa dòng tùy job."/>`;
+
+  if(!ed){
+    if(!saved.length) return w ? html`<div class="br br-empty"><button type="button" class="btn sm" onClick=${start}><${Ic} n="plus" s=${16}/>Tạo bảng brief</button>${help}</div>` : null;
+    return html`<section class="br" aria-label="Brief">
+      <div class="br-h"><h4>Brief</h4>${help}${meta}<span class="sp"></span>${w ? html`<button type="button" class="btn xs" onClick=${start}><${Ic} n="edit" s=${14}/>Sửa brief</button>` : null}</div>
+      <div class="br-t" role="table" aria-label="Bảng brief">
+        <div class="br-r br-hd" role="row"><span role="columnheader">Mục</span><span role="columnheader">Nội dung</span><span role="columnheader">Link, ảnh</span></div>
+        ${saved.map(r => html`<div key=${r.id} class="br-r" role="row">
+          <div class="br-k" role="cell">${r.t || html`<span class="faint">Chưa đặt tên</span>`}</div>
+          <div class=${'br-x' + (r.x ? '' : ' nil')} role="cell">${r.x ? r.x : html`<span class="faint">—</span>`}</div>
+          <div class=${'br-a' + (!r.links.length && !r.imgs.length ? ' nil' : '')} role="cell">
+            ${r.links.length ? html`<div class="br-links">${r.links.map(l => html`<${BrLink} key=${l.id} l=${l}/>`)}</div>` : null}
+            ${r.imgs.length ? html`<div class="br-imgs">${r.imgs.map((x, i) => html`<button key=${x.id} type="button" class="kh-th" aria-label=${'Xem ảnh '+(i + 1)+' của '+(r.t || 'brief')} onClick=${() => view(r, i)}>${thumbOf(x) ? html`<img src=${thumbOf(x)} alt="" draggable=${false}/>` : null}</button>`)}</div>` : null}
+            ${!r.links.length && !r.imgs.length ? html`<span class="faint">—</span>` : null}
+          </div>
+        </div>`)}
+      </div>
+    </section>`;
+  }
+
+  return html`<section class="br editing" aria-label="Sửa brief">
+    <div class="br-h"><h4>Sửa brief</h4>${help}</div>
+    <div class="br-t">
+      <div class="br-r br-hd"><span>Mục</span><span>Nội dung</span><span>Link, ảnh</span></div>
+      ${ed.map((r, ri) => html`<div key=${r.id} class="br-r" data-brr=${r.id} onFocusIn=${() => { lastRow.current = r.id; }}>
+        <div class="br-k"><input class="inp sm" value=${r.t} placeholder="Tên mục" aria-label=${'Tên mục dòng '+(ri + 1)} onInput=${e => { const v = e.target.value; upd(r.id, () => ({t: v})); }}/>
+          <button type="button" class="btn xs bare br-del" aria-label=${'Xóa dòng '+(ri + 1)} onClick=${() => setEd(rs => rs.filter(x => x.id !== r.id))}><${Ic} n="trash" s=${14}/>Xóa dòng</button></div>
+        <div class="br-x"><textarea class="inp" rows=${Math.max(3, Math.min(14, r.x.split('\n').length + Math.floor(r.x.length / 80)))} value=${r.x} placeholder="Gõ nội dung" aria-label=${'Nội dung '+(r.t || 'dòng '+(ri + 1))} onInput=${e => { const v = e.target.value; upd(r.id, () => ({x: v})); }}></textarea></div>
+        <div class=${'br-a'+(dz === r.id ? ' over' : '')} onDragOver=${e => { e.preventDefault(); if(dz !== r.id) setDz(r.id); }} onDragLeave=${e => { if(!e.currentTarget.contains(e.relatedTarget)) setDz(''); }} onDrop=${e => { e.preventDefault(); setDz(''); addImgs(r.id, e.dataTransfer && e.dataTransfer.files); }}>
+          ${r.links.length ? html`<div class="br-links">${r.links.map(l => html`<span key=${l.id} class="br-li"><${BrLink} l=${l}/><button type="button" class="br-x-btn" aria-label="Bỏ link này" title="Bỏ link" onClick=${() => upd(r.id, rr => ({links: rr.links.filter(x => x.id !== l.id)}))}><${Ic} n="x" s=${12}/></button></span>`)}</div>` : null}
+          <div class="br-add"><input class="inp sm" type="url" value=${nl[r.id] || ''} placeholder="Dán link rồi Enter" aria-label=${'Thêm link cho '+(r.t || 'dòng '+(ri + 1))} onInput=${e => { const v = e.target.value; setNl(o => Object.assign({}, o, {[r.id]: v})); }} onKeyDown=${e => { if(e.key === 'Enter'){ e.preventDefault(); addLink(r.id); } }}/>${(nl[r.id] || '').trim() ? html`<button type="button" class="btn xs" onClick=${() => addLink(r.id)}>Thêm link</button>` : null}</div>
+          <div class="kh-imgs br-imgs">
+            ${r.imgs.map((x, i) => html`<span key=${x.id} class="kh-img"><button type="button" class="kh-th" aria-label=${'Xem ảnh '+(i + 1)} onClick=${() => view(r, i)}>${thumbOf(x) ? html`<img src=${thumbOf(x)} alt="" draggable=${false}/>` : null}</button><button type="button" class="kh-img-x" aria-label=${'Bỏ ảnh '+(i + 1)} title="Bỏ ảnh này" onClick=${() => upd(r.id, rr => ({imgs: rr.imgs.filter(y => y.id !== x.id)}))}><${Ic} n="x" s=${12}/></button></span>`)}
+            ${r.imgs.length < BR_IMG_ROW ? html`<label class="kh-img-add"><input type="file" accept="image/*" multiple aria-label=${'Thêm ảnh cho '+(r.t || 'dòng '+(ri + 1))} onChange=${e => { addImgs(r.id, e.target.files); e.target.value = ''; }}/><${Ic} n="plus" s=${18}/><span>${busy ? 'Đang nén…' : 'Thêm ảnh'}</span></label>` : null}
+          </div>
+        </div>
+      </div>`)}
+    </div>
+    <div class="acts br-foot">
+      <button type="button" class="btn sm" onClick=${() => setEd(rs => rs.concat([{id: rid('r'), t: '', x: '', links: [], imgs: []}]))}><${Ic} n="plus" s=${16}/>Thêm dòng</button>
+      <span class="sp"></span>
+      <button type="button" class="btn sm" onClick=${() => { setEd(null); setNl({}); }}>Hủy</button>
+      <button type="button" class="btn sm primary" disabled=${!!busy} onClick=${save}><${Ic} n="check" s=${16}/>${busy ? 'Đang nén ảnh…' : 'Lưu brief'}</button>
+    </div>
+  </section>`;
+}
 function StepBody({p, st, D, me}){
   const w = canW();
   const [link, setLink] = useState('');
@@ -3986,6 +4203,7 @@ function StepBody({p, st, D, me}){
   return html`<div class="sbody">
     <div class="sb-head"><p class="meta">${st.def.out}${st.def.folder ? html`<span class="sb-folder">Lưu trong <span class="code">${st.def.folder}</span>.</span>` : null}</p>${w ? html`<button type="button" class="btn xs" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'check' : 'edit'} s=${14}/>${editing ? 'Xong' : 'Sửa bước'}</button>` : null}</div>
     ${editing ? html`<${StepEditor} p=${p} st=${st} D=${D}/>` : null}
+    ${st.id === 's01' ? html`<${BriefTable} p=${p} D=${D} me=${me}/>` : null}
     ${submitBar}
     ${card}
     ${st.id === 's09' ? html`<div class="sb-sec"><h4>Tự kiểm 6 nhóm trước khi gửi khách</h4><div class="checks col">${QC_GROUPS.map(g => html`<label key=${g.k} class="check al-top"><input type="checkbox" checked=${!!chk[g.k]} disabled=${!w} onChange=${e => patch({chk: {[g.k]: e.target.checked}, chkBy: me || null, chkAt: Date.now()})}/><span><b>${g.name}:</b> <span class="meta">${g.desc}</span></span></label>`)}</div></div>` : null}
@@ -5999,13 +6217,13 @@ function khThGet(L){
   c.busy = true;
   S.db.doc('config/khth-'+L.id).get().then(d => { Object.assign(c.t, (d.exists && (d.data() || {}).t) || {}); }, () => {}).then(() => { c.busy = false; emit(); });
 }
-function khImgGet(id){
+function khImgGet(id, path){
   const m = S.khImg = S.khImg || {};
   if(!S.db || m[id] !== undefined) return;
   m[id] = '';
-  S.db.doc('config/khimg-'+id).get().then(d => { m[id] = (d.exists && (d.data() || {}).d) || 'x'; }, () => { delete m[id]; }).then(emit);
+  S.db.doc(path || 'config/khimg-'+id).get().then(d => { m[id] = (d.exists && (d.data() || {}).d) || 'x'; }, () => { delete m[id]; }).then(emit);
 }
-function khView(list, i){ S.khView = {list, i: i || 0}; emit(); }
+function khView(list, i, title){ S.khView = {list, i: i || 0, title: title || ''}; emit(); }
 function KhTel({n, cls}){
   return html`<button type="button" class=${'kh-tel'+(cls ? ' '+cls : '')} title="Bấm để copy số" aria-label=${'Copy số '+n}
     onClick=${e => { e.stopPropagation(); copyText(n); }} onKeyDown=${e => e.stopPropagation()}>${n}<${Ic} n="copy" s=${13}/></button>`;
@@ -6023,22 +6241,22 @@ function KhLightbox(){
   const v = S.khView, n = v ? v.list.length : 0, cur = v ? v.list[v.i] : null;
   const [z, setZ] = useState(false);
   const xb = useRef(null);
-  const close = () => { S.khView = null; emit(); }, step = k => { S.khView = {list: v.list, i: (v.i + k + n) % n}; emit(); };
+  const close = () => { S.khView = null; emit(); }, step = k => { S.khView = {list: v.list, i: (v.i + k + n) % n, title: v.title}; emit(); };
   useEffect(() => {
     if(!v) return;
     const key = e => { if(e.key === 'Escape'){ e.stopImmediatePropagation(); e.preventDefault(); close(); } else if(n > 1 && e.key === 'ArrowRight') step(1); else if(n > 1 && e.key === 'ArrowLeft') step(-1); };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
   }, [v]);
-  useEffect(() => { if(cur && !cur.d) khImgGet(cur.id); setZ(false); }, [cur && cur.id]);
+  useEffect(() => { if(cur && !cur.d) khImgGet(cur.id, cur.p); setZ(false); }, [cur && cur.id]);
   useEffect(() => { if(v && xb.current) xb.current.focus(); }, [!!v]);
   if(!cur) return null;
   const src = cur.d || (S.khImg || {})[cur.id] || '';
-  return html`<div class="kh-lb" role="dialog" aria-modal="true" aria-label="Ảnh chụp tin nhắn" onClick=${e => { if(e.target === e.currentTarget || e.target.classList.contains('kh-lb-b')) close(); }}>
-    <div class="kh-lb-h"><span>${n > 1 ? 'Ảnh '+(v.i + 1)+' / '+n : 'Ảnh chụp tin nhắn'}</span><span class="sp"></span>
+  return html`<div class="kh-lb" role="dialog" aria-modal="true" aria-label=${v.title || 'Ảnh chụp tin nhắn'} onClick=${e => { if(e.target === e.currentTarget || e.target.classList.contains('kh-lb-b')) close(); }}>
+    <div class="kh-lb-h"><span>${v.title ? v.title+(n > 1 ? ', ảnh '+(v.i + 1)+' / '+n : '') : n > 1 ? 'Ảnh '+(v.i + 1)+' / '+n : 'Ảnh chụp tin nhắn'}</span><span class="sp"></span>
       ${n > 1 ? html`<button type="button" aria-label="Ảnh trước" onClick=${() => step(-1)}><${Ic} n="left" s=${20}/></button><button type="button" aria-label="Ảnh sau" onClick=${() => step(1)}><${Ic} n="right" s=${20}/></button>` : null}
       <button type="button" ref=${xb} aria-label="Đóng ảnh" onClick=${close}><${Ic} n="x" s=${20}/></button></div>
-    <div class=${'kh-lb-b'+(z ? ' z' : '')}>${src === 'x' ? html`<p>Không tải được ảnh này.</p>` : src ? html`<img src=${src} alt="Ảnh chụp tin nhắn của khách" onClick=${() => setZ(!z)}/>` : html`<p>Đang tải ảnh…</p>`}</div>
+    <div class=${'kh-lb-b'+(z ? ' z' : '')}>${src === 'x' ? html`<p>Không tải được ảnh này.</p>` : src ? html`<img src=${src} alt=${v.title || 'Ảnh chụp tin nhắn của khách'} onClick=${() => setZ(!z)}/>` : html`<p>Đang tải ảnh…</p>`}</div>
   </div>`;
 }
 /* chuyển lead sang cột khác. Trả về true khi đã ghi; false khi bị chặn hoặc phải mở hộp lead để ghi lý do / tạo hợp đồng */
@@ -6605,7 +6823,7 @@ function KhachView({D, me}){
         ${tab === 'lead' ? html`<${KhLeadTab} D=${D} K=${K} q=${q} fo=${lo}/>` : tab === 'hd' ? html`<${KhContractTab} D=${D} K=${K} q=${q} by=${hby} fs=${hf}/>` : html`<${KhPayTab} D=${D} K=${K} q=${q} fs=${pf}/>`}
       </div>
     </div>
-    <${KhLightbox}/>`;
+`;
 }
 
 /* ---------- Sổ job: bảng tổng mọi job, vai trò như sheet Job Register ----------
@@ -6857,6 +7075,7 @@ function App(){
       ${view}
     </div></main>
     <${ModalHost} D=${D} me=${me}/>
+    <${KhLightbox}/>
     <${NotifPops}/>
     <${Toasts}/>`;
 }
