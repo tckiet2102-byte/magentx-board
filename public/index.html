@@ -576,6 +576,11 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .vsubmit-h svg{color:var(--action)}
 /* tải file từ máy lên Drive ngay trong ô nộp bản */
 .up-or{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sdone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sdone.on{padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-weight:600}
+.sdone.on .sp{flex:1}
+.sdone.on .btn{color:var(--ink-2);font-weight:500}
+.sdone.on .meta{color:var(--ink-2);font-weight:400}
 .upbox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:10px;background:var(--action-soft)}
 .upbox.err{background:var(--bad-soft)}
 .upbox p{margin:0}
@@ -1709,6 +1714,8 @@ const STEPS = [
   {id:'s10', short:'Giao', no:'10', name:'Giao, closeout', role:'Coordinator', out:'Bản giao, biên bản nghiệm thu, P&L đóng job', folder:'10_Giao', w:1},
 ];
 const STEP = {}; STEPS.forEach(s => { STEP[s.id] = s; });
+/* bước không có ô nộp kết quả, chỉ có nút đánh dấu xong (Hào 18/12/2026) */
+const NOSUB_STEPS = {s01: true};
 const STEP_ORDER = STEPS.map(s => s.id);
 const TIERS = {
   A:{label:'Tier A', desc:'có quay 04B, 11 bước', steps:['s01','s02','s03','s04','s04b','s05','s06','s07','s09','s08','s10'], gates:['g0','g1','g2','g3','g4','g5']},
@@ -2175,6 +2182,7 @@ function logDescStep(sid, o, old, add, bk){
     if('ok' in n && !logSame(!!n.ok, !!was.ok)) add('cm', (n.ok ? 'đánh dấu đã sửa' : 'bỏ đánh dấu đã sửa')+' ghi chú '+logMs(was.t)+' ở '+nm, sid);
     else if(('text' in n || 'd' in n || 't' in n) && !logSame(Object.assign({}, was, n), was)) add('cm', 'sửa ghi chú video '+nm+' tại '+logMs(was.t), sid);
   });
+  if('fin' in o) add('qc', o.fin ? 'đánh dấu xong '+nm : 'mở lại '+nm, sid);
   if(o.rv && o.rv.url) add('submit', 'gắn link video cho player ở '+nm, sid);
   if(o.chk) add('step', 'cập nhật checklist tự kiểm ở '+nm, sid);
   if('on' in o && !logSame(!!o.on, !!old.on)) (o.on ? bk.on : bk.off).push(sid);
@@ -2626,6 +2634,10 @@ function enrichStep(def, raw, t, reviewers){
   else if(st.approvedBy.length || !st.qcBy.length) st.state = 'done';
   else if(st.fixOn) st.state = 'fix';
   else st.state = 'review';
+  /* đánh dấu xong không cần nộp link (bước Brief, bước không có file): steps.{bước}.fin = {at, by} */
+  const fin = raw.fin && +raw.fin.at ? raw.fin : null;
+  st.finAt = fin ? +fin.at : 0; st.finBy = fin ? fin.by || null : null;
+  if(fin){ st.state = 'done'; st.waitBy = []; }
   st.late = st.state !== 'done' && !!raw.end && raw.end < t;
   return st;
 }
@@ -2672,8 +2684,8 @@ function enrich(id, raw, t, cfg, reviewers){
     if(g.na || g.ok) return;
     const ai = STEP_ORDER.indexOf(g.after);
     const later = p.steps.filter(s => STEP_ORDER.indexOf(s.id) > ai);
-    const started = later.filter(s => s.link);
-    if(started.length){ g.violated = true; g.vText = 'Bước '+started.map(s => s.def.no).join(', ')+' đã nộp khi gate chưa xác nhận'; g.vShort = 'Chưa xác nhận, bước '+started.map(s => s.def.no).join(', ')+' đã nộp'; return; }
+    const started = later.filter(s => s.link || s.finAt);
+    if(started.length){ g.violated = true; g.vText = 'Bước '+started.map(s => s.def.no).join(', ')+' đã nộp hoặc đã xong khi gate chưa xác nhận'; g.vShort = 'Chưa xác nhận, bước '+started.map(s => s.def.no).join(', ')+' đã nộp'; return; }
     if(p.closed) return;
     const next = later.find(s => s.start);
     if(next && next.start <= t){ g.violated = true; g.soft = g.id !== 'g0'; g.vText = g.id === 'g0' ? 'Đã tới lịch sản xuất nhưng chưa có HĐ + cọc' : 'Đã tới lịch bước '+next.def.no+' nhưng gate chưa xác nhận'; g.vShort = g.id === 'g0' ? 'Chưa có HĐ + cọc, đã tới lịch sản xuất' : 'Chưa xác nhận, đã tới lịch bước '+next.def.no; }
@@ -2855,7 +2867,7 @@ function derive(){
 function nameOf(D, id){ return (id && D.staffMap[id] && D.staffMap[id].name) || 'Ai đó'; }
 function isLead(D, me){ return !!(me && D.staffMap[me] && D.staffMap[me].lead); }
 function stepStatus(st, D){
-  if(st.state === 'done') return {cls:'done', text:'Đã duyệt'};
+  if(st.state === 'done') return {cls:'done', text: st.finAt && !st.approvedBy.length ? 'Đã xong' : 'Đã duyệt'};
   if(st.state === 'fix') return {cls:'fix', text:'Cần sửa'};
   if(st.state === 'review') return {cls:'review', text:'Chờ '+st.waitBy.map(r => nameOf(D, r)).join(' hoặc ')+' duyệt'};
   if(st.state === 'doing') return {cls:'doing', text:'Đang làm'};
@@ -2871,7 +2883,7 @@ function dlInfo(p){
   return {t:'Còn '+p.daysLeft+' ngày', c: p.daysLeft <= 3 ? 'warn-t' : 'faint'};
 }
 /* lượt duyệt cuối của bước (0 nếu chưa ai duyệt) */
-function stApprAt(st){ let t = 0; st.approvedBy.forEach(r => { const q = (st.qc || {})[r]; if(q && +q.at > t) t = +q.at; }); return t; }
+function stApprAt(st){ let t = +st.finAt || 0; st.approvedBy.forEach(r => { const q = (st.qc || {})[r]; if(q && +q.at > t) t = +q.at; }); return t; }
 /* lúc dự án duyệt xong bước cuối: lượt duyệt muộn nhất (bước không cần QC: lúc nộp) */
 function allDoneAt(p){ let t = 0; p.steps.forEach(s => { const a = stApprAt(s) || +s.subAt || 0; if(a > t) t = a; }); return t; }
 /* credit còn giữ chỗ trên các lần book đang mở */
@@ -4163,8 +4175,16 @@ function StepBody({p, st, D, me}){
   const decCur = st.cdec && (+st.cdec.ver || 0) === st.ver ? st.cdec : null;
   const liveShares = st.shares.filter(x => x.on !== false && !(x.exp && x.exp < Date.now()) && (+x.ver || 0) === st.ver);
 
+  /* Xong không cần nộp: người làm bước, chủ trì, người duyệt, Hào. Bước Brief (NOSUB_STEPS) không có ô nộp. */
+  const canMark = w && !!me && (me === 'hao' || st.who.indexOf(me) >= 0 || leadsOf(p).indexOf(me) >= 0 || st.qcBy.indexOf(me) >= 0);
+  const noSub = !!NOSUB_STEPS[st.id] && !st.link;
+  const markDone = () => { patch({fin: {at: Date.now(), by: me}}); toast('Đã đánh dấu xong '+st.def.no+' '+st.def.name); };
+  const reopen = () => { patch({fin: null}); toast('Đã mở lại '+st.def.no+' '+st.def.name); };
+  const markRow = !st.link && canMark ? html`<div class="up-or"><span class="meta">hoặc</span><button type="button" class="btn sm" onClick=${markDone}><${Ic} n="check" s=${16}/>Xong, không cần nộp</button><${Help} label="Xong, không cần nộp" text="Bước không có file để nộp thì bấm để đánh dấu xong. Mở lại được nếu cần làm tiếp."/></div>` : null;
   const upRow = canUp ? html`<div class="up-or"><span class="meta">hoặc</span><button type="button" class="btn sm" disabled=${busy} onClick=${() => { if(fileRef.current) fileRef.current.click(); }}><${Ic} n="upload" s=${16}/>Tải file lên Drive</button><${Help} label="Tải file lên Drive" text=${'Chọn file trên máy, bảng đưa thẳng vào folder '+st.def.folder+'/'+subNext+' của job trên Drive rồi nộp luôn thành '+nextV+'. Không cần mở Drive. Chọn nhiều file thì nộp cả folder '+subNext+'. Tên file được bỏ dấu, khoảng trắng đổi thành gạch ngang.'}/><input ref=${fileRef} type="file" multiple hidden onChange=${pick}/></div>` : null;
-  const submitBar = up ? html`<${UpPanel} pid=${p.id} sid=${st.id}/>`
+  const submitBar = st.finAt ? html`<div class="sdone on"><${Ic} n="check" s=${16}/><b>Đã xong</b><span class="meta">${(st.finBy ? nameOf(D, st.finBy)+', ' : '')+fT(st.finAt)}</span><span class="sp"></span>${canMark ? html`<button type="button" class="btn xs bare" onClick=${reopen}>Mở lại bước</button>` : null}</div>`
+    : up ? html`<${UpPanel} pid=${p.id} sid=${st.id}/>`
+    : noSub ? (canMark ? html`<div class="sdone"><button type="button" class="btn sm ok" onClick=${markDone}><${Ic} n="check" s=${16}/>Đánh dấu ${st.def.short} xong</button><${Help} label=${'Đánh dấu '+st.def.short+' xong'} text="Brief đủ thông tin thì bấm để chuyển sang bước sau. Không cần nộp link."/></div>` : null)
     : !w ? (st.link ? null : html`<p class="meta">Chưa nộp kết quả.</p>`)
     : !st.link || submitOpen
       ? html`<div class=${'vsubmit open'+(st.link ? '' : ' first')}>
@@ -4173,6 +4193,7 @@ function StepBody({p, st, D, me}){
             <button type="button" class="btn primary sm" disabled=${!link.trim() || busy} onClick=${submit}><${Ic} n="send" s=${16}/>${busy ? 'Đang nộp…' : 'Nộp '+nextV}</button>
             ${st.link ? html`<button type="button" class="btn sm" onClick=${() => { setSubmitOpen(false); setLink(''); }}>Hủy</button>` : null}</div>
           ${upRow}
+          ${markRow}
           ${st.link ? html`<span class="hint">${curV} chuyển xuống "Các bản trước". Người duyệt duyệt lại từ đầu với ${nextV}.</span>` : null}
         </div>`
       : html`<div class="vsubmit"><button type="button" class="btn sm" onClick=${() => setSubmitOpen(true)}><${Ic} n="upload" s=${16}/>Nộp ${nextV}</button><span class="meta">Có bản sửa thì nộp ở đây.</span></div>`;
