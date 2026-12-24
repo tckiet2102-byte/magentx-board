@@ -23,7 +23,7 @@
   --ok:#17794a; --ok-soft:#e3f4e8; --wait:#8a5300; --wait-soft:#fdf0d5; --bad:#c41633; --bad-soft:#fde7ea; --on-wait:#2a1d00;
   --d-todo:#a8adb4; --d-doing:#1877f2; --d-review:#e0a000; --d-fix:#e0393e; --d-done:#2e9c59;
   --c-todo:#e4e6eb; --c-doing:#d8e6fd; --c-review:#fbe6b0; --c-fix:#f9d3d4; --c-done:#d1eedb; --c-nopipe:#e4e6eb;
-  --heat1:#e3edfd; --heat2:#c7dafb; --heat3:#f9d0d3;
+  --heat3:#f9d0d3;
   --shadow:0 12px 28px rgb(0 0 0 / .2),0 2px 4px rgb(0 0 0 / .1);
   --shadow-card:0 1px 2px rgb(0 0 0 / .2);
   --brand:#1B1BE0;
@@ -50,7 +50,7 @@
     --ok:#5ccf8a; --ok-soft:#1b3a26; --wait:#f0bd5a; --wait-soft:#3d3016; --bad:#ff7d73; --bad-soft:#47232a; --on-wait:#2a1d00;
     --d-todo:#6b6e72; --d-doing:#4f9bff; --d-review:#e5ad2e; --d-fix:#ff6b62; --d-done:#4cc27d;
     --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-nopipe:#3a3b3c;
-    --heat1:#1d2f4d; --heat2:#27467a; --heat3:#5d2824;
+    --heat3:#5d2824;
     --shadow:0 12px 28px rgb(0 0 0 / .5),0 2px 4px rgb(0 0 0 / .3);
     --shadow-card:0 1px 2px rgb(0 0 0 / .45);
     --brand:#9C9EFF;
@@ -70,7 +70,7 @@
   --ok:#5ccf8a; --ok-soft:#1b3a26; --wait:#f0bd5a; --wait-soft:#3d3016; --bad:#ff7d73; --bad-soft:#47232a; --on-wait:#2a1d00;
   --d-todo:#6b6e72; --d-doing:#4f9bff; --d-review:#e5ad2e; --d-fix:#ff6b62; --d-done:#4cc27d;
   --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-nopipe:#3a3b3c;
-  --heat1:#1d2f4d; --heat2:#27467a; --heat3:#5d2824;
+  --heat3:#5d2824;
   --shadow:0 12px 28px rgb(0 0 0 / .5),0 2px 4px rgb(0 0 0 / .3);
   --shadow-card:0 1px 2px rgb(0 0 0 / .45);
   --brand:#9C9EFF;
@@ -298,6 +298,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .sw.late{background:var(--surface);box-shadow:inset 0 0 0 2px var(--d-fix)}
 .sw.dl{width:3px;height:16px;background:var(--d-fix);border-radius:2px}
 .sw.today{background:var(--today-soft);box-shadow:inset 0 0 0 1.5px var(--today-line)}
+.sw.over{background:var(--heat3)}
 .tbl-wrap{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-body);font-variant-numeric:tabular-nums}
 .tbl th{text-align:left;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);padding:11px 16px;background:var(--subtle);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);white-space:nowrap}
@@ -349,11 +350,9 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .pn{font-size:var(--fs-lg);font-weight:800}
 .cname small{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.35}
 .you{font-size:var(--fs-sm);font-weight:700;color:var(--action)}
-.heat{grid-row:1;border:0;border-left:1px solid var(--rule);background:transparent;font:700 var(--fs-sm)/1 var(--f);font-variant-numeric:tabular-nums;color:var(--ink-2);cursor:pointer;padding:0;min-width:0}
+.heat{grid-row:1;border:0;border-left:1px solid var(--rule);background:transparent;cursor:pointer;padding:0;min-width:0}
 .heat.we{background:var(--tint)}
-.heat.l1{background:var(--heat1);color:var(--ink)}
-.heat.l2{background:var(--heat2);color:var(--ink)}
-.heat.l3{background:var(--heat3);color:var(--bad);font-weight:800}
+.heat.l3{background:var(--heat3)}
 .heat.off{background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 7px);font:600 11px/1 var(--f);color:var(--ink-2)}
 .heat.td{box-shadow:inset 1.5px 0 0 var(--today-line),inset -1.5px 0 0 var(--today-line)}
 .heat:hover{outline:2px solid var(--field-hover);outline-offset:-2px}
@@ -3665,8 +3664,8 @@ function SubRow({pr, days, D, off, mode}){
 function PersonBlock({r, days, D, me, onCell}){
   return html`<div class="pblock">
     <div class="crow phead">
-      <div class="cname cn-av"><${Ava} s=${r.s} size=${34}/><span class="cn-t"><span class="pn">${r.s.name}${r.s.id === me ? html` <span class="you">(bạn)</span>` : null}</span><small>${r.jobs ? r.jobs+' job, '+r.busy+' ngày có việc' : 'Trống lịch tháng này'}${r.over ? html`, <span class="bad-t">${r.over} ngày quá tải</span>` : null}</small></span></div>
-      ${days.map(d => { const n = r.heat[d.i], off = !!r.off[d.s]; return html`<button key=${d.s} type="button" class=${'heat'+(n >= 3 ? ' l3' : n === 2 ? ' l2' : n === 1 ? ' l1' : '')+(d.we ? ' we' : '')+(d.td ? ' td' : '')+(off ? ' off' : '')} style=${'grid-column:'+(d.i+2)} onClick=${e => onCell(e, d)} title=${(off ? 'Nghỉ. ' : '')+(n ? n+' job trong ngày' : 'Trống')+'. Bấm để xem việc hoặc đánh dấu nghỉ.'} aria-label=${r.s.name+' '+fDY(d.s)+': '+(off ? 'nghỉ, ' : '')+(n ? n+' job' : 'trống')}>${off ? 'nghỉ' : (n || '')}</button>`; })}
+      <div class="cname cn-av"><${Ava} s=${r.s} size=${34}/><span class="cn-t"><span class="pn">${r.s.name}${r.s.id === me ? html` <span class="you">(bạn)</span>` : null}</span><small>${r.jobs ? r.jobs+' job' : 'Trống lịch'}${r.over ? html`, <span class="bad-t">${r.over} ngày quá tải</span>` : null}</small></span></div>
+      ${days.map(d => { const n = r.heat[d.i], off = !!r.off[d.s]; return html`<button key=${d.s} type="button" class=${'heat'+(n >= 3 ? ' l3' : '')+(d.we ? ' we' : '')+(d.td ? ' td' : '')+(off ? ' off' : '')} style=${'grid-column:'+(d.i+2)} onClick=${e => onCell(e, d)} title=${(off ? 'Nghỉ. ' : '')+(n ? n+' job trong ngày'+(n >= 3 ? ', quá tải' : '') : 'Trống')+'. Bấm để xem việc hoặc đánh dấu nghỉ.'} aria-label=${r.s.name+' '+fDY(d.s)+': '+(off ? 'nghỉ, ' : '')+(n ? n+' job' : 'trống')}>${off ? 'nghỉ' : ''}</button>`; })}
     </div>
     ${r.projects.map(pr => html`<${SubRow} key=${pr.p.id} pr=${pr} days=${days} D=${D} off=${r.off} mode="people"/>`)}
   </div>`;
@@ -3748,7 +3747,7 @@ function CalendarView({D, me}){
         : (prows.length ? prows.map(r => html`<${SubRow} key=${r.p.id} pr=${r} days=${days} D=${D} mode="projects"/>`) : html`<div class="cal-empty">Tháng này chưa có dự án nào có lịch.</div>`)}
     </div></div>
     <div class="legend">
-      <span class="lg"><i class="sw todo"></i>Chưa tới</span><span class="lg"><i class="sw doing"></i>Đang làm</span><span class="lg"><i class="sw review"></i>Chờ QC</span><span class="lg"><i class="sw fix"></i>Cần sửa</span><span class="lg"><i class="sw done"></i>Đã duyệt</span><span class="lg"><i class="sw late"></i>Trễ lịch</span><span class="lg"><i class="sw dl"></i>Deadline</span><span class="lg"><i class="sw today"></i>Hôm nay</span>${mode === 'people' ? html`<span class="lg">Số trên hàng tên<${Help} label="số trên hàng tên" text="Số trên hàng tên là số job người đó có trong ngày, chuyển đỏ khi từ 3 job. Bấm vào ô số để xem việc hoặc đánh dấu nghỉ."/></span>` : null}
+      <span class="lg"><i class="sw todo"></i>Chưa tới</span><span class="lg"><i class="sw doing"></i>Đang làm</span><span class="lg"><i class="sw review"></i>Chờ QC</span><span class="lg"><i class="sw fix"></i>Cần sửa</span><span class="lg"><i class="sw done"></i>Đã duyệt</span><span class="lg"><i class="sw late"></i>Trễ lịch</span><span class="lg"><i class="sw dl"></i>Deadline</span><span class="lg"><i class="sw today"></i>Hôm nay</span>${mode === 'people' ? html`<span class="lg"><i class="sw over"></i>Quá tải<${Help} label="Quá tải" text="Ô hồng trên hàng tên là ngày người đó có từ 3 job. Bấm vào một ngày trên hàng tên để xem việc trong ngày hoặc đánh dấu nghỉ."/></span>` : null}
     </div>
     ${mode === 'people' && empty && people.length ? html`<div class="hint-box">Tháng này chưa có việc nào được giao. Bấm <b>Tạo dự án</b>, chọn quy trình và người làm: lịch các bước tự chia từ ngày bắt đầu tới deadline.</div>` : null}
     <section class="panel flush" aria-label="Tải việc trong tháng"><div class="panel-h"><h2>Tải việc trong tháng</h2></div>
