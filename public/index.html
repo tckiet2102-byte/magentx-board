@@ -517,42 +517,16 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .page > section{scroll-margin-top:calc(var(--headh) + 64px)}
 @media (max-width:899px){.toc{top:0}.page > section{scroll-margin-top:64px}#cac-buoc{scroll-margin-top:16px}}
 .side{display:flex;flex-direction:column;gap:18px;min-width:0}
-/* các bước của dự án: mỗi bước một dòng trên một trục, số trong vòng tròn, nút Xong ở cuối dòng */
-.track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tk{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:6px;--mc:24px}
-.tk::before,.tk::after{content:"";position:absolute;left:19px;width:2px;background:var(--rule)}
-.tk::before{top:0;height:var(--mc)}
-.tk::after{top:var(--mc);bottom:0}
-.tk:first-child::before,.tk:last-child::after{display:none}
-.tk.pd::before,.tk.rd::after{background:var(--d-done)}
-.tk-m{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:30px;height:30px;margin-top:9px;border-radius:50%;border:2px solid var(--field);background:var(--surface);color:var(--ink-3);font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums}
+/* vòng tròn số của mỗi bước */
+.tk-m{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--field);background:var(--surface);color:var(--ink-3);font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums}
 .s-doing > .tk-m{border-color:var(--d-doing);background:var(--action-soft);color:var(--action)}
 .s-review > .tk-m{border-color:var(--d-review);background:var(--wait-soft);color:var(--wait)}
 .s-fix > .tk-m{border-color:var(--d-fix);background:var(--bad-soft);color:var(--bad)}
 .s-done > .tk-m{border-color:var(--d-done);background:var(--d-done);color:var(--on-action)}
-.tk.fold > .tk-m.up{border:0;background:var(--surface);color:var(--ink-3)}
-.tk.fold > .tk-m.up svg{transform:rotate(180deg)}
-.s-passed > .tk-m{border-color:var(--field);background:var(--surface);color:var(--ink-3)}
 .st-h{justify-content:flex-start;gap:10px}
 .st-h h2{margin-right:auto}
 @media (max-width:640px){.st-h .st-all{order:3;flex:1 1 100%;justify-content:center}}
 .h-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.tk-c{min-width:0}
-.tk-line{display:flex;align-items:center;gap:4px;border-radius:10px}
-.tk-line:hover{background:var(--subtle)}
-.tk.cur > .tk-c > .tk-line{background:var(--action-soft)}
-.tk-row{flex:1 1 auto;min-width:0;min-height:48px;padding:5px 6px 5px 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) 112px minmax(0,1.15fr);gap:4px 12px;align-items:center;border:0;border-radius:10px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.tk-name{font-size:var(--fs-body);font-weight:700;color:var(--ink);min-width:0}
-.s-done .tk-name,.s-passed .tk-name{font-weight:600;color:var(--ink-2)}
-.tk-meta{display:contents}
-.tk-who{font-size:var(--fs-md);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tk-date{font-size:var(--fs-md);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk-st{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}
-.tk-st .st{font-size:var(--fs-sm);white-space:normal}
-.tk-act{flex:none;width:126px;display:flex;justify-content:flex-end}
-.tk-chev{flex:none;display:grid;place-items:center;width:32px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);cursor:pointer}
-.tk-chev svg{transform:rotate(-90deg);transition:transform .15s}
-.tk.open > .tk-c > .tk-line .tk-chev svg{transform:none}
 /* nút Xong của từng bước: ô vuông trống (chưa tick) để không nhầm với bước đã xong; bước đang làm thì viền xanh lá */
 .tick-b{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--ink-3)}
 .tick-b svg{opacity:0;color:var(--on-action)}
@@ -563,24 +537,6 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .btn.tick:hover{background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok)}
 .btn.tick.on{box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--ok)}
 .btn.tick.on:hover{background:var(--ok-soft)}
-/* nhiều bước đã xong ở đầu gom lại một dòng */
-.tk.fold .tk-row{display:flex;gap:10px}
-.tk.fold.open .fold-n{font-size:var(--fs-md)}
-.fold-n{flex:none;font-size:var(--fs-body);font-weight:600;color:var(--ink-2)}
-.fold-l{min-width:0;font-size:var(--fs-sm);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:780px){
-  .tk{grid-template-columns:34px minmax(0,1fr);column-gap:4px}
-  .tk::before,.tk::after{left:16px}
-  .tk-line{gap:2px}
-  .tk-act{width:auto}
-  .tk-chev{width:26px}
-}
-@media (max-width:780px),(min-width:960px) and (max-width:1160px){
-  .tk-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:9px 4px 9px 6px}
-  .tk-meta{display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
-  .tk-who,.tk-date{font-size:var(--fs-sm)}
-  .tk-st:empty{display:none}
-}
 /* mốc khách duyệt: một hàng nút thay cho sáu dòng cổng G0 tới G5. Có viền, ô vuông để tick như nút Xong và mũi tên mở xuống,
    không dùng thẻ tròn tô màu vì nhìn như nhãn, không biết là bấm được */
 .gates{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--headh) + 20px);container-type:inline-size}
@@ -622,8 +578,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .pa.pd::before{background:var(--d-done)}
 .pa-b{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0 9px;border:0;border-radius:10px;background:transparent;font:600 var(--fs-sm)/1.2 var(--f);color:var(--ink-2);white-space:nowrap;cursor:pointer}
 .pa-b:hover{background:var(--hover);color:var(--ink)}
-.pa-b .tk-m{margin:0}
-.pa-b.s-passed > .tk-m{border-color:color-mix(in oklab,var(--d-done) 42%,var(--rule));background:var(--c-passed);color:var(--ink-2)}
+.s-passed > .tk-m{border-color:color-mix(in oklab,var(--d-done) 42%,var(--rule));background:var(--c-passed);color:var(--ink-2)}
 .pa.on .pa-b{background:var(--action-soft);color:var(--action)}
 @container (max-width:639px){
   .path.n9{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -644,14 +599,12 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
   .path.n9 .pa:nth-child(4n+1)::before{display:none}
 }
 .pa-d{display:flex;flex-direction:column;gap:12px;scroll-margin-top:calc(var(--headh) + 20px)}
-.pa-d .sbody{margin:0}
 .pa-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px}
 .pa-h h3{font-size:var(--fs-h2)}
 .pa-m{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:var(--fs-md);color:var(--ink-2)}
 .pa-h .btn.tick{grid-column:2;grid-row:1 / 3;height:40px;padding:0 18px 0 14px;font-size:var(--fs-body)}
-.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;border-radius:12px;background:var(--action-soft);font-size:var(--fs-md)}
 /* expanded step */
-.sbody{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px;padding:14px 16px;border-radius:10px;background:var(--subtle)}
+.sbody{display:flex;flex-direction:column;gap:14px;padding:14px 16px;border-radius:10px;background:var(--subtle)}
 .sb-foot{display:flex;justify-content:flex-end;margin:-4px -8px -6px 0}
 .sb-sec{display:flex;flex-direction:column;gap:10px}
 .sb-sec > h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
@@ -715,7 +668,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .vold-t b{font-size:var(--fs-md)}
 .vold-i{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--subtle)}
 .vold-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-@media (max-width:780px){.sbody{padding:14px}.tk-c > .sbody{position:relative;z-index:2;margin-left:-38px}.vc-sec{grid-template-columns:minmax(0,1fr)}.vc-lab{padding-top:0}.vcard{padding:12px}}
+@media (max-width:780px){.sbody{padding:14px}.vc-sec{grid-template-columns:minmax(0,1fr)}.vc-lab{padding-top:0}.vcard{padding:12px}}
 .blk{display:flex;flex-direction:column;gap:10px}
 .linkline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:36px}
 .linkline .ext{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-body);font-weight:600;overflow-wrap:anywhere}
@@ -2524,6 +2477,14 @@ function regAdd(pid, doc){
     });
 }
 
+/* Job Register chỉ Hào thấy và quản lý (Hào 26/12/2026). Người khác tạo dự án, nộp file, ghi credit thì bảng vẫn tự ghi sang sheet,
+   nhưng giao diện không nhắc tới sheet: lỗi của sheet đổi thành việc họ cần làm. Hào vẫn thấy nguyên câu lỗi. */
+function regErr(msg){
+  const t = String(msg || ''); if(isHao() || !/Job Register|Apps Script|tab Clients|sheet/i.test(t)) return t;
+  const m = /Client code (\S+)/.exec(t);
+  return m ? 'Khách '+m[1]+' là khách mới, nhắn Hào thêm giúp để bảng tạo được folder trên Drive.' : 'Phần nối với Drive đang lỗi, nhắn Hào kiểm giúp.';
+}
+
 /* ---------- Folder job và tải file lên Drive (qua /api/register; Apps Script trong sheet làm việc với Drive bằng tài khoản đã deploy script) ----------
    S.reg.caps: script (script trong sheet là bản mới), folder (tự tạo folder job), up (tải file lên; cần máy chủ biết ai đang đăng nhập, chỉ có ở app công ty). */
 /* đang đọc lại sheet (loading) thì vẫn tính theo lần đọc trước, để nút không chớp tắt và việc nối tiếp (thêm dòng rồi tạo folder) không bị bỏ */
@@ -2612,7 +2573,7 @@ async function upFile(u, f){
       const s = await regPost({op: 'up', id: u.code, step: u.folder, sub: u.sub, name: f.name, size: f.size, mime: f.file.type || ''});
       if(dead()) return {cancel: true};
       /* job chưa có dòng trong sheet: thêm dòng (một lần) rồi mở phiên lại; folder job do Apps Script tự tạo khi mở phiên */
-      if(s.missing && !u.added){ u.added = true; u.note = 'Đang thêm job vào Job Register…'; upTick(true); const a = await regAdd(u.pid); u.note = ''; if(dead()) return {cancel: true}; if(a.ok || a.exists){ turn--; continue; } return {error: a.error || 'Chưa thêm được job vào Job Register.'}; }
+      if(s.missing && !u.added){ u.added = true; u.note = 'Đang chuẩn bị folder job trên Drive…'; upTick(true); const a = await regAdd(u.pid); u.note = ''; if(dead()) return {cancel: true}; if(a.ok || a.exists){ turn--; continue; } return {error: a.error || 'Chưa thêm được job vào Job Register.'}; }
       if(!s.ok || !s.u) return {error: s.full ? 'Drive của tài khoản nhận file đã hết dung lượng. Báo Hào để dọn hoặc mua thêm.' : s.error || 'Không mở được phiên tải lên.', auth: !!s.auth};
       if(s.jobUrl) u.jobUrl = s.jobUrl;
       f.su = s.u;
@@ -2711,7 +2672,7 @@ function UpPanel({pid, sid}){
     <div class="up-h"><${Ic} n=${err ? 'alert' : 'upload'} s=${16}/><b>${err ? 'Tải lên bị dừng' : nDone === n ? 'Đang nộp '+vTag(+u.sub.slice(1)) : 'Đang tải lên Drive'}</b><span class="meta code">${u.folder}/${u.sub}</span></div>
     <div class="up-bar" role="progressbar" aria-label="Tiến độ tải lên" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><i style=${'width:'+pct+'%'}></i></div>
     <div class="up-meta"><b>${n > 1 ? 'File '+Math.min(nDone + 1, n)+' trên '+n+': ' : ''}${cur.name}</b><span class="num">${fBytes(sent)} trên ${fBytes(total)} (${pct}%)</span></div>
-    ${err ? html`<p class="bad-t" role="alert">${u.err}</p>` : html`<p class="meta">${u.note || 'Giữ trang này mở tới khi xong. Xong thì bảng tự nộp '+vTag(+u.sub.slice(1))+'.'}${S.reg.demo ? ' Bản chạy thử: file không được gửi đi đâu.' : ''}</p>`}
+    ${err ? html`<p class="bad-t" role="alert">${regErr(u.err)}</p>` : html`<p class="meta">${u.note || 'Giữ trang này mở tới khi xong. Xong thì bảng tự nộp '+vTag(+u.sub.slice(1))+'.'}${S.reg.demo ? ' Bản chạy thử: file không được gửi đi đâu.' : ''}</p>`}
     <div class="acts">${err ? html`<button type="button" class="btn sm primary" onClick=${() => upRetry(pid, sid)}>Thử lại</button>` : null}<button type="button" class="btn sm" onClick=${() => upCancel(pid, sid)}>${err ? 'Bỏ lần tải này' : 'Hủy tải lên'}</button></div>
   </div>`;
 }
@@ -4486,7 +4447,7 @@ function StepBody({p, st, D, me}){
   const decCur = st.cdec && (+st.cdec.ver || 0) === st.ver ? st.cdec : null;
   const liveShares = st.shares.filter(x => x.on !== false && !(x.exp && x.exp < Date.now()) && (+x.ver || 0) === st.ver);
 
-  /* Nút Xong nằm ngay trên dòng của bước (StepAct); ở đây chỉ có Mở lại. Bước Brief (NOSUB_STEPS) không có ô nộp. */
+  /* Nút Xong nằm cạnh tên bước (StepDone); ở đây chỉ có Mở lại. Bước Brief (NOSUB_STEPS) không có ô nộp. */
   const canMark = canMarkStep(p, st);
   const noSub = !!NOSUB_STEPS[st.id] && !st.link;
   const reopen = () => { patch({fin: null}); toast('Đã mở lại '+st.def.no+' '+st.def.name); };
@@ -4558,67 +4519,36 @@ function StepBody({p, st, D, me}){
     ${w ? html`<div class="sb-foot"><button type="button" class="btn xs bare" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'x' : 'edit'} s=${14}/>${editing ? 'Đóng phần sửa' : 'Sửa người làm, lịch'}</button></div>` : null}
   </div>`;
 }
-/* Chữ ngắn trên dòng bước, chỉ nói điều cần biết. Đỏ chỉ dành cho bước đang kẹt (bước hiện tại trễ hạn) và bước cần sửa. */
-function stepNote(p, st, D, me, told){
+/* Chữ ngắn cạnh tên bước, chỉ nói điều cần biết. Đỏ chỉ dành cho bước đang kẹt (bước hiện tại trễ hạn) và bước cần sửa.
+   `card`: khung bản nộp bên dưới đã ghi rồi, không nhắc lại. */
+function stepNote(p, st, D){
   if(st.state === 'done' || p.closed) return null;
   if(clientFix(st) && st.state !== 'fix') return {cls: 'fix', text: 'Khách yêu cầu sửa'};
   if(st.state === 'review') return {cls: 'review', text: 'Chờ duyệt', card: true};
   if(st.state === 'fix') return {cls: 'fix', text: 'Cần sửa', card: true};
-  if(st.passed) return told || !canMarkStep(p, st) ? null : {cls: 'todo', text: 'Chưa đánh dấu'};
+  if(st.passed) return canMarkStep(p, st) ? {cls: 'todo', text: 'Chưa đánh dấu'} : null;
   if(st.late) return p.cur && p.cur.id === st.id ? {cls: 'fix', text: 'Trễ '+diffDays(st.end, D.t)+' ngày'} : null;
   return st.state === 'doing' ? {cls: 'doing', text: 'Đang làm'} : null;
 }
 function stepDates(st){ return st.start ? (st.end && st.end !== st.start ? fD(st.start)+' – '+fD(st.end) : fD(st.start)) : ''; }
-/* Nút ở cuối dòng bước: chưa nộp gì thì Xong (một chạm, có Hoàn tác); bản chờ mình duyệt thì mở bước để xem; đã xong thì mở file. */
-function StepAct({p, st, me, onOpen, onDone, onUndo}){
-  const nm = st.def.no+' '+st.def.name;
-  if(st.state === 'done') return st.link && safeUrl(st.link) ? html`<a class="icon-btn sm bare" href=${st.link} target="_blank" rel="noopener" title=${'Mở file '+vTag(st.ver)} aria-label=${'Mở file '+nm+' '+vTag(st.ver)}><${Ic} n="ext" s=${16}/></a>` : null;
-  if(!st.link) return canMarkStep(p, st) ? html`<button type="button" class=${'btn sm tick'+(p.cur && p.cur.id === st.id ? ' on' : '')} aria-label=${'Đánh dấu xong '+nm} onClick=${() => { if(doneSteps(p, [st], onUndo) && onDone) onDone(); }}><span class="tick-b" aria-hidden="true"><${Ic} n="check" s=${12}/></span>Xong</button>` : null;
-  return st.state === 'review' && me && canW() && !p.closed && st.qcBy.indexOf(me) >= 0 && onOpen ? html`<button type="button" class="btn sm primary" onClick=${onOpen}>Xem để duyệt</button>` : null;
-}
-function StepItem({p, st, D, me, open, onToggle, cls, told}){
-  const nt = stepNote(p, st, D, me, told), ss = stepStatus(st, D);
-  return html`<li class=${'tk s-'+(st.passed || (p.closed && st.state !== 'done') ? 'passed' : st.state)+(open ? ' open' : '')+(cls || '')} id=${'st-'+st.id}>
-    <span class="tk-m" aria-hidden="true">${st.state === 'done' ? html`<${Ic} n="check" s=${15}/>` : st.def.no}</span>
-    <div class="tk-c">
-      <div class="tk-line">
-        <button type="button" class="tk-row" onClick=${onToggle} aria-expanded=${open}>
-          <span class="tk-name"><span class="sr">Bước ${st.def.no}, </span>${st.def.name}${nt ? null : html`<span class="sr">, ${ss.text.toLowerCase()}</span>`}</span>
-          <span class="tk-meta"><span class="tk-who">${st.who.length ? st.who.map(x => nameOf(D, x)).join(', ') : html`<span class="faint">Chưa giao</span>`}</span><span class="tk-date">${stepDates(st)}</span></span>
-          <span class="tk-st">${st.ver > 0 && st.link ? html`<${VChip} v=${st.ver} tone=${st.state} sm=${true}/>` : null}${nt ? html`<span class=${'st '+nt.cls}>${nt.text}</span>` : null}</span>
-        </button>
-        <span class="tk-act"><${StepAct} p=${p} st=${st} me=${me} onOpen=${open ? null : onToggle}/></span>
-        <button type="button" class="tk-chev" tabindex="-1" aria-hidden="true" onClick=${onToggle}><${Ic} n="down" s=${18}/></button>
-      </div>
-      ${open ? html`<${StepBody} p=${p} st=${st} D=${D} me=${me}/>` : null}
-    </div>
-  </li>`;
-}
-/* Kiểu 1: danh sách. Các bước đã xong ở đầu gom một dòng, bấm để xem lại. Chỉ gom bước đã xong từ lúc mở trang (`old`):
-   bước vừa bấm Xong đứng yên tại chỗ để thấy dấu tick, không làm dòng khác nhảy lên dưới con trỏ. */
-const leadDone = p => { let n = 0; while(p && n < p.steps.length && p.steps[n].state === 'done') n++; return p ? p.steps.slice(0, n).map(s => s.id) : []; };
-function StepList({p, D, me, open, toggle, unfold, setUnfold, told, old}){
-  let lead = 0; while(lead < p.steps.length && p.steps[lead].state === 'done' && old.indexOf(p.steps[lead].id) >= 0) lead++;
-  const fold = lead >= 2, head = p.steps.slice(0, lead), rows = fold && !unfold ? p.steps.slice(lead) : p.steps;
-  const at = i => p.steps.indexOf(rows[i]);
-  return html`<ol class="track">
-    ${fold ? html`<li class=${'tk fold s-done rd'+(unfold ? ' open' : '')}>${unfold ? html`<span class="tk-m up" aria-hidden="true"><${Ic} n="down" s=${15}/></span>` : html`<span class="tk-m" aria-hidden="true"><${Ic} n="check" s=${15}/></span>`}<div class="tk-c"><div class="tk-line"><button type="button" class="tk-row" aria-expanded=${unfold} onClick=${() => setUnfold(!unfold)}><span class="fold-n">${unfold ? 'Thu gọn' : lead+' bước đã xong'}</span><span class="fold-l">${unfold ? '' : head.map(s => s.def.short).join(', ')}</span></button>${unfold ? null : html`<button type="button" class="tk-chev" tabindex="-1" aria-hidden="true" onClick=${() => setUnfold(!unfold)}><${Ic} n="down" s=${18}/></button>`}</div></div></li>` : null}
-    ${rows.map((st, i) => html`<${StepItem} key=${st.id} p=${p} st=${st} D=${D} me=${me} told=${told} cls=${(at(i) > 0 && p.steps[at(i)-1].state === 'done' ? ' pd' : '')+(st.state === 'done' ? ' rd' : '')+(p.cur && !p.closed && st.id === p.cur.id ? ' cur' : '')} open=${open.has(st.id)} onToggle=${() => toggle(st.id)}/>`)}
-  </ol>`;
+/* Nút Xong cạnh tên bước đang mở, chỉ khi bước chưa nộp gì: một chạm, có Hoàn tác */
+function StepDone({p, st, onDone, onUndo}){
+  if(st.link || st.state === 'done' || !canMarkStep(p, st)) return null;
+  return html`<button type="button" class=${'btn tick'+(p.cur && p.cur.id === st.id ? ' on' : '')} aria-label=${'Đánh dấu xong '+st.def.no+' '+st.def.name} onClick=${() => { if(doneSteps(p, [st], onUndo)) onDone(); }}><span class="tick-b" aria-hidden="true"><${Ic} n="check" s=${12}/></span>Xong</button>`;
 }
 /* Thanh bước ngang: mọi bước trên một hàng, bấm bước nào thì bước đó mở ở dưới (một bước mỗi lần, lúc vào là bước đang làm).
    Màu vòng tròn: xanh lá đã xong, xanh nhạt đã qua mà chưa đánh dấu, vàng chờ duyệt, xanh dương đang làm, đỏ cần sửa hoặc bước đang làm trễ hạn.
    Khung hẹp (điện thoại, máy tính bảng) xếp hai hàng để thấy hết các bước, không phải cuộn ngang. */
 function StepPath({p, D, me, sel, setSel}){
-  const st = p.steps.find(s => s.id === sel) || p.cur || p.steps[p.steps.length-1], nt = stepNote(p, st, D, me);
+  const st = p.steps.find(s => s.id === sel) || p.cur || p.steps[p.steps.length-1], nt = stepNote(p, st, D);
   const who = s => s.who.length ? s.who.map(x => nameOf(D, x)).join(', ') : 'Chưa giao';
-  const tone = s => { if(s.state === 'done') return 'done'; if(p.closed) return 'passed'; const n = stepNote(p, s, D, me); return n && n.cls === 'fix' ? 'fix' : s.passed ? 'passed' : s.state; };
+  const tone = s => { if(s.state === 'done') return 'done'; if(p.closed) return 'passed'; const n = stepNote(p, s, D); return n && n.cls === 'fix' ? 'fix' : s.passed ? 'passed' : s.state; };
   /* bấm Xong ở bước đang làm thì mở luôn bước kế; Hoàn tác thì quay lại bước vừa bấm */
   const next = p.cur && p.cur.id === st.id ? p.steps.slice(p.steps.indexOf(st) + 1).find(s => s.state !== 'done' && !s.passed) : null;
   const n = p.steps.length;
   return html`<div class="path-w"><ol class=${'path'+(n > 8 ? ' n9' : n > 6 ? ' n7' : n > 4 ? ' n5' : '')} style=${'--n:'+n}>${p.steps.map((s, i) => { const pv = i > 0 ? p.steps[i-1] : null, ss = stepStatus(s, D); return html`<li key=${s.id} class=${'pa'+(pv && pv.state === 'done' ? ' pd' : pv && pv.passed && !p.closed ? ' pp' : '')+(s.id === st.id ? ' on' : '')}><button type="button" class=${'pa-b s-'+tone(s)} aria-pressed=${s.id === st.id} aria-current=${!p.closed && p.cur && p.cur.id === s.id ? 'step' : null} title=${s.def.no+' '+s.def.name+': '+ss.text+'. '+who(s)+(s.start ? ', '+stepDates(s) : '')} onClick=${() => setSel(s.id)}><span class="tk-m" aria-hidden="true">${s.state === 'done' ? html`<${Ic} n="check" s=${15}/>` : s.def.no}</span><span><span class="sr">Bước ${s.def.no}, </span>${s.def.short}<span class="sr">, ${ss.text.toLowerCase()}</span></span></button></li>`; })}</ol></div>
     <div class="pa-d" id=${'st-'+st.id}>
-      <div class="pa-h"><h3>${st.def.no} ${st.def.name}</h3><div class="pa-m"><span>${who(st)}</span>${st.start ? html`<span class="num">${stepDates(st)}</span>` : null}${nt && !(nt.card && st.link) ? html`<span class=${'st sm '+nt.cls}>${nt.text}</span>` : null}</div>${st.link ? null : html`<${StepAct} p=${p} st=${st} me=${me} onDone=${() => next && setSel(next.id)} onUndo=${() => setSel(st.id)}/>`}</div>
+      <div class="pa-h"><h3>${st.def.no} ${st.def.name}</h3><div class="pa-m"><span>${who(st)}</span>${st.start ? html`<span class="num">${stepDates(st)}</span>` : null}${nt && !(nt.card && st.link) ? html`<span class=${'st sm '+nt.cls}>${nt.text}</span>` : null}</div><${StepDone} p=${p} st=${st} onDone=${() => next && setSel(next.id)} onUndo=${() => setSel(st.id)}/></div>
       <${StepBody} key=${st.id} p=${p} st=${st} D=${D} me=${me}/>
     </div>`;
 }
@@ -4928,33 +4858,24 @@ function ProjectDetail({D, id, me}){
   const p = D.pmap[id];
   const newAt = p && asgNew(p, me) ? p.asg[me].at : 0;
   useEffect(() => { if(newAt) markSeen(id); }, [id, newAt]);
-  /* mở sẵn bước được dẫn tới (chuông, Duyệt QC), không thì bước đang làm nếu là việc của mình */
-  const first = x => x && x.cur && x.cur.who.indexOf(me) >= 0 ? [x.cur.id] : [];
-  const [open, setOpen] = useState(() => { const f = S.focus && S.focus.pid === id && S.focus.step; return new Set(f ? [f] : first(p)); });
-  const [unfold, setUnfold] = useState(() => !!(S.focus && S.focus.pid === id && S.focus.step && p && p.steps.some(s => s.id === S.focus.step && s.state === 'done')));
-  const [old, setOld] = useState(() => leadDone(p));
   const [gate, setGate] = useState('');
   const [more, setMore] = useState(false);
-  /* bản thử ?demo=1: chọn một trong hai kiểu sắp xếp bước để so sánh */
-  const PICK = /[?&]demo=1\b/.test(location.search);
-  const [sv, setSv0] = useState(() => (PICK && ['list', 'path'].find(x => x === lsGet('mx.sv'))) || 'path');
-  const setSv = v => { setSv0(v); lsSet('mx.sv', v); };
-  /* thanh ngang: giữ bước đang xem, người khác bấm Xong hay duyệt cũng không nhảy sang bước khác lúc mình đang gõ */
+  /* bước đang mở: bước được dẫn tới (chuông, Duyệt QC), không thì bước đang làm. Giữ nguyên bước đang xem:
+     người khác bấm Xong hay duyệt cũng không nhảy sang bước khác lúc mình đang gõ */
   const [sel, setSel] = useState(() => (S.focus && S.focus.pid === id && S.focus.step) || (p && p.cur ? p.cur.id : ''));
   const [tool, setTool] = useState('');
   const [finAsk, setFinAsk] = useState(false);
   useEffect(() => setFinAsk(false), [id]);
   const inited = useRef(!!p);
   const toStep = f => setTimeout(() => { const el = document.getElementById('st-'+f); if(el) el.scrollIntoView({block:'center'}); }, 60);
-  useEffect(() => { if(p && !inited.current){ inited.current = true; setOpen(new Set(first(p))); setOld(leadDone(p)); setSel(x => x || (p.cur ? p.cur.id : '')); } }, [!!p]);
+  useEffect(() => { if(p && !inited.current){ inited.current = true; setSel(x => x || (p.cur ? p.cur.id : '')); } }, [!!p]);
   useEffect(() => {
     const f = S.focus && S.focus.pid === id && S.focus.step; S.focus = null;
     if(f) toStep(f); else window.scrollTo(0, 0);
   }, [id]);
   /* đang ở sẵn trang này mà bấm chuông dẫn tới một bước: mở bước đó */
-  useEffect(() => { if(!S.focus || S.focus.pid !== id) return; const f = S.focus.step; S.focus = null; if(f){ setSel(f); setOpen(o => new Set(o).add(f)); toStep(f); } });
+  useEffect(() => { if(!S.focus || S.focus.pid !== id) return; const f = S.focus.step; S.focus = null; if(f){ setSel(f); toStep(f); } });
   if(!p) return S.created === id || !S.firstData ? html`<div class="boot"><div class="boot-card"><span>Đang mở dự án…</span></div></div>` : html`<div class="empty"><b>Không tìm thấy dự án.</b><span>Dự án có thể đã bị xóa.</span><a class="btn" href="#du-an"><${Ic} n="left"/>Về danh sách dự án</a></div>`;
-  const toggle = sid => setOpen(o => { const n = new Set(o); if(n.has(sid)) n.delete(sid); else n.add(sid); return n; });
   const dl = dlInfo(p);
   const al = p.closed ? [] : p.alerts.filter(a => !a.at), hasBad = al.some(a => a.tone === 'bad');
   const behind = p.closed ? [] : p.passed.filter(s => canMarkStep(p, s));
@@ -4990,7 +4911,6 @@ function ProjectDetail({D, id, me}){
     </div>
     <${FinishBand} p=${p} D=${D} ask=${finAsk} setAsk=${setFinAsk}/>
     ${al.length ? html`<div class=${'alertbox'+(hasBad ? '' : ' warn')} role="note"><${Ic} n="alert" s=${18}/><ul aria-label="Cần xử lý">${al.map(a => html`<li key=${a.text}>${a.text}${a.gate ? html`<button type="button" class="lnk" onClick=${() => { setGate(a.gate); setTimeout(() => { const el = document.getElementById('khach-duyet'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30); }}>Xác nhận</button>` : null}</li>`)}</ul></div>` : null}
-    ${PICK && p.steps.length ? html`<div class="pick"><b>Bản thử: chọn kiểu xếp bước</b><div class="seg" role="group" aria-label="Kiểu xếp bước">${[['list', '1. Danh sách'], ['path', '2. Thanh ngang']].map(o => html`<button key=${o[0]} type="button" class=${sv === o[0] ? 'on' : ''} aria-pressed=${sv === o[0]} onClick=${() => setSv(o[0])}>${o[1]}</button>`)}</div></div>` : null}
     <div class="d-grid"><div class="d-main">
       <section class="panel" id="cac-buoc" aria-label="Các bước">
         <div class="panel-h st-h"><h2 class="h-n">Các bước${p.steps.length && (!p.closed || p.doneN) ? html`<span class="sec-n num">Xong ${p.doneN}/${p.total}</span>` : null}</h2>${behind.length > 1 ? html`<button type="button" class="btn sm st-all" title=${behind.map(s => s.def.no+' '+s.def.name).join(', ')} onClick=${() => doneSteps(p, behind)}><${Ic} n="check" s=${16}/>Đánh dấu xong ${behind.length} bước trước</button>` : null}<${ToolMenu} p=${p} setTool=${setTool}/></div>
@@ -5001,8 +4921,7 @@ function ProjectDetail({D, id, me}){
           return html`<div class="tool-strip"><span>Quy trình mới làm <b>08 QC</b> trước <b>09 Finish</b>. Lịch hai bước này đang theo thứ tự cũ.</span><span class="sp"></span><button type="button" class="btn sm primary" onClick=${() => { W.project(p.id, {steps: {s09: {start: b.start, end: b.end}, s08: {start: a.start, end: a.end}}}); toast('Đã đổi lịch: QC '+fD(b.start)+', Finish '+fD(a.start)); }}>Đổi lịch hai bước</button></div>`;
         })()}
         ${!p.steps.length ? html`<div class="empty"><span>${p.source ? 'Job này nhập từ sheet BOOKING nên chưa có pipeline.' : 'Dự án chưa có pipeline.'}</span>${canW() ? html`<div class="acts">${['A','B','C'].map(k => html`<button key=${k} type="button" class="btn sm" onClick=${() => { W.project(p.id, applyTier(p, k)); toast('Đã lập pipeline '+TIERS[k].label); }}><${Ic} n="plus" s=${16}/>Lập pipeline ${TIERS[k].label}</button>`)}</div>` : null}</div>`
-          : sv === 'path' ? html`<${StepPath} p=${p} D=${D} me=${me} sel=${sel} setSel=${setSel}/>`
-          : html`<${StepList} p=${p} D=${D} me=${me} open=${open} toggle=${toggle} unfold=${unfold} setUnfold=${setUnfold} told=${behind.length > 1} old=${old}/>`}
+          : html`<${StepPath} p=${p} D=${D} me=${me} sel=${sel} setSel=${setSel}/>`}
         <${GateChips} p=${p} me=${me} open=${gate} setOpen=${setGate}/>
       </section>
       <div class="d-sub"><div class="o3"><${RevCard} p=${p} me=${me}/></div><div class="o5"><${NoteCard} p=${p}/></div></div>
@@ -5226,7 +5145,7 @@ function CreditView({D, me}){
   const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.per && b.per.a === a.m.per.a) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
   const pend = D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT');
   return html`
-    <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${lead ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
+    <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${isHao() ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
     <div class="stats">
       <div class="stat"><b>${fN(tot.book)}</b><span>Còn book được</span></div>
       <div class="stat"><b>${fN(tot.hold)}</b><span>Booking chưa gen</span></div>
@@ -5585,7 +5504,7 @@ function DriveSetup({D}){
   </div>`;
 }
 function ClientsPanel({D, me}){
-  const c = D.cfg, lead = canW() && isLead(D, me);
+  const c = D.cfg, lead = canW() && isLead(D, me), hao = isHao();
   const list = clientList(D);
   const used = {}; D.projects.forEach(p => { const j = parseJob(p.code); if(j) used[j.cc] = (used[j.cc] || 0) + 1; });
   const [nc, setNc] = useState({code: '', name: '', note: ''});
@@ -5599,9 +5518,10 @@ function ClientsPanel({D, me}){
   const rows = (bulk || '').split(/\r?\n/).map(l => (l.indexOf('\t') >= 0 ? l.split('\t') : l.split(/\s*,\s*/)).map(x => x.trim()))
     .filter(a => a[0] && a[1] && /^[A-Za-z0-9]{2,5}$/.test(a[0]) && a[0].toUpperCase() !== INT_CODE && a[0].toUpperCase() !== 'CODE');
   const importBulk = () => { if(!rows.length) return; const o = {}; rows.forEach(a => { o[a[0].toUpperCase()] = {name: a[1], note: a[2] || ''}; }); W.config({clients: o}); setBulk(null); toast('Đã cập nhật '+rows.length+' khách'); };
-  return html`<section class="panel flush" aria-label="Khách hàng và Job Register">
-    <div class="panel-h"><div><h2>Khách hàng và Job Register</h2><p class="meta">Client code dùng trong Job ID. Giữ giống tab Clients của Job Register.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
-    <div class=${'reg-conn '+(S.reg.state === 'ok' ? 'ok' : S.reg.state === 'error' ? 'bad' : '')}>
+  /* phần nối sheet, Drive và hai link: chỉ Hào */
+  return html`<section class="panel flush" aria-label=${hao ? 'Khách hàng và Job Register' : 'Khách hàng'}>
+    <div class="panel-h"><div><h2>${hao ? 'Khách hàng và Job Register' : 'Khách hàng'}</h2><p class="meta">Client code dùng trong Job ID.${hao ? ' Giữ giống tab Clients của Job Register.' : ''}</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
+    ${hao ? html`<div class=${'reg-conn '+(S.reg.state === 'ok' ? 'ok' : S.reg.state === 'error' ? 'bad' : '')}>
       ${S.reg.state === 'ok' ? html`<span><b>Đã kết nối Job Register.</b> ${S.reg.jobs.length} job, ${S.reg.clients.length} khách, cập nhật ${rel(S.reg.at)}. Danh sách khách dưới đây lấy từ tab Clients.</span>`
         : S.reg.state === 'error' ? html`<span><b>${S.reg.setup ? 'Đã nối Google Drive API, chưa có Job Register.' : 'Không đọc được Job Register:'}</b> ${S.reg.error}</span>`
         : S.reg.state === 'loading' ? html`<span>Đang kiểm tra kết nối Job Register…</span>`
@@ -5615,23 +5535,23 @@ function ClientsPanel({D, me}){
       <div class="field"><span class="lab">Link Job Register</span><${InlineText} value=${c.registerUrl || ''} placeholder="https://docs.google.com/spreadsheets/…" label="Link Job Register" disabled=${!lead} onSave=${v => W.config({registerUrl: safeUrl(v) ? v.trim() : ''})}/></div>
       <div class="field"><span class="lab">Link folder MAGENTX_PRODUCTION</span><${InlineText} value=${c.driveUrl || ''} placeholder="https://drive.google.com/drive/folders/…" label="Link folder MAGENTX_PRODUCTION" disabled=${!lead} onSave=${v => W.config({driveUrl: safeUrl(v) ? v.trim() : ''})}/></div>
       <p class="meta cl-move">Khi chuyển sheet và folder sang Drive khác (ví dụ Drive chung của công ty), dán link mới vào hai ô này. Dữ liệu trên bảng và Sổ job nằm trên web nên không đổi.</p>
-    </div>
+    </div>` : null}
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>Tên folder khách</th><th>Ghi chú</th><th class="num">Job</th><th></th></tr></thead><tbody>
       <tr><td><b class="code">${INT_CODE}</b></td><td>MagentX, lưu trong <span class="code">02_INTERNAL</span></td><td class="meta">Job nội bộ, cố định</td><td class="num">${used[INT_CODE] || 0}</td><td></td></tr>
       ${list.map(k => html`<tr key=${k.code}>
         <td><b class="code">${k.code}</b></td>
-        <td>${k.saved ? html`<${InlineText} value=${k.name} label=${'Tên folder của '+k.code} disabled=${!lead} onSave=${v => v.trim() && W.config({clients: {[k.code]: {name: v.trim()}}})}/>` : html`<span>${k.name}</span> <span class="meta">${k.reg ? '(từ Job Register)' : '(chỉ có trong dự án)'}</span>`}</td>
+        <td>${k.saved ? html`<${InlineText} value=${k.name} label=${'Tên folder của '+k.code} disabled=${!lead} onSave=${v => v.trim() && W.config({clients: {[k.code]: {name: v.trim()}}})}/>` : html`<span>${k.name}</span>${k.reg ? hao ? html` <span class="meta">(từ Job Register)</span>` : null : html` <span class="meta">(chỉ có trong dự án)</span>`}`}</td>
         <td>${k.saved ? html`<${InlineText} value=${k.note} placeholder="—" label=${'Ghi chú '+k.code} disabled=${!lead} onSave=${v => W.config({clients: {[k.code]: {note: v.trim()}}})}/>` : k.reg ? html`<span class="meta">${k.note}</span>` : null}</td>
         <td class="num">${used[k.code] || 0}</td>
         <td>${!lead || k.reg ? null : k.saved ? html`<button type="button" class="icon-btn sm bare" disabled=${!!used[k.code]} title=${used[k.code] ? 'Đang có job dùng mã này' : 'Xóa khỏi danh sách'} aria-label=${'Xóa khách '+k.code} onClick=${() => W.config({clients: {[k.code]: null}})}><${Ic} n="trash" s=${15}/></button>` : html`<button type="button" class="btn xs" onClick=${() => W.config({clients: {[k.code]: {name: k.name, note: ''}}})}>Lưu vào danh sách</button>`}</td>
       </tr>`)}
     </tbody></table></div>
-    ${lead ? html`<div class="cl-add">
+    ${lead ? html`<div class=${'cl-add'+(bulk === null ? ' cl-last' : '')}>
         <input class="inp sm code" value=${nc.code} maxlength="5" placeholder="Code" aria-label="Client code mới" onInput=${e => setNc(Object.assign({}, nc, {code: cleanCC(e.target.value)}))}/>
         <input class="inp sm" value=${nc.name} placeholder="Tên folder khách, viết đầy đủ" aria-label="Tên folder khách mới" onInput=${e => setNc(Object.assign({}, nc, {name: e.target.value}))}/>
         <input class="inp sm" value=${nc.note} placeholder="Ghi chú" aria-label="Ghi chú khách mới" onInput=${e => setNc(Object.assign({}, nc, {note: e.target.value}))} onKeyDown=${e => { if(e.key === 'Enter') add(); }}/>
         <button type="button" class="btn sm" onClick=${add}><${Ic} n="plus" s=${16}/>Thêm khách</button>
-        <button type="button" class="btn sm" aria-expanded=${bulk !== null} onClick=${() => setBulk(bulk === null ? '' : null)}>Dán từ tab Clients</button>
+        ${hao ? html`<button type="button" class="btn sm" aria-expanded=${bulk !== null} onClick=${() => setBulk(bulk === null ? '' : null)}>Dán từ tab Clients</button>` : null}
       </div>` : null}
     ${lead && bulk !== null ? html`<div class="cl-bulk">
         <textarea class="inp" rows="5" value=${bulk} placeholder=${'Copy các cột Code, Client, Ghi chú trong tab Clients rồi dán vào đây\nVD: ACME\tAcme_Corp\tghi chú'} aria-label="Dán danh sách khách" onInput=${e => setBulk(e.target.value)}></textarea>
@@ -6003,7 +5923,7 @@ function ProjectForm({D, pid, pre}){
     const pj0 = parseJob(rj0 ? rj0.id : pr.jobId), int0 = pr.useCase === 'INT' || (pj0 && pj0.cc === INT_CODE);
     const name0 = pr.name || (pj0 ? (int0 ? '' : clientFolder(D, pj0.cc).replace(/_/g, ' ')+' ')+pj0.pn.replace(/-/g, ' ') : '');
     return {name: name0, client: '', clientCode: '', newClient: false, yymm: ymOf(D.t), pn: pr.pn || '', pnTouched: !!pr.pn, jidMode: 'auto', jidText: '', parent: pr.parent || (rj0 && rj0.parent) || '',
-      seqOn: !!pr.seqOn, src: pr.src || (pr.useCase === 'INT' ? 'new' : 'reg'), jobIn: pj0 ? (rj0 ? rj0.id : pr.jobId) : '', regPick: !!rj0, addReg: true, intake: pr.intake || '', type: pr.type || (rj0 && rj0.type) || (int0 ? 'Internal' : ''),
+      seqOn: !!pr.seqOn, src: pr.src || (pr.useCase === 'INT' || !isHao() ? 'new' : 'reg'), jobIn: pj0 ? (rj0 ? rj0.id : pr.jobId) : '', regPick: !!rj0, addReg: true, intake: pr.intake || '', type: pr.type || (rj0 && rj0.type) || (int0 ? 'Internal' : ''),
       useCase: int0 ? 'INT' : 'EXT', tier: pr.tier !== undefined ? pr.tier : 'B', workflow: 'Full AI', duration: pr.duration || '', value: '', pic: meId() || '', start: pr.start || D.t, deadline: pr.deadline || (rj0 && rj0.deadline) || addDays(D.t, 14), folder: (rj0 && safeUrl(rj0.folder) ? rj0.folder : '') || pr.folder || '', revAllowed: String(D.cfg.revDefault), note: pr.note || '', est: pr.est ? String(pr.est) : '', acc: '', kindSel: pr.kindSel || 'ads', kindOther: pr.kindOther || ''};
   });
   const [more, setMore] = useState(editing);
@@ -6047,7 +5967,9 @@ function ProjectForm({D, pid, pre}){
   /* Job ID = YYMM_CLIENTCODE_Project-Name, phải khớp cột A của Job Register */
   const clients = clientList(D);
   const isExt = f.useCase === 'EXT';
-  /* Tạo mới: "reg" = job đã có trong Job Register (dán hoặc chọn Job ID); "new" = bảng ghép Job ID rồi thêm vào Register */
+  /* Tạo mới: "reg" = job đã có trong Job Register (dán hoặc chọn Job ID); "new" = bảng ghép Job ID rồi thêm vào Register.
+     Chỉ Hào thấy Job Register (hao): người khác vào thẳng "new", không có thanh chọn; có sẵn Job ID thì dán ở nút Sửa của ô Job ID. */
+  const hao = isHao();
   const regMode = !editing && f.src === 'reg';
   const pjIn = regMode ? parseJob(f.jobIn.trim()) : null;
   const regOn = S.reg.state === 'ok';
@@ -6072,7 +5994,10 @@ function ProjectForm({D, pid, pre}){
   /* Số thứ tự trong tháng (-01, -02…): bật sẵn cho job từ booking nội bộ, tự bật khi Job ID đã có trên bảng hoặc trong Job Register */
   const taken = new Set(D.projects.filter(x => x.id !== pid && x.code).map(x => x.code).concat(regOn ? S.reg.jobs.map(j => j.id) : []));
   const sibs = baseCode ? Array.from(taken).filter(c => c === baseCode || (c.indexOf(baseCode+'-') === 0 && /^\d{2,3}$/.test(c.slice(baseCode.length + 1)))).sort() : [];
-  const baseTaken = !!baseCode && taken.has(baseCode), hasNo = /-\d{2,3}$/.test(pnEff);
+  /* Người khác không thấy sheet: ghép ra đúng mã Hào đã mở sẵn ở đó mà chưa lên bảng thì dùng luôn mã đó, không nhảy sang số tiếp theo,
+     để một job không thành hai dòng trong sheet */
+  const waiting = !hao && !editing && regAvail.some(j => j.id === baseCode);
+  const baseTaken = !!baseCode && taken.has(baseCode) && !waiting, hasNo = /-\d{2,3}$/.test(pnEff);
   const seqNo = sibs.reduce((m, c) => Math.max(m, c === baseCode ? 1 : +c.slice(baseCode.length + 1)), 0) + 1;
   const useSeq = !editing && !!baseCode && !hasNo && (f.seqOn || baseTaken);
   const autoCode = useSeq ? baseCode+'-'+pad(seqNo) : baseCode;
@@ -6134,8 +6059,8 @@ function ProjectForm({D, pid, pre}){
       if(!ok) return;
       if(f.intake) intakeSave(f.intake, {status: 'assigned', pid: id, aBy: meId() || null, aAt: Date.now(), code: doc.code || '', team: members.map(w => nameOf(D, w)).join(', '), deadline: doc.deadline}, 'nhận booking nội bộ "'+doc.name+'" và lập dự án');
       /* tạo dự án là có folder job trên Drive (khi bảng đã nối Drive và người tạo không dán sẵn link folder) */
-      const autoFolder = () => { if(doc.folder || !regCap('folder') || !JOB_RE.test(code)) return; regFolder(id).then(o => toast(o.ok ? (o.created ? 'Đã tạo folder '+code+' trên Drive' : 'Đã gắn folder '+code+' có sẵn trên Drive') : 'Chưa tạo được folder trên Drive: '+(o.error || 'lỗi')+'. Thử lại bằng nút Tạo folder trên Drive trong trang dự án.', o.ok ? '' : 'warn')); };
-      if(wantReg) regAdd(id, doc).then(o => { toast(o.ok ? 'Đã thêm '+code+' vào Job Register' : o.exists ? code+' đã có trong Job Register' : 'Chưa thêm được vào Job Register: '+(o.error || 'lỗi'), o.ok || o.exists ? '' : 'warn'); if(o.ok || o.exists) autoFolder(); });
+      const autoFolder = () => { if(doc.folder || !regCap('folder') || !JOB_RE.test(code)) return; regFolder(id).then(o => toast(o.ok ? (o.created ? 'Đã tạo folder '+code+' trên Drive' : 'Đã gắn folder '+code+' có sẵn trên Drive') : hao ? 'Chưa tạo được folder trên Drive: '+(o.error || 'lỗi')+'. Thử lại bằng nút Tạo folder trên Drive trong trang dự án.' : 'Chưa tạo được folder trên Drive. '+(regErr(o.error) || 'Nhắn Hào kiểm giúp.'), o.ok ? '' : 'warn')); };
+      if(wantReg) regAdd(id, doc).then(o => { if(!hao){ if(!o.ok && !o.exists) toast(regErr(o.error) || 'Chưa tạo được folder trên Drive, nhắn Hào kiểm giúp.', 'warn'); } else toast(o.ok ? 'Đã thêm '+code+' vào Job Register' : o.exists ? code+' đã có trong Job Register' : 'Chưa thêm được vào Job Register: '+(o.error || 'lỗi'), o.ok || o.exists ? '' : 'warn'); if(o.ok || o.exists) autoFolder(); });
       else if(regMode) autoFolder();
     });
     closeModal(); S.focus = {pid: id, step: null}; location.hash = 'job-'+id;
@@ -6171,12 +6096,12 @@ function ProjectForm({D, pid, pre}){
     </div>`;
   })() : null;
   const reassignBox = editing && teamChanged && TIERS[f.tier] ? html`<label class="check"><input type="checkbox" checked=${tm.reassign} onChange=${e => setTm(Object.assign({}, tm, {reassign: e.target.checked}))}/>${members.length > 1 ? 'Giao lại các bước chưa duyệt theo vai trò mới' : 'Giao lại các bước chưa duyệt cho '+nameOf(D, members[0])}</label>` : null;
-  const regHas = regOn && regAvail.length > 0;
-  const modeBar = editing ? null : html`<div class="pf-mode">
+  const regHas = hao && regOn && regAvail.length > 0;
+  const modeBar = editing || !hao ? null : html`<div class="pf-mode">
       <div class="seg" role="group" aria-label="Job này đã có trong Job Register chưa"><button type="button" class=${regMode ? 'on' : ''} aria-pressed=${regMode} onClick=${() => set('src', 'reg')}>Đã có trong Job Register</button><button type="button" class=${!regMode ? 'on' : ''} aria-pressed=${!regMode} onClick=${() => set('src', 'new')}>Job mới</button></div>
       <${Help} label="hai cách tạo dự án" text=${regMode
         ? 'Thêm dòng trong Job Register trước, rồi '+(regOn ? 'chọn job hoặc dán' : 'dán')+' Job ID ở cột A vào đây. Bảng tự điền khách, loại job'+(regOn ? ', PIC, deadline, folder, job gốc' : '')+'.'
-        : 'Bảng ghép Job ID theo khách và tên dự án.'+(regOn ? ' Khi tạo, bảng thêm dòng này vào Job Register.' : isHao() ? ' Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ Folder trên Drive trong trang dự án.' : '')}/>
+        : 'Bảng ghép Job ID theo khách và tên dự án.'+(regOn ? ' Khi tạo, bảng thêm dòng này vào Job Register.' : ' Job Register chưa kết nối: sau khi tạo, copy các ô ở thẻ Folder trên Drive trong trang dự án.')}/>
       ${regMode && D.cfg.registerUrl ? html`<a class="pf-open" href=${D.cfg.registerUrl} target="_blank" rel="noopener">Mở Job Register</a>` : null}
     </div>`;
   const nameField = html`<div class="field"><label class="lab" for="pf-name">Tên dự án</label><input id="pf-name" class="inp" value=${f.name} placeholder="VD: MoMo - Quỹ - VDO2 (couple sống thử)" onInput=${e => { const v = e.target.value; if(!editing && JOB_RE.test(v.trim()) && !pjIn){ setF(x => Object.assign({}, x, {src: 'reg', name: ''})); pasteJob(v.trim()); toast('Đã chuyển Job ID sang ô Job ID. Đặt tên dễ đọc cho dự án.'); } else set('name', v); }}/></div>`;
@@ -6186,21 +6111,22 @@ function ProjectForm({D, pid, pre}){
   const clientField = html`<div class="field"><label class="lab" for="pf-client">Khách hàng</label>
       <select id="pf-client" class="sel" value=${f.newClient ? '__new' : f.clientCode} onChange=${e => { const v = e.target.value; if(v === '__new') setF(x => Object.assign({}, x, {newClient: true, addClient: true, clientCode: '', client: ''})); else { const c = clients.find(k => k.code === v); setF(x => Object.assign({}, x, {newClient: false, clientCode: v, client: c ? c.name : ''})); } }}>
         <option value="">Chọn khách…</option>${clients.map(c => html`<option key=${c.code} value=${c.code}>${c.name} (${c.code})</option>`)}<option value="__new">Khách mới…</option></select>
-      ${f.newClient ? html`<div class="nc-row"><input class="inp code" value=${f.clientCode} maxlength="5" placeholder="Mã (ACME)" aria-label="Client code (2–5 ký tự)" onInput=${e => setF(x => Object.assign({}, x, {clientCode: cleanCC(e.target.value), addClient: true}))}/><input class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" aria-label="Tên folder khách" onInput=${e => setF(x => Object.assign({}, x, {client: e.target.value, addClient: true}))}/></div><span class="hint">Mã 2–5 chữ in hoa hoặc số. Khách mới phải có trong tab Clients của Job Register trước khi tạo job.</span>` : !clients.length ? html`<span class="hint">Chưa có danh sách khách. Thêm ở Cài đặt, hoặc chọn Khách mới.</span>` : null}
+      ${f.newClient ? html`<div class="nc-row"><input class="inp code" value=${f.clientCode} maxlength="5" placeholder="Mã (ACME)" aria-label="Client code (2–5 ký tự)" onInput=${e => setF(x => Object.assign({}, x, {clientCode: cleanCC(e.target.value), addClient: true}))}/><input class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" aria-label="Tên folder khách" onInput=${e => setF(x => Object.assign({}, x, {client: e.target.value, addClient: true}))}/></div><span class="hint">Mã 2–5 chữ in hoa hoặc số. ${hao ? 'Khách mới phải có trong tab Clients của Job Register trước khi tạo job.' : 'Tạo xong nhắn Hào thêm khách này để có folder trên Drive.'}</span>` : !clients.length ? html`<span class="hint">Chưa có danh sách khách. Thêm ở Cài đặt, hoặc chọn Khách mới.</span>` : null}
     </div>`;
-  /* job đã có trong Job Register: chọn hoặc dán Job ID, bảng đọc khách và loại job từ mã */
+  /* job đã có Job ID: Hào chọn trong Job Register hoặc dán, người khác chỉ dán; bảng đọc khách và loại job từ mã */
   const regField = html`<div class="field"><label class="lab" for="pf-jobin">Job ID</label>
       <div class=${'pf-pick'+(regHas ? '' : ' one')}>
         ${regHas ? html`<select class="sel" value=${f.regPick ? f.jobIn : ''} aria-label="Chọn job trong Job Register" onChange=${e => { const j = regAvail.find(x => x.id === e.target.value); if(j) useJob(j); }}><option value="">Chọn job (${regAvail.length} chưa lên bảng)…</option>${regAvail.map(j => html`<option key=${j.id} value=${j.id}>${j.id}, ${j.status}${j.pic ? ', '+j.pic : ''}</option>`)}</select>` : null}
-        <input id="pf-jobin" class="inp code" value=${f.jobIn} placeholder=${regHas ? 'hoặc dán Job ID ở cột A' : 'Dán Job ID ở cột A, VD 2611_ACME_Demo-TVC'} aria-label="Job ID trong Job Register" onInput=${e => pasteJob(e.target.value)}/>
+        <input id="pf-jobin" class="inp code" value=${f.jobIn} placeholder=${regHas ? 'hoặc dán Job ID ở cột A' : (hao ? 'Dán Job ID ở cột A' : 'Dán Job ID')+', VD 2611_ACME_Demo-TVC'} aria-label=${hao ? 'Job ID trong Job Register' : 'Job ID có sẵn'} onInput=${e => pasteJob(e.target.value)}/>
       </div>
-      ${pjIn ? html`<div class="jid-sum"><span>Kick-off <b class="code">${pjIn.yymm}</b></span><span>Client <b class="code">${pjIn.cc}</b>${pjIn.cc === INT_CODE ? ' (nội bộ)' : regCli ? ' ('+regCli+')' : ''}</span><span>Project <b class="code">${pjIn.pn}</b></span>${rjIn ? html`<span>Register: <b>${rjIn.status}</b>${rjIn.pic ? ', '+rjIn.pic : ''}</span>` : null}</div>
-          ${dup ? html`<span class="hint bad-t">Đã có dự án trên bảng dùng Job ID này.</span>` : regOn && !rjIn ? html`<span class="hint warn-t">Chưa thấy Job ID này trong Job Register. Kiểm tra lại, hoặc chọn "Job mới".</span>` : null}`
+      ${pjIn ? html`<div class="jid-sum"><span>Kick-off <b class="code">${pjIn.yymm}</b></span><span>Client <b class="code">${pjIn.cc}</b>${pjIn.cc === INT_CODE ? ' (nội bộ)' : regCli ? ' ('+regCli+')' : ''}</span><span>Project <b class="code">${pjIn.pn}</b></span>${rjIn && hao ? html`<span>Register: <b>${rjIn.status}</b>${rjIn.pic ? ', '+rjIn.pic : ''}</span>` : null}</div>
+          ${dup ? html`<span class="hint bad-t">Đã có dự án trên bảng dùng Job ID này.</span>` : regOn && !rjIn ? html`<span class="hint warn-t">${hao ? 'Chưa thấy Job ID này trong Job Register. Kiểm tra lại, hoặc chọn "Job mới".' : 'Chưa thấy Job ID này. Kiểm tra lại, hoặc để bảng ghép mã mới.'}</span>` : null}`
         : f.jobIn.trim() ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, VD 2611_ACME_Demo-TVC.</span>` : null}
+      ${hao ? null : html`<div><button type="button" class="btn xs" onClick=${() => set('src', 'new')}>Để bảng ghép mã mới</button></div>`}
     </div>`;
-  const regClientField = regMode && ext && pjIn && !regCli ? html`<div class="field"><label class="lab" for="pf-cname">Khách hàng</label><input id="pf-cname" class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" onInput=${e => set('client', e.target.value)}/><span class="hint">${regOn ? 'Client code '+pjIn.cc+' chưa có trong tab Clients của Job Register.' : 'Client code '+pjIn.cc+' chưa có trong danh sách khách của bảng. Ghi tên folder khách để thêm.'}</span></div>` : null;
+  const regClientField = regMode && ext && pjIn && !regCli ? html`<div class="field"><label class="lab" for="pf-cname">Khách hàng</label><input id="pf-cname" class="inp" value=${f.client} placeholder="Tên folder khách, viết đầy đủ" onInput=${e => set('client', e.target.value)}/><span class="hint">${regOn && hao ? 'Client code '+pjIn.cc+' chưa có trong tab Clients của Job Register.' : 'Client code '+pjIn.cc+' chưa có trong danh sách khách của bảng. Ghi tên folder khách để thêm.'}</span></div>` : null;
   /* job mới hoặc đang sửa: Job ID ghép sẵn, bấm Sửa mới mở ba phần của mã */
-  const jidField = f.jidMode === 'auto' ? html`<div class="field"><span class="lab">Job ID<${Help} label="Job ID" text=${'Theo Job Register: YYMM_CLIENTCODE_Project-Name. Kick-off là tháng ký quote hoặc confirm job, không lấy tháng giao.'+(editing || !regOn ? ' Dòng trong Job Register phải có đúng ba giá trị này để cột A ra cùng Job ID.' : '')}/></span>
+  const jidField = f.jidMode === 'auto' ? html`<div class="field"><span class="lab">Job ID<${Help} label="Job ID" text=${(hao ? 'Theo Job Register: ' : 'Dạng ')+'YYMM_CLIENTCODE_Project-Name. Kick-off là tháng ký quote hoặc confirm job, không lấy tháng giao.'+(hao && (editing || !regOn) ? ' Dòng trong Job Register phải có đúng ba giá trị này để cột A ra cùng Job ID.' : '')}/></span>
       <div class="out pf-jid"><code class=${(dup ? 'bad-t' : '')+(code ? '' : ' pf-none')}>${code || (ext ? 'Chọn khách hàng và nhập tên dự án' : 'Nhập tên dự án')}</code>${code ? html`<${CopyBtn} text=${code} label="Copy Job ID"/>` : null}<button type="button" class="btn sm" aria-expanded=${jidOpen} aria-controls="pf-jid-b" onClick=${() => setJidOpen(!jidOpen)}>${jidOpen ? 'Xong' : 'Sửa'}</button></div>
       ${jidOpen ? html`<div class="pf-jid-b" id="pf-jid-b">
         <div class="jid-parts">
@@ -6212,16 +6138,16 @@ function ProjectForm({D, pid, pre}){
           <label class="check"><input type="checkbox" checked=${useSeq} disabled=${baseTaken || hasNo} onChange=${e => set('seqOn', e.target.checked)}/>Đánh số trong tháng (-01, -02…)</label>
           ${sibs.length ? html`<span class="hint">Tháng ${f.yymm} đã có: ${sibs.map(c => html`<span key=${c} class="code">${c.slice(baseCode.length) || '(không số)'}</span>`).reduce((a, x, i) => i ? a.concat([', ', x]) : [x], [])}</span>` : useSeq ? html`<span class="hint">Chưa có job cùng tên trong tháng ${f.yymm}, bắt đầu từ -01.</span>` : null}
         </div>` : null}
-        ${editing ? html`<div><button type="button" class="btn xs" onClick=${() => setF(x => Object.assign({}, x, {jidMode: 'manual', jidText: code || x.jidText}))}><${Ic} n="edit" s=${14}/>Dán Job ID có sẵn</button></div>` : null}
+        ${editing || !hao ? html`<div><button type="button" class="btn xs" onClick=${() => { setJidOpen(false); setF(x => Object.assign({}, x, editing ? {jidMode: 'manual', jidText: code || x.jidText} : {src: 'reg', jobIn: '', regPick: false})); }}><${Ic} n="edit" s=${14}/>Dán Job ID có sẵn</button></div>` : null}
       </div>` : null}
       ${!editing && baseTaken ? html`<span class="hint warn-t">Đã có ${baseCode}, bảng lấy số tiếp theo.</span>` : null}
-      ${editing && p0.code && p0.code !== code ? html`<span class="hint warn-t">Folder đã tạo theo Job ID cũ thì chạy Đồng bộ trong Job Register.</span>` : null}
+      ${editing && p0.code && p0.code !== code ? html`<span class="hint warn-t">${hao ? 'Folder đã tạo theo Job ID cũ thì chạy Đồng bộ trong Job Register.' : 'Folder trên Drive còn theo Job ID cũ, nhắn Hào đổi giúp.'}</span>` : null}
       ${dup ? html`<span class="hint bad-t">Job ID trùng với dự án khác.</span>` : null}
-      ${!editing && regOn ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm vào Job Register khi tạo</label>` : null}
+      ${!editing && regOn && hao ? html`<label class="check"><input type="checkbox" checked=${f.addReg} onChange=${e => set('addReg', e.target.checked)}/>Thêm vào Job Register khi tạo</label>` : null}
     </div>`
     : html`<div class="field"><label class="lab" for="pf-jid">Job ID</label>
       <input id="pf-jid" class="inp code" value=${f.jidText} placeholder="VD 2611_ACME_Demo-TVC" onInput=${e => set('jidText', e.target.value.trim())}/>
-      ${legacy ? html`<span class="hint warn-t">Mã cũ, chưa theo Job Register. Dán Job ID từ cột A của Job Register, hoặc tạo theo chuẩn mới.</span>`
+      ${legacy ? html`<span class="hint warn-t">${hao ? 'Mã cũ, chưa theo Job Register. Dán Job ID từ cột A của Job Register, hoặc tạo theo chuẩn mới.' : 'Mã cũ, chưa theo chuẩn mới. Dán Job ID mới, hoặc bấm Tạo theo chuẩn mới.'}</span>`
         : code && !JOB_RE.test(code) ? html`<span class="hint bad-t">Job ID cần dạng YYMM_CLIENTCODE_Project-Name, chỉ chữ không dấu, số và gạch ngang.</span>`
         : codeCc && isExt && cc && codeCc !== cc ? html`<span class="hint warn-t">Client code trong Job ID (${codeCc}) khác khách đã chọn (${cc}).</span>` : null}
       ${dup ? html`<span class="hint bad-t">Job ID trùng với dự án khác.</span>` : null}
@@ -6235,7 +6161,7 @@ function ProjectForm({D, pid, pre}){
       <div class="modal-b">
       <section class="pf-s" aria-label="Job và tên dự án">
         ${modeBar}
-        ${regMode ? html`${regField}${nameField}${ext ? regClientField : kindField}`
+        ${regMode ? html`${hao ? html`${regField}${nameField}` : html`${nameField}${regField}`}${ext ? regClientField : kindField}`
           : html`${editing ? html`<div class="pf-name-r">${nameField}${statusField}</div>` : nameField}
             <div class="grid2 al-top">${useField}${ext ? clientField : kindField}</div>
             ${jidField}`}
@@ -6256,7 +6182,7 @@ function ProjectForm({D, pid, pre}){
         ${!more && creditBad ? html`<span class="hint bad-t">Credit dự kiến: các account không đủ chỗ. Mở Thêm chi tiết để chọn account.</span>` : null}
         ${more ? html`<div class="pf-more-b" id="pf-more-b">
           <div class="grid2 al-top">
-            <div class="field"><label class="lab" for="pf-type">Type trong Job Register</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
+            <div class="field"><label class="lab" for="pf-type">${hao ? 'Type trong Job Register' : 'Type'}</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
             <div class="field"><label class="lab" for="pf-parent">Job gốc<${Help} label="Job gốc" text="Chỉ chọn khi khách có PO hoặc báo giá mới (extend, book lại). Revision trong cùng báo giá thì nộp version mới, không tạo job."/></label>
               <select id="pf-parent" class="sel" value=${f.parent} onChange=${e => set('parent', e.target.value)}><option value="">Không có, đây là job mới</option>${parents.map(x => html`<option key=${x.id} value=${x.code}>${x.code}</option>`)}${f.parent && !parents.some(x => x.code === f.parent) ? html`<option value=${f.parent}>${f.parent}</option>` : null}</select></div>
           </div>
@@ -6472,7 +6398,7 @@ function IntakeForm({D, id, me}){
       <div class="field"><label class="lab" for="in-name">Tên việc</label><input id="in-name" class="inp" value=${f.name} placeholder="VD: Content ads Trâm, Showcase AI tháng 12" onInput=${e => set('name', e.target.value)}/>${f.name.trim() ? html`<span class="hint">Job ID dự kiến: <span class="code">${ymOf(D.t)}_MX_${intakePname({name: f.name, kind: f.kind === 'Khác' ? f.kindOther : f.kind, by: b0 ? b0.by : me, req: f.req})}-NN</span></span>` : html`<span class="hint">Ghi loại việc và cho ai, VD "Content ads Trâm": Job ID sẽ là ${ymOf(D.t)}_MX_ContentAds-Tram-01.</span>`}</div>
       <div class="grid2 al-top">
         <div class="field"><label class="lab" for="in-kind">Loại việc</label><select id="in-kind" class="sel" value=${kinds} onChange=${e => set('kind', e.target.value)}>${IN_KINDS.map(k => html`<option key=${k} value=${k}>${k}</option>`)}</select>${kinds === 'Khác' ? html`<input class="inp" value=${f.kind === 'Khác' ? f.kindOther : (IN_KINDS.indexOf(f.kind) < 0 ? f.kind : f.kindOther)} placeholder="Ghi loại việc" aria-label="Loại việc khác" onInput=${e => setF(x => Object.assign({}, x, {kind: 'Khác', kindOther: e.target.value}))}/>` : null}</div>
-        <div class="field"><label class="lab" for="in-type">Type trong Job Register</label><select id="in-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
+        <div class="field"><label class="lab" for="in-type">${isHao() ? 'Type trong Job Register' : 'Type'}</label><select id="in-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
       </div>
       <div class="grid2 al-top">
         <div class="field"><label class="lab" for="in-req">Người hoặc bộ phận yêu cầu</label><input id="in-req" class="inp" value=${f.req} placeholder="VD: Marketing, anh Minh" onInput=${e => set('req', e.target.value)}/></div>
@@ -6522,7 +6448,7 @@ function IntakeView({D, me}){
   const parked = all.filter(b => b.status === 'hold' || b.status === 'declined').sort((a, b) => (b.dAt || 0) - (a.dAt || 0));
   const [showPark, setShowPark] = useState(false);
   return html`
-    <div class="ph"><div class="ph-t"><h1>Booking nội bộ</h1><${Help} label="trang Booking nội bộ" text=${req ? 'Gửi yêu cầu: tên việc, brief, hạn xong, bản giao. Hào hoặc Hiếu nhận, chọn người làm và hạn giao. Yêu cầu chuyển sang Đã giao kèm người làm và tiến độ; bị hoãn hay từ chối thì có lý do.' : 'Ai cũng gửi được yêu cầu. '+(lead ? 'Bạn' : 'Hào hoặc Hiếu')+' nhận, chọn quy trình, người làm, thời gian; bảng tạo dự án và Job ID YYMM_MX_…'+(S.reg.state === 'ok' ? ', tự thêm dòng vào Job Register.' : '.')}/></div>
+    <div class="ph"><div class="ph-t"><h1>Booking nội bộ</h1><${Help} label="trang Booking nội bộ" text=${req ? 'Gửi yêu cầu: tên việc, brief, hạn xong, bản giao. Hào hoặc Hiếu nhận, chọn người làm và hạn giao. Yêu cầu chuyển sang Đã giao kèm người làm và tiến độ; bị hoãn hay từ chối thì có lý do.' : 'Ai cũng gửi được yêu cầu. '+(lead ? 'Bạn' : 'Hào hoặc Hiếu')+' nhận, chọn quy trình, người làm, thời gian; bảng tạo dự án và Job ID YYMM_MX_…'+(S.reg.state === 'ok' && isHao() ? ', tự thêm dòng vào Job Register.' : '.')}/></div>
       ${canBook() ? html`<button type="button" class="btn primary" onClick=${() => openModal({type: 'intake'})}><${Ic} n="plus" s=${18}/>Gửi yêu cầu</button>` : null}</div>
     <section class="panel flush" aria-label="Chờ nhận">
       <div class="panel-h"><h2>${req ? 'Đang chờ nhận' : 'Chờ nhận'} <span class=${'badge-n'+(fresh.length ? ' wait' : '')}>${fresh.length}</span></h2></div>
@@ -7471,8 +7397,8 @@ function SoJobView({D, me}){
       </tr>`; })}</tbody></table></div>`;
   }
   return html`
-    <div class="ph"><div class="ph-t"><h1>Sổ job</h1><${Help} label="trang Sổ job" text=${'Bảng tổng mọi job như sheet Job Register: mã job, khách, người làm, credit'+(money ? ', tiền job' : '')+'. Dữ liệu lấy từ các dự án lưu trên web. Bấm tiêu đề cột để sắp xếp, bấm một dòng để mở job.'+(money ? ' Cột Tiền job chỉ hiện với Hào và người có quyền Khách hàng.' : '')}/></div>
-      <div class="acts">${D.cfg.registerUrl ? html`<a class="btn" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${17}/>Mở sheet Job Register</a>` : null}${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(sjTSV(D, sorted, money))}><${Ic} n="copy" s=${17}/>Copy sang Sheets</button>` : null}</div></div>
+    <div class="ph"><div class="ph-t"><h1>Sổ job</h1><${Help} label="trang Sổ job" text=${'Bảng tổng mọi job'+(isHao() ? ' như sheet Job Register' : '')+': mã job, khách, người làm, credit'+(money ? ', tiền job' : '')+'. Dữ liệu lấy từ các dự án lưu trên web. Bấm tiêu đề cột để sắp xếp, bấm một dòng để mở job.'+(money ? ' Cột Tiền job chỉ hiện với Hào và người có quyền Khách hàng.' : '')}/></div>
+      <div class="acts">${D.cfg.registerUrl && isHao() ? html`<a class="btn" href=${D.cfg.registerUrl} target="_blank" rel="noopener"><${Ic} n="ext" s=${17}/>Mở sheet Job Register</a>` : null}${isHao() ? html`<button type="button" class="btn" onClick=${() => copyText(sjTSV(D, sorted, money))}><${Ic} n="copy" s=${17}/>Copy sang Sheets</button>` : null}</div></div>
     <div class="toolbar sj-f">
       <div class="search"><${Ic} n="search" s=${18}/><input class="inp" type="search" placeholder="Tìm tên job, mã job, khách, người làm" value=${f.q} onInput=${e => up({q: e.target.value})} aria-label="Tìm job"/></div>
       <select class="sel auto" value=${f.per} onChange=${e => up({per: e.target.value})} aria-label="Lọc theo tháng kick-off"><option value="">Mọi tháng</option>${yrs.map(y => html`<option key=${'y'+y} value=${'y'+y}>Cả năm 20${y}</option>`)}${yms.map(x => html`<option key=${x} value=${'m'+x}>Tháng ${sjYm(x)}</option>`)}</select>
