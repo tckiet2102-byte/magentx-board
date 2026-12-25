@@ -449,7 +449,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .fin-notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-md);color:var(--ink)}
 .fin-notes li.warn{color:var(--wait)}
 .pool-row > td{background:var(--subtle)}
-.pool-ask{display:flex;flex-direction:column;gap:10px;max-width:640px;padding:4px 0}
+.pool-ask{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0;padding:4px 0}
 .pool-ask .field{gap:6px}
 .pool-out{display:flex;flex-direction:column;gap:10px;padding:18px 22px 22px;border-top:1px solid var(--rule)}
 .pool-out h3{display:flex;align-items:center;gap:9px;margin:0;font-size:var(--fs-lg)}
@@ -693,6 +693,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .meter.sm{height:5px}
 .lane-upd{display:flex;flex-direction:column;gap:6px;margin-top:2px}
 .tform{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.lane-rs{margin:0;font-size:var(--fs-sm);font-weight:600}
 .lane-last{margin:0;font-size:var(--fs-sm);color:var(--ink-3)}
 .lane-bk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .lane-bk > li{display:flex;flex-direction:column;gap:8px;padding:8px 0;border-top:1px dashed var(--rule)}
@@ -825,6 +826,22 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .acc-more{gap:4px;color:var(--ink-2)}
 .acc-more svg{transition:transform .15s}
 .acc.open .acc-more svg{transform:rotate(180deg)}
+.acc-rst{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.rst-f{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,auto);justify-content:start;gap:12px 20px}
+.rst-f .seg{background:none;box-shadow:none;padding:0}
+.rst-f .seg button{background:var(--surface);box-shadow:inset 0 0 0 1px var(--field)}
+.rst-f .seg button.on{background:var(--action-soft);box-shadow:inset 0 0 0 1px var(--action)}
+.burn > ul,.burn li > ul{list-style:none;margin:0;padding:0}
+.burn > ul > li{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:8px 32px;align-items:start;padding:12px 22px;border-top:1px solid var(--rule)}
+.burn > ul > li > p{margin:0;line-height:28px}
+.bn-a{display:flex;align-items:baseline;gap:12px;line-height:28px}
+.bn-a .code{font-size:var(--fs-lg)}
+.bn-a > span{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.bn-a .num{font-size:var(--fs-h3);font-variant-numeric:tabular-nums}
+.burn li > ul{display:flex;flex-direction:column;gap:8px}
+.burn li > ul > li{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;min-height:28px}
+.bn-j{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-width:0}
+.bn-j a{font-weight:600}
 .acc-det{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .acc-det .acc-mail{margin-top:0}
 .acc-det .cell-actions{margin-top:4px;display:flex;flex-wrap:wrap;gap:6px}
@@ -845,10 +862,12 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .eq .meta.bad{color:var(--bad);font-weight:600}
 .eq.fin .eq-n{color:var(--action)}
 .eq.fin.bad .eq-n{color:var(--bad)}
-.acc-pool{grid-column:1 / -1;margin:0 -22px -20px;padding:14px 22px;background:var(--subtle);border-top:1px solid var(--rule)}
+.acc-pool{grid-column:1 / -1;margin:0 -22px -16px;padding:14px 22px;background:var(--subtle);border-top:1px solid var(--rule)}
 @media (max-width:1100px){.acc{grid-template-columns:minmax(0,1fr);gap:10px}.acc-id{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}.acc-top{flex:1 1 100%}.acc-top .sp{flex:1}.acc-det{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:0}.acc-det .cell-actions{margin:0}}
 @media (max-width:640px){
   .acc{padding:14px 16px}
+  .rst-f{grid-template-columns:minmax(0,1fr)}
+  .burn > ul > li{grid-template-columns:minmax(0,1fr);padding:12px 16px}
   .acc-det{flex-direction:column;align-items:flex-start}
   .acc-eq{grid-template-columns:minmax(0,1fr);gap:0}
   .eq{grid-template-columns:16px minmax(0,1fr) auto;column-gap:8px;padding:9px 0;border-top:1px dashed var(--rule)}
@@ -859,7 +878,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
   .eq > .eq-n{grid-column:3;grid-row:1;font-size:var(--fs-h2);text-align:right;align-self:baseline}
   .eq.fin{border-top:1px solid var(--rule)}
   .eq.fin > .eq-l{font-weight:700}
-  .acc-pool{margin:0 -16px -16px;padding:14px 16px}
+  .acc-pool{margin:0 -16px -14px;padding:14px 16px}
 }
 .cap-tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
 .acc-mail{display:flex;align-items:center;gap:6px;margin-top:4px}
@@ -1821,6 +1840,34 @@ function periodFor(resetDay, s){
   const en = clampDay(st.getFullYear(), st.getMonth()+1, resetDay);
   return {start: ymd(st), end: ymd(en)};
 }
+/* ---------- Kỳ credit của account ----------
+   Bình thường bảng tự sang kỳ mới lúc 0 giờ ngày reset dự kiến: ngày resetDay hằng tháng (gói tháng), hoặc 30 ngày một lần khi cyc = 30 (gói năm của Higgsfield, nên mỗi tháng sớm dần).
+   Account reset sớm hơn dự kiến thì Hào bấm Reset (AccReset): rs.<key> = {at, next, by, ts, left, prev} là lần reset thật. Kỳ cũ hết lúc at, kỳ mới chạy tới ngày next, sau đó lại theo chu kỳ dự kiến.
+   perAt trả kỳ chứa thời điểm ms: {start, end: ngày (end là ngày reset kế tiếp), a, z: mốc giờ, a <= ms < z}. */
+const DAY_MS = 864e5;
+const msOf = s => parse(s).getTime();
+const dayOf = ms => ymd(new Date(ms));
+/* giờ của một lần ghi: giờ thật khi đúng ngày ghi; dữ liệu chỉ có ngày thì tính giữa trưa */
+const whenOf = (d, at) => +at > 1e12 && dayOf(+at) === d ? +at : msOf(d) + DAY_MS / 2;
+const rdOf = a => Math.min(31, Math.max(1, toInt(a.resetDay) || 1));
+const resetsOf = a => Object.keys(a.rs || {}).filter(k => a.rs[k] && +a.rs[k].at > 0).map(k => Object.assign({}, a.rs[k], {k, at: +a.rs[k].at})).sort((x, y) => x.at - y.at);
+/* ngày reset dự kiến kế tiếp sau một lần reset ngày d (gói tháng: bỏ qua ngày dự kiến sát ngay sau một lần reset sớm) */
+function nextReset(a, d){
+  if(+a.cyc === 30) return addDays(d, 30);
+  const e = periodFor(rdOf(a), d).end;
+  return diffDays(d, e) < 15 ? periodFor(rdOf(a), e).end : e;
+}
+function perAt(a, ms){
+  const rs = resetsOf(a); let i = rs.length - 1; while(i >= 0 && rs[i].at > ms) i--;
+  let x, y;
+  if(i < 0){ const q = periodFor(rdOf(a), dayOf(ms)); x = msOf(q.start); y = msOf(q.end); }
+  else {
+    x = rs[i].at; y = rs[i].next ? msOf(rs[i].next) : 0; if(!(y > x)) y = msOf(nextReset(a, dayOf(x)));
+    while(y <= ms){ x = y; y = msOf(nextReset(a, dayOf(x))); }
+  }
+  if(rs[i + 1] && rs[i + 1].at < y) y = rs[i + 1].at;
+  return {start: dayOf(x), end: dayOf(y), a: x, z: y};
+}
 function hashSlot(s){ let x = 0; for(const c of String(s)) x = (x*31 + c.charCodeAt(0)) | 0; return (Math.abs(x) % 7) + 1; }
 function safeUrl(u){ return !!u && /^https?:\/\//i.test(String(u).trim()); }
 function shortUrl(u){ const s = String(u||'').replace(/^https?:\/\//,'').replace(/^www\./,''); return s.length > 48 ? s.slice(0,46)+'…' : s; }
@@ -2011,14 +2058,17 @@ function notifyOS(title, body, tag, go){
    notifItems tính từ dữ liệu đang có (không lưu thêm gì vào database). Đã xem lưu trên máy: localStorage mx.nseen.<người>.
    Lúc mở bảng: một popup gom việc chờ chưa xem; trong lúc mở bảng: mỗi việc mới một popup, kèm thông báo của máy khi đang ở tab khác.
    Việc do chính mình tạo (self) có trong danh sách chuông nhưng không bật popup. */
-const NK = {asg: ['doing', 'Dự án mới giao cho bạn', 'Mở dự án', 'dự án mới giao cho bạn'], qc: ['review', 'Bản chờ bạn duyệt', 'Xem để duyệt', 'bản chờ bạn duyệt'], bk: ['review', 'Credit chờ duyệt', 'Xem booking', 'booking credit chờ duyệt'], in: ['doing', 'Booking nội bộ chờ nhận', 'Xem yêu cầu', 'booking nội bộ chờ nhận'], kh: ['review', 'Khách cần nhắc, tiền quá hạn', 'Mở', 'việc khách hàng']};
-const N_ORDER = ['asg', 'qc', 'bk', 'in', 'kh'];
+const NK = {asg: ['doing', 'Dự án mới giao cho bạn', 'Mở dự án', 'dự án mới giao cho bạn'], qc: ['review', 'Bản chờ bạn duyệt', 'Xem để duyệt', 'bản chờ bạn duyệt'], bk: ['review', 'Credit chờ duyệt', 'Xem booking', 'booking credit chờ duyệt'], mv: ['doing', 'Đổi account để gen', 'Mở dự án', 'job đổi account'], rs: ['review', 'Credit sắp phí', 'Xem credit', 'việc credit sắp phí'], in: ['doing', 'Booking nội bộ chờ nhận', 'Xem yêu cầu', 'booking nội bộ chờ nhận'], kh: ['review', 'Khách cần nhắc, tiền quá hạn', 'Mở', 'việc khách hàng']};
+const N_ORDER = ['asg', 'mv', 'qc', 'bk', 'rs', 'in', 'kh'];
 function notifItems(D, me){
   if(!me || isReq(me) || !S.firstData) return [];
   const out = [];
   D.myNew.forEach(p => { const a = p.asg[me]; out.push({k: 'a:'+p.id+':'+a.at, kind: 'asg', at: +a.at || 0, by: a.by, text: nameOf(D, a.by)+' giao '+(a.steps && a.steps.length ? 'bước '+a.steps.map(x => STEP[x] ? STEP[x].no : x).join(', ')+' trong ' : '')+p.name, go: () => openJob(p.id, a.steps && a.steps.length ? a.steps[0] : null)}); });
   uniqSteps(D.qcPending.filter(q => q.reviewer === me)).forEach(q => { out.push({k: 'q:'+q.p.id+':'+q.st.id+':'+q.st.ver, kind: 'qc', at: +q.st.subAt || 0, by: q.st.subBy, text: (q.st.subBy ? nameOf(D, q.st.subBy)+' nộp ' : '')+q.st.def.no+' '+q.st.def.name+' '+vTag(q.st.ver)+', '+q.p.name, go: () => openJob(q.p.id, q.st.id)}); });
   if(canApproveBooking()) D.bookings.filter(b => b.status === 'open' && !b.approved && b.acc).forEach(b => { const a = D.amap[b.acc]; out.push({k: 'b:'+b.pid+':'+b.bid, kind: 'bk', at: +b.n > 1e12 ? +b.n : 0, by: b.by || null, text: b.p.name+': book '+fN(b.est)+' credit ở '+(a ? a.code : '')+(b.chk.k === 'VƯỢT CAP' ? ', vượt cap' : ''), go: () => openJob(b.pid)}); });
+  /* phần credit vừa được chuyển sang account khác mà chưa gen: báo cho người làm trong job biết gen ở account nào, tới ngày nào */
+  D.bookings.filter(b => b.status === 'open' && b.approved && b.mv && b.mv.fr !== b.acc && !b.used && b.per && b.per.z > D.now && D.amap[b.acc] && inProj(b.p, me)).forEach(b => { out.push({k: 'm:'+b.pid+':'+b.bid+':'+b.mv.at, kind: 'mv', at: +b.mv.at || 0, by: b.mv.by || null, text: b.p.name+': gen '+fN(b.est)+' credit ở '+D.amap[b.acc].code+' trước '+fD(b.per.end), go: () => openJob(b.pid)}); });
+  if(canCredit()){ const bn = burnPlan(D); if(bn.length) out.push({k: 'r:'+bn.map(x => x.a.id+x.a.m.per.end).join(','), kind: 'rs', at: 0, by: null, text: bn.map(x => x.a.code).join(', ')+' còn '+fN(sum(bn.map(x => x.idle)))+' credit chưa job nào dùng, reset '+(bn.length > 1 ? 'từ ' : '')+fD(bn[0].a.m.per.end), go: () => { location.hash = 'credit'; }}); }
   if(can(me, 'take')) Object.keys(S.intake || {}).forEach(k => { const b = S.intake[k]; if(b && b.status === 'new' && b.name) out.push({k: 'i:'+k, kind: 'in', at: +b.at || 0, by: b.by, text: nameOf(D, b.by)+' gửi "'+b.name+'"'+(b.due ? ', cần trước '+fD(b.due) : ''), go: () => { location.hash = 'noi-bo'; }}); });
   khNotif(D, me).forEach(x => out.push(x));
   out.forEach(x => { x.self = !!x.by && x.by === me; });
@@ -2197,6 +2247,7 @@ function logDescBooking(o, old, add){
   const acc = id => (id && S.accounts[id] && S.accounts[id].code) || 'chưa chọn account';
   if(o === null){ if(old) add('credit', 'xóa booking '+fN(old.est)+' credit ở '+acc(old.acc)); return; }
   if(!o || typeof o !== 'object') return;
+  if(o.mv){ add('credit', o.acc === o.mv.fr ? 'book tiếp '+fN(o.mv.n)+' credit chưa gen ở '+acc(o.acc)+' kỳ mới' : 'chuyển '+fN(o.mv.n)+' credit chưa gen từ '+acc(o.mv.fr)+' sang '+acc(o.acc)); return; }
   if(!old){ if('est' in o) add('credit', 'book '+fN(o.est)+' credit ở '+acc(o.acc)); return; }
   if('approved' in o && !logSame(!!o.approved, !!old.approved)) add('credit', (o.approved ? 'duyệt booking ' : 'bỏ duyệt booking ')+fN(old.est)+' credit ở '+acc(o.acc || old.acc));
   /* dòng có tot là một phần của lần "cập nhật tổng": logDescProject ghi gộp một dòng cho cả lần đó */
@@ -2224,7 +2275,9 @@ function logDescProject(pid, patch){
     if(k === 'steps'){ Object.keys(v || {}).forEach(sid => logDescStep(sid, v[sid], (raw.steps || {})[sid] || {}, add, bk)); return; }
     if(k === 'gates'){ Object.keys(v || {}).forEach(g => { const o = v[g], lb = GATES[g] ? GATES[g].label : g, was = (raw.gates || {})[g] || {}; if(!o) return; if('ok' in o && !logSame(!!o.ok, !!was.ok)) add('project', (o.ok ? 'xác nhận ' : 'bỏ xác nhận ')+lb); if('paid' in o && !logSame(!!o.paid, !!was.paid)) add('project', (o.paid ? 'đánh dấu đã thu tiền ' : 'bỏ đánh dấu thu tiền ')+lb); }); return; }
     if(k === 'bookings'){
-      Object.keys(v || {}).forEach(b => logDescBooking(v[b], (raw.bookings || {})[b], add));
+      /* lần book nhường phần chưa gen (mv.b) đã có trong dòng "chuyển … credit" */
+      const from = {}; Object.keys(v || {}).forEach(b => { if(v[b] && v[b].mv && v[b].mv.b) from[v[b].mv.b] = 1; });
+      Object.keys(v || {}).forEach(b => { if(!from[b]) logDescBooking(v[b], (raw.bookings || {})[b], add); });
       /* cập nhật tổng credit (có thể chia vào nhiều booking cùng account): một dòng mỗi lần */
       const tg = {}, accC = id => (id && S.accounts[id] && S.accounts[id].code) || 'chưa chọn account';
       Object.keys(v || {}).forEach(b => { const o = v[b], old = (raw.bookings || {})[b]; if(!o || !o.usage || !old) return; Object.keys(o.usage).forEach(u => { const x = o.usage[u], was = (old.usage || {})[u];
@@ -2279,14 +2332,20 @@ function logDescStaff(sid, patch){
   });
   return out;
 }
-const LOG_AF = {code:'mã', email:'email', resetDay:'ngày reset', perPeriod:'credit mỗi kỳ', topup:'top-up', scope:'phạm vi dùng', note:'ghi chú', active:'đang dùng'};
+const LOG_AF = {code:'mã', email:'email', resetDay:'ngày reset', cyc:'chu kỳ reset', perPeriod:'credit mỗi kỳ', topup:'top-up', scope:'phạm vi dùng', note:'ghi chú', active:'đang dùng'};
 function logDescAccount(aid, patch){
   const old = S.accounts[aid], code = (old && old.code) || patch.code || aid, out = [];
   if(!old) return [{t: 'credit', text: 'thêm account '+code}];
+  /* reset: một dòng cho cả lần bấm (số còn, ngày reset kế tiếp, phần kỳ cũ bỏ phí) */
+  if(patch.rs){ const was = old.rs || {}; Object.keys(patch.rs).forEach(k => { const r = patch.rs[k];
+    if(r === null){ if(was[k]) out.push({t: 'credit', text: 'hoàn tác reset '+code}); }
+    else if('balance' in patch) out.push({t: 'credit', text: 'reset '+code+': còn '+fN(patch.balance)+' trên Higgsfield, reset kế tiếp '+fD(r.next)+(r.left > 0 ? ', kỳ cũ bỏ phí '+fN(r.left) : '')});
+    else if(r.next) out.push({t: 'credit', text: 'đổi ngày reset kế tiếp của '+code+' thành '+fD(r.next)}); });
+    if('balance' in patch) return out; }
   if('balance' in patch && !logSame(patch.balance, old.balance)) out.push({t: 'credit', text: patch.balance === null ? 'xóa số credit còn của '+code : 'cập nhật credit còn của '+code+': '+fN(patch.balance)+(old.balance !== null && old.balance !== undefined ? ' (trước đó '+fN(old.balance)+')' : '')});
   if('active' in patch && !logSame(patch.active !== false, old.active !== false)) out.push({t: 'credit', text: patch.active === false ? 'loại account '+code+' khỏi pool'+(patch.outReason ? ': '+logQ(patch.outReason) : '') : 'đưa account '+code+' lại vào pool'});
   else if('outReason' in patch && patch.outReason && !logSame(patch.outReason, old.outReason)) out.push({t: 'credit', text: 'sửa lý do ngoài pool của '+code+': '+logQ(patch.outReason)});
-  const f = Object.keys(patch).filter(k => k !== 'active' && LOG_AF[k] && !logSame(patch[k], old[k])).map(k => LOG_AF[k]);
+  const f = Object.keys(patch).filter(k => k !== 'active' && !(k === 'cyc' && patch.rs) && LOG_AF[k] && !logSame(patch[k], old[k])).map(k => LOG_AF[k]);
   if(f.length) out.push({t: 'credit', text: 'sửa account '+code+': '+f.join(', ')});
   return out;
 }
@@ -2607,12 +2666,47 @@ function intakeSave(id, obj, text){
 }
 
 /* ---------- derived data ---------- */
-function reservedOf(b){ return b.status === 'open' ? Math.max(b.est, b.used) : b.used; }
-/* Credit tính theo kỳ của account: credit đã log thuộc kỳ có ngày log (không theo ngày book), cộng phần dự kiến còn lại nếu booking còn mở và book trong kỳ đó.
+/* Credit tính theo kỳ của account: credit đã log thuộc kỳ có lúc log (không theo ngày book), cộng phần chưa gen còn giữ (b.hold) nếu booking còn mở và book trong kỳ đó.
    Nhờ vậy log trên booking kỳ trước (chưa tách khi reset) hay booking đặt ngày sau vẫn trừ vào kỳ đang dùng. */
-function inPer(d, per){ return !!d && d >= per.start && d < per.end; }
-function usedIn(b, per){ return sum(b.usage.filter(u => inPer(u.date || b.date, per)).map(u => +u.n || 0)); }
-function creditIn(b, per){ return usedIn(b, per) + (b.status === 'open' && inPer(b.date, per) ? Math.max(0, b.est - b.used) : 0); }
+function inPer(d, per, at){ if(!d) return false; const x = whenOf(d, at); return x >= per.a && x < per.z; }
+function usedIn(b, per){ return sum(b.usage.filter(u => inPer(u.date || b.date, per, u.at)).map(u => +u.n || 0)); }
+function creditIn(b, per){ return usedIn(b, per) + (b.per && b.per.a === per.a ? b.hold : 0); }
+function reservedOf(b){ return b.used + (b.status !== 'open' ? 0 : b.per ? b.hold : Math.max(0, b.est - b.used)); }
+/* Phần chưa gen mà mỗi lần book còn giữ trên account: b.rem là phần chưa gen, b.hold là phần còn giữ, b.free là phần đã nhả.
+   Hào 25/12/2026: dùng hết account sắp reset rồi mới sang account kế, chỗ book mà chưa gen không được chặn job khác.
+   - Trong HOLD_DAYS ngày đầu (tính từ ngày book, lúc Hào duyệt hoặc ngày bước gen bắt đầu theo lịch, lấy cái muộn nhất): giữ đủ.
+   - Sau đó job HOLD_DAYS ngày liền không ghi credit trên account thì nhả hết. Job tới sau ngày reset mới bắt đầu gen thì nhả luôn.
+   - LAST_DAYS ngày cuối trước reset: job đang gen chỉ giữ phần kịp gen, bằng 2 lần tốc độ gần đây nhân số ngày còn lại.
+   Nhả chỗ không đóng lần book: account còn credit thì job vẫn gen được, ghi credit lại là giữ chỗ lại. */
+const HOLD_DAYS = 3, LAST_DAYS = 7;
+function setHolds(a, list, now){
+  const t = dayOf(now), lanes = {};
+  list.forEach(b => {
+    b.per = b.date ? perAt(a, whenOf(b.date, +b.n > 1e12 ? b.n : b.at)) : null;
+    b.rem = b.status === 'open' ? Math.max(0, b.est - b.used) : 0; b.hold = 0; b.free = 0; b.un = 0; b.idle = false;
+    (lanes[b.pid] = lanes[b.pid] || []).push(b);
+  });
+  Object.keys(lanes).forEach(pid => {
+    const l = lanes[pid].sort(cmpBooking), logs = [];
+    l.forEach(b => b.usage.forEach(u => { if(u.date && +u.n > 0) logs.push(u); }));
+    const last = logs.reduce((m, u) => u.date > m ? u.date : m, ''), quiet = !last || diffDays(last, t) >= HOLD_DAYS;
+    let pace = null;
+    l.forEach(b => {
+      if(!b.rem || !b.per) return;
+      if(b.per.z <= now){ b.idle = quiet; return; }
+      const from = [b.date, +b.approvedAt ? dayOf(+b.approvedAt) : '', genDay(b.p, b.date)].sort()[2], days = diffDays(t, b.per.end);
+      if(from >= b.per.end) b.idle = true;
+      else if(diffDays(from, t) < HOLD_DAYS) b.hold = b.rem;
+      else if(quiet) b.idle = true;
+      else if(days > LAST_DAYS) b.hold = b.rem;
+      else {
+        if(pace === null){ const d0 = [l[0].date || t, addDays(t, -LAST_DAYS)].sort()[1]; pace = Math.round(sum(logs.filter(u => u.date >= d0).map(u => u.n)) / Math.max(1, diffDays(d0, t)) * days * 2); }
+        b.hold = Math.min(b.rem, pace); pace -= b.hold;
+      }
+      b.free = b.rem - b.hold;
+    });
+  });
+}
 function cmpBooking(a, b){ return (a.date||'').localeCompare(b.date||'') || (a.n||0) - (b.n||0); }
 /* Số bản nộp của một bước hiện là V1, V2… */
 const vTag = n => 'V'+(+n || 0);
@@ -2699,19 +2793,22 @@ function enrich(id, raw, t, cfg, reviewers){
   });
   return p;
 }
-function accMetrics(a, bookings, t, cfg){
-  const rd = Math.min(31, Math.max(1, toInt(a.resetDay) || 1));
-  const per = periodFor(rd, t);
-  const mine = bookings.filter(b => b.acc === a.id);
-  const logs = []; mine.forEach(b => b.usage.forEach(u => { if(inPer(u.date || b.date, per)) logs.push(u); }));
+function accMetrics(a, mine, now, cfg){
+  const rd = rdOf(a), per = perAt(a, now);
+  const cur = b => b.per && b.per.a === per.a;
+  mine = mine.slice().sort(cmpBooking);
+  const logs = []; mine.forEach(b => b.usage.forEach(u => { if(inPer(u.date || b.date, per, u.at)) logs.push(u); }));
   const reserved = sum(mine.map(b => creditIn(b, per)));
+  /* phần chưa gen đã nhả chỗ của các lần book trong kỳ */
+  const free = sum(mine.filter(cur).map(b => b.free));
   /* phần giữ chỗ của từng dự án, theo thứ tự book, để vẽ thanh chia màu */
-  const parts = []; mine.slice().sort(cmpBooking).forEach(b => { const n = creditIn(b, per); if(n <= 0) return; let g = parts.find(x => x.pid === b.pid); if(!g){ g = {pid: b.pid, name: (b.p && b.p.name) || 'Dự án', code: (b.p && b.p.code) || '', n: 0, used: 0, open: false}; parts.push(g); } g.n += n; g.used += usedIn(b, per); if(b.status === 'open') g.open = true; });
+  const parts = []; mine.forEach(b => { const n = creditIn(b, per), fr = cur(b) ? b.free : 0; if(n <= 0 && fr <= 0) return; let g = parts.find(x => x.pid === b.pid); if(!g){ g = {pid: b.pid, name: (b.p && b.p.name) || 'Dự án', code: (b.p && b.p.code) || '', n: 0, used: 0, free: 0, open: false}; parts.push(g); } g.n += n; g.free += fr; g.used += usedIn(b, per); if(b.status === 'open') g.open = true; });
   const used = sum(logs.map(u => +u.n || 0));
-  const topup = a.topupFrom === per.start ? (+a.topup || 0) : 0;
+  const balOk = a.balance !== null && a.balance !== undefined && a.balance !== '' && !!a.balanceAt && inPer(a.balanceAt, per, a.balanceTs);
+  /* top-up mua thêm không mất khi account reset: số còn nhập vào nhiều hơn Credit/kỳ thì phần dư là top-up còn lại */
+  const topup = Math.max(a.topupFrom === per.start ? (+a.topup || 0) : 0, balOk ? (+a.balance) - (+a.perPeriod || 0) : 0, 0);
   const base = (+a.perPeriod || 0) + topup;
   const cap = base;
-  const balOk = a.balance !== null && a.balance !== undefined && a.balance !== '' && !!a.balanceAt && a.balanceAt >= per.start && a.balanceAt < per.end;
   /* Số dư Hào nhập là số còn lại thật trên Higgsfield lúc check, đã gồm mọi credit đã dùng: job đã book (đã log hay chưa)
      và phần không job nào book. Đã trừ lúc check = gốc − số dư. Credit job ghi trong kỳ, kể cả ghi sau lúc check
      (thường là phần dùng từ trước nhưng cập nhật tổng muộn), trước hết được tính vào phần đã trừ đó, làm giảm Dùng chưa log;
@@ -2725,58 +2822,117 @@ function accMetrics(a, bookings, t, cfg){
   const balNow = balOk ? (+a.balance) - usedSince : null;
   /* Phương trình hiện ở trang Credit (Hào 18/12/2026: số dư nhập là số còn thật trên Higgsfield, phần đã mất là job đã xài):
      Credit kỳ này − Đã dùng = Còn trên Higgsfield; Còn trên Higgsfield − Booking chưa gen = Còn book được.
-     Credit đã trừ trên Higgsfield mà job chưa ghi (Dùng chưa log) được coi là các booking đang mở đã dùng, nên giảm phần booking còn giữ;
-     chỉ phần vượt mọi booking mới là dùng ngoài booking. Chưa check số dư kỳ này thì Đã dùng là credit job đã ghi. */
+     Credit đã trừ trên Higgsfield mà job chưa ghi (Dùng chưa log) được coi là các booking đang mở đã dùng: tính cho các lần book đã nhả chỗ trước (b.un, thường là gen mà quên ghi),
+     phần còn lại mới giảm vào phần booking đang giữ; vượt mọi booking mới là dùng ngoài booking. Chưa check số dư kỳ này thì Đã dùng là credit job đã ghi. */
   const left = balOk ? balNow : cap - used;
   const spent = cap - left;
-  const hold = Math.max(0, reserved - used - unlogged);
+  let un = Math.min(unlogged, free); mine.forEach(b => { if(un > 0 && cur(b) && b.free){ b.un = Math.min(un, b.free); un -= b.un; } });
+  const hold = Math.max(0, reserved - used - Math.max(0, unlogged - free));
   const bookable = left - hold;
-  /* phần đã dùng ngoài mọi booking (0 khi booking còn đủ chỗ cho phần dùng chưa log): dùng cho kiểm tra vượt cap và gợi ý account */
+  /* phần đã dùng ngoài phần đang giữ chỗ (0 khi booking còn đủ chỗ cho phần dùng chưa log): dùng cho kiểm tra vượt cap và gợi ý account */
   const extra = cap - reserved - bookable;
-  const outside = Math.max(0, spent - (reserved - hold));
+  const outside = Math.max(0, unlogged - free - (reserved - used));
+  /* phần sẽ mất khi reset: credit của gói còn lại (gói trừ trước, top-up không mất). Credit job đã ghi chắc chắn đã dùng nên không tính là còn. */
+  const lose = Math.max(0, Math.min(left, cap - used) - topup);
   const state = a.active === false ? 'off' : bookable <= 0 ? 'lock' : bookable < cfg.nearFull ? 'near' : 'open';
-  return {rd, per, reserved, parts, used, usedAtCheck, spentAtCheck, usedSince, balNow, left, spent, hold, outside, topup, base, cap, balOk, unlogged, extra, bookable, state, daysLeft: diffDays(t, per.end)};
+  return {rd, per, rec: resetsOf(a).find(r => r.at === per.a) || null, reserved, free, parts, used, usedAtCheck, spentAtCheck, usedSince, balNow, left, spent, hold, outside, topup, base, cap, balOk, unlogged, extra, bookable, lose, state, daysLeft: diffDays(dayOf(now), per.end)};
 }
 function bookingCheck(b, ctx){
   const a = ctx.amap[b.acc];
   if(!(b.est > 0)) return {k:'THIẾU ƯỚC LƯỢNG'};
   if(!b.date) return {k:'THIẾU NGÀY BOOK'};
   if(!a) return {k:'CHƯA CHỌN ACC'};
-  const per = periodFor(a.m.rd, b.date);
-  b.per = per;
-  const mine = ctx.bookings.filter(x => x.acc === a.id);
-  const list = mine.filter(x => inPer(x.date, per)).sort(cmpBooking);
+  const per = b.per;
+  const mine = ctx.bookings.filter(x => x.acc === a.id), same = x => x.per && x.per.a === per.a;
+  const list = mine.filter(same).sort(cmpBooking);
   /* credit đã log trong kỳ trên booking của kỳ khác là số thật, luôn tính trước */
-  let cum = sum(mine.filter(x => !inPer(x.date, per)).map(x => creditIn(x, per)));
-  for(const x of list){ cum += creditIn(x, per); if(x.pid === b.pid && x.bid === b.bid) break; }
+  const old = sum(mine.filter(x => !same(x)).map(x => usedIn(x, per)));
+  let cum = old;
+  for(const x of list){ cum += creditIn(x, per); if(x === b) break; }
   b.cum = cum;
   if(b.status === 'done') return {k:'ĐÃ XONG'};
   if(b.status === 'cancelled') return {k:'ĐÃ HỦY'};
   if(a.active === false) return {k:'NGOÀI POOL'};
   if(a.scope === 'ext' && b.p.useCase === 'INT') return {k:'ACC CHỈ CHO EXT'};
-  if(per.end <= ctx.t) return {k:'QUA KỲ RESET'};
-  const isCur = per.start === a.m.per.start;
-  const cap = (+a.perPeriod || 0) + (isCur ? a.m.topup : 0);
-  if(cum + (isCur ? a.m.extra : 0) > cap) return {k:'VƯỢT CAP'};
+  if(per.z <= ctx.now && b.rem > 0) return {k:'QUA KỲ RESET'};
+  /* b.room: chỗ account còn cho lần book này. Lần book để lâu đã nhả chỗ xếp sau mọi lần đang giữ chỗ, và cần đủ cả phần chưa gen; còn lại xếp theo thứ tự book, cần đủ phần đang giữ. */
+  const isCur = per.a === a.m.per.a;
+  const before = b.idle ? list.filter(x => x !== b) : list.slice(0, list.indexOf(b));
+  b.room = Math.floor((isCur ? a.m.cap - a.m.extra : (+a.perPeriod || 0)) - old - sum(before.map(x => creditIn(x, per))) - usedIn(b, per));
+  const need = b.idle ? b.rem - b.un : b.hold;
+  if(need > 0 && need > b.room) return {k:'VƯỢT CAP'};
   if(!b.approved) return {k:'CHỜ DUYỆT'};
   return {k:'OK'};
 }
-function suggestAcc(D, useCase, need, date, excl){
-  const rows = []; let best = null;
-  D.accounts.forEach(a => {
-    if(a.active === false) return;
-    const per = periodFor(a.m.rd, date || D.t);
-    const isCur = per.start === a.m.per.start;
-    const list = D.bookings.filter(x => x.acc === a.id && !(excl && x.pid === excl.pid && x.bid === excl.bid));
-    const cap = (+a.perPeriod || 0) + (isCur ? a.m.topup : 0);
-    const room = cap - sum(list.map(x => creditIn(x, per))) - (isCur ? a.m.extra : 0);
+/* Gợi ý account theo thứ tự dùng trước (Hào 25/12/2026): account reset gần nhất còn credit đứng đầu, dùng hết rồi mới sang account kế.
+   - rows: mọi account trong pool, xếp theo ngày reset; room là chỗ còn lại trong kỳ có ngày cần credit (date; bỏ trống hoặc đã qua thì tính từ bây giờ).
+   - plan: chia need cho account. Trong các account reset cách nhau không quá 3 ngày, ưu tiên cái job đang dùng (o.have) rồi cái vừa khít, đỡ phải đổi account giữa chừng.
+     Không cái nào đủ thì cái còn nhiều nhất nhận trước, phần thiếu sang account reset gần nhất chứa đủ. Không chia vào chỗ lẻ: dưới MIN_PART, hoặc dưới 1/4 số cần khi account còn hơn LAST_DAYS ngày mới reset.
+   - one: account reset gần nhất chứa đủ cả need (để chuyển nguyên phần còn lại sang).
+   o.excl: bỏ qua một lần book; o.skip: không gợi ý account này; o.first: account người dùng tự chọn. */
+const MIN_PART = 500, NEAR_MS = 3 * DAY_MS, LATE_MS = DAY_MS / 2;   /* còn dưới 12 giờ là reset thì không kịp gen: không gợi ý, không chuyển job sang */
+function suggestAcc(D, useCase, need, date, o){
+  o = o || {}; need = need || 0;
+  const at = date && date > D.t ? whenOf(date) : D.now, have = o.have || [];
+  const rows = D.accounts.filter(a => a.active !== false).map(a => {
+    const per = perAt(a, at), isCur = per.a === a.m.per.a;
+    const list = D.bookings.filter(x => x.acc === a.id && !(o.excl && x.pid === o.excl.pid && x.bid === o.excl.bid));
+    const room = Math.floor((isCur ? a.m.cap - a.m.extra : (+a.perPeriod || 0)) - sum(list.map(x => creditIn(x, per))));
     const okScope = !(a.scope === 'ext' && useCase === 'INT');
-    const fits = okScope && room >= (need || 0) && room > 0;
-    const r = {a, room, per, okScope, fits};
-    rows.push(r);
-    if(fits && (!best || room > best.room)) best = r;
+    return {a, room, per, okScope, fits: okScope && room > 0 && room >= need};
+  }).sort((x, y) => x.per.z - y.per.z || y.room - x.room);
+  const can = rows.filter(r => r.okScope && r.room > 0 && r.a.id !== o.skip && r.per.z - at >= LATE_MS);
+  const most = l => l.slice().sort((x, y) => y.room - x.room)[0] || null;
+  const fit = (n, l) => { const f = l.filter(r => r.room >= n), g = f.filter(r => r.per.z - f[0].per.z <= NEAR_MS); return g.find(r => have.indexOf(r.a.id) >= 0) || g.sort((x, y) => x.room - y.room)[0] || null; };
+  const want = need || MIN_PART, least = r => Math.min(want, r.per.z - at <= LAST_DAYS * DAY_MS ? MIN_PART : Math.max(MIN_PART, want / 4));
+  const q = can.filter(r => r.room >= least(r)), near = q.filter(r => r.per.z - q[0].per.z <= NEAR_MS);
+  const best = o.first ? rows.find(r => r.a.id === o.first) || null : fit(want, near) || most(near) || can.find(r => r.room >= MIN_PART) || most(can);
+  const plan = []; let rest = need;
+  const take = (r, n) => { plan.push({a: r.a, row: r, n}); rest -= n; };
+  if(need && best){
+    /* tự chọn account gần hết chỗ: để nguyên ở đó, Hào quyết */
+    take(best, o.first && best.room < MIN_PART ? rest : Math.min(rest, best.room));
+    while(rest > 0 && plan.length < 3){ const l = can.filter(r => !plan.some(x => x.row === r) && r.room >= Math.min(rest, MIN_PART)), r = fit(rest, l) || most(l); if(!r) break; take(r, Math.min(rest, r.room)); }
+  }
+  plan.sort((x, y) => x.row.per.z - y.row.per.z);
+  return {best, rows, plan, short: need ? rest : 0, one: fit(want, can) || most(can)};
+}
+/* Ngày job bắt đầu cần credit: đã gen thì là hôm nay; chưa thì ngày bắt đầu bước Asset (04) hoặc Generation (05) đầu tiên chưa xong. */
+const GEN_STEPS = ['s04', 's05'];
+function genDay(p, t){
+  const d = p.used ? '' : p.steps.filter(x => GEN_STEPS.indexOf(x.id) >= 0 && x.state !== 'done' && x.start).map(x => x.start).sort()[0] || p.start || '';
+  return d > t ? d : t;
+}
+/* Đưa phần chưa gen của một lần book sang account khác (hoặc sang kỳ mới của chính account đó). Chưa gen gì thì đổi thẳng lần book;
+   đã gen thì phần đã gen ở lại account cũ (est về đúng số đã dùng, báo xong), phần còn lại thành lần book mới tính từ hôm nay.
+   n: số credit chuyển, bỏ trống là cả phần chưa gen. ok: Hào bấm thì duyệt luôn. mv ghi nơi chuyển đi để báo cho người làm và ghi nhật ký. */
+function moveRest(b, acc, n, ok){
+  const now = Date.now(), t = today(), me = meId() || null, rem = Math.max(0, b.est - b.used), k = Math.min(n || rem, rem), date = b.date > t ? b.date : t;
+  const to = Object.assign({acc, date, n: now, mv: {at: now, by: me, fr: b.acc || null, n: k}}, ok ? {approved: true, approvedBy: me, approvedAt: now} : {approved: false});
+  if(!b.used && k === rem) return {[b.bid]: to};
+  to.mv.b = b.bid;
+  return {[rid('b')]: Object.assign({est: k, status: 'open', by: b.by || me, usage: {}}, to), [b.bid]: k === rem ? {est: b.used, status: 'done', doneAt: now, doneBy: me} : {est: b.est - k}};
+}
+/* Credit sắp phí: account reset trong LAST_DAYS ngày tới mà còn từ MIN_PART credit chưa job nào kịp dùng (idle).
+   Với từng account (reset trước xếp trước), chọn job đang book ở account reset muộn hơn để chuyển phần chưa gen sang gen trước, deadline gần trước.
+   Job vừa chỗ thì chuyển cả phần chưa gen; còn chỗ đáng kể mà không job nào vừa thì lấy một phần của job lớn hơn.
+   Bỏ qua: job tới sau ngày reset mới bắt đầu gen, job đã xong bước gen, job quá deadline mà để lâu không ghi credit, phần đã gen mà chưa ghi (b.un). */
+function burnPlan(D){
+  const idle = a => Math.floor(Math.min(a.m.lose, a.m.bookable));
+  const due = D.accounts.filter(a => a.active !== false && a.m.daysLeft <= LAST_DAYS && a.m.per.z - D.now >= LATE_MS && idle(a) >= MIN_PART).sort((x, y) => x.m.per.z - y.m.per.z || idle(y) - idle(x));
+  const took = {}, rest = b => b.rem - b.un - (took[b.pid+'/'+b.bid] || 0);
+  const over = p => { const g = p.steps.filter(x => GEN_STEPS.indexOf(x.id) >= 0); return p.allDone || (g.length > 0 && g.every(x => x.state === 'done')); };
+  return due.map(a => {
+    const jobs = []; let room = idle(a);
+    const add = (b, n) => { jobs.push({b, n}); room -= n; took[b.pid+'/'+b.bid] = (took[b.pid+'/'+b.bid] || 0) + n; };
+    const list = D.bookings.filter(b => { const o = D.amap[b.acc]; return b.status === 'open' && rest(b) >= MIN_PART / 2 && b.acc !== a.id && b.p.status !== 'hold' && !over(b.p) && !(b.idle && b.p.deadline && b.p.deadline < D.t) && !(a.scope === 'ext' && b.p.useCase === 'INT')
+        && (!o || o.m.per.z > a.m.per.z + NEAR_MS) && genDay(b.p, D.t) < a.m.per.end; })
+      .sort((x, y) => (x.p.deadline || '9').localeCompare(y.p.deadline || '9') || rest(y) - rest(x));
+    list.forEach(b => { if(jobs.length < 3 && rest(b) <= room) add(b, rest(b)); });
+    const big = list.find(b => rest(b) > room);
+    if(big && jobs.length < 3 && room >= (jobs.length ? 2 * MIN_PART : MIN_PART)) add(big, room);
+    return {a, idle: idle(a), jobs};
   });
-  return {best, rows};
 }
 /* khung "Cần xử lý" ở trang dự án: các cổng G1… chưa xác nhận gom thành một dòng (chi tiết từng cổng đã có trong Pipeline). G0 giữ dòng riêng. */
 function alertLines(p){
@@ -2797,11 +2953,11 @@ function finishAlerts(p, codeCount){
   p.bookings.forEach(b => {
     if(b.status !== 'open') return;
     const k = b.chk.k;
-    if(k === 'VƯỢT CAP') al.push({tone:'bad', text:'Account đã vượt cap, cần đổi account'});
+    if(k === 'VƯỢT CAP') al.push(b.idle ? {tone:'warn', text:'Account đã hết chỗ, gen tiếp thì đổi account'} : {tone:'bad', text:'Account không đủ credit, cần book tiếp ở account khác'});
     else if(k === 'NGOÀI POOL') al.push({tone:'bad', text:'Account đã loại khỏi pool, cần đổi account'});
     else if(k === 'CHỜ DUYỆT') al.push({tone:'warn', text:'Booking credit chờ Hào duyệt'});
     else if(k === 'ACC CHỈ CHO EXT') al.push({tone:'bad', text:'Account chỉ dành cho job khách'});
-    else if(k === 'QUA KỲ RESET') al.push({tone:'warn', text:'Booking đã qua kỳ reset, cần tách sang kỳ mới'});
+    else if(k === 'QUA KỲ RESET') al.push({tone:'warn', text:'Account đã reset, phần chưa gen cần book tiếp'});
     else if(k === 'CHƯA CHỌN ACC' || k === 'THIẾU ƯỚC LƯỢNG') al.push({tone:'warn', text:'Booking credit thiếu thông tin'});
   });
   if(p.revAllowed !== null && p.revs.length > p.revAllowed) al.push({tone:'bad', text:'Vòng sửa '+p.revs.length+'/'+p.revAllowed+', vượt số vòng trong HĐ'});
@@ -2837,7 +2993,7 @@ function reqScope(D, me){
   D.qcPending = D.qcPending.filter(x => ok(x.p));
   D.myNew = D.myNew.filter(ok);
   D.accounts.forEach(a => { const own = a.m.parts.filter(g => mine[g.pid]), rest = a.m.parts.filter(g => !mine[g.pid]);
-    a.m = Object.assign({}, a.m, {parts: rest.length ? own.concat([{pid: 'other', name: 'Dự án khác', code: '', n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), open: true, many: rest.map(() => ({}))}]) : own}); });
+    a.m = Object.assign({}, a.m, {parts: rest.length ? own.concat([{pid: 'other', name: 'Dự án khác', code: '', n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), free: sum(rest.map(x => x.free)), open: true, many: rest.map(() => ({}))}]) : own}); });
 }
 function derive(){
   const t = today();
@@ -2853,8 +3009,8 @@ function derive(){
   const codeCount = {}; projects.forEach(p => { if(p.code) codeCount[p.code] = (codeCount[p.code]||0) + 1; });
   const bookings = []; projects.forEach(p => p.bookings.forEach(b => bookings.push(b)));
   const accounts = Object.keys(S.accounts).map(id => Object.assign({id}, S.accounts[id])).sort((a,b) => (a.order||99) - (b.order||99) || String(a.code||'').localeCompare(String(b.code||'')));
-  const amap = {}; accounts.forEach(a => { amap[a.id] = a; a.m = accMetrics(a, bookings, t, cfg); });
-  const ctx = {t, cfg, bookings, amap};
+  const now = Date.now(), amap = {}; accounts.forEach(a => { amap[a.id] = a; const mine = bookings.filter(b => b.acc === a.id); setHolds(a, mine, now); a.m = accMetrics(a, mine, now, cfg); });
+  const ctx = {t, now, cfg, bookings, amap};
   bookings.forEach(b => { b.chk = bookingCheck(b, ctx); });
   projects.forEach(p => finishAlerts(p, codeCount));
   const rank = p => p.closed ? 2 : p.status === 'hold' ? 1 : 0;
@@ -2866,7 +3022,7 @@ function derive(){
   qcPending.sort((a,b) => (a.st.subAt||0) - (b.st.subAt||0));
   const meNow = meId();
   const myNew = meNow ? projects.filter(p => asgNew(p, meNow)).sort((a, b) => b.asg[meNow].at - a.asg[meNow].at) : [];
-  const D = {t, cfg, myNew, staffList, reqList, staffMap, reviewers, projects, pmap, bookings, accounts, amap, allSteps, qcPending};
+  const D = {t, now, cfg, myNew, staffList, reqList, staffMap, reviewers, projects, pmap, bookings, accounts, amap, allSteps, qcPending};
   if(isReq(meNow) && meNow !== 'hao') reqScope(D, meNow);
   D.activity = buildActivity(D.projects);
   return D;
@@ -4400,8 +4556,9 @@ function laneAlloc(l, usable, T, base){
   });
   return out;
 }
+const byReset = (x, y) => x.m.per.z - y.m.per.z || (x.order || 99) - (y.order || 99);
 const LANE_ST = {run: ['done', 'Đang dùng'], wait: ['review', 'Chờ Hào duyệt'], done: ['todo', 'Đã gen xong']};
-const BK_ST = b => b.status === 'done' ? ['todo', 'Đã xong'] : b.chk.k === 'OK' ? ['done', 'Đang dùng'] : [CHECK_CLS[b.chk.k] || 'review', CHECK_TXT[b.chk.k] || b.chk.k];
+const BK_ST = b => b.status === 'done' ? ['todo', 'Đã xong'] : b.chk.k === 'OK' ? (b.idle ? ['todo', 'Đã nhả chỗ'] : ['done', 'Đang dùng']) : [CHECK_CLS[b.chk.k] || 'review', CHECK_TXT[b.chk.k] || b.chk.k];
 /* một lần book trên account: ngày, số book, trạng thái, nút duyệt / sửa */
 function BookRow({p, b, D, me, i, l}){
   const w = canW();
@@ -4418,18 +4575,21 @@ function BookRow({p, b, D, me, i, l}){
     }
     W.project(p.id, {bookings: o});
   };
-  const split = () => { const rest = Math.max(0, b.est - b.used); W.project(p.id, {bookings: {[b.bid]: {status: 'done'}, [rid('b')]: {acc: b.acc, date: today(), est: rest, status: 'open', approved: false, n: Date.now(), usage: {}}}}); toast('Đã tách: phần còn lại '+fN(rest)+' credit chờ duyệt'); };
-  const sg = (k === 'VƯỢT CAP' || k === 'ACC CHỈ CHO EXT' || k === 'CHƯA CHỌN ACC' || k === 'NGOÀI POOL') && b.status === 'open' ? suggestAcc(D, p.useCase, Math.max(b.est - b.used, 0), b.date, {pid: p.id, bid: b.bid}).best : null;
+  /* account không nhận tiếp được: gợi ý đưa phần chưa gen sang account kế (reset gần nhất còn đủ chỗ). Account này còn từ MIN_PART thì dùng nốt, chỉ chuyển phần thiếu. */
+  const stuck = b.status === 'open' && b.rem > 0 && (k === 'VƯỢT CAP' || k === 'ACC CHỈ CHO EXT' || k === 'CHƯA CHỌN ACC' || k === 'NGOÀI POOL' || k === 'QUA KỲ RESET');
+  const mvN = stuck ? b.rem - (k === 'VƯỢT CAP' && b.room >= MIN_PART && b.rem - b.room >= 1 ? b.room : 0) : 0;
+  const sg = stuck ? suggestAcc(D, p.useCase, mvN, b.date, {excl: {pid: p.id, bid: b.bid}, skip: b.acc}).one : null;
+  const move = (acc, n) => { const ok = canApproveBooking(); W.project(p.id, {bookings: moveRest(b, acc, n, ok)}); toast('Đã book '+fN(n)+' credit ở '+(D.amap[acc] ? D.amap[acc].code : '')+(ok ? '' : ', chờ Hào duyệt')); };
   const laneSt = l ? (l.state === 'issue' ? l.issue : (LANE_ST[l.state] || [])[1]) : '';
   const showSt = st[1] !== laneSt, showUsed = l && l.bks.length > 1 && b.used;
   return html`<li class=${edit ? 'on' : ''}>
-    <div class="bk-row"><span class="bk-d">${fD(b.date)}</span><span class="bk-t">${i ? 'Book thêm ' : 'Book '}<b class="num">${fN(b.est)}</b>${showUsed ? html`<span class="meta">, dùng ${fN(b.used)}</span>` : null}</span><span class="bk-st">${showSt ? html`<span class=${'st sm '+st[0]}>${st[1]}</span>` : null}${w ? html`<button type="button" class="icon-btn sm bare" aria-pressed=${edit} title="Sửa lần book này" aria-label=${'Sửa lần book '+fN(b.est)+' ngày '+fD(b.date)} onClick=${() => setEdit(!edit)}><${Ic} n=${edit ? 'x' : 'edit'} s=${14}/></button>` : null}</span></div>
-    ${!b.approved && b.status === 'open' && b.acc && (k === 'VƯỢT CAP' || k === 'QUA KỲ RESET') && canApproveBooking() ? html`<div><button type="button" class="btn sm" onClick=${() => approve()}><${Ic} n="check" s=${16}/>Duyệt dù ${k === 'VƯỢT CAP' ? 'vượt cap' : 'qua kỳ reset'}</button></div>` : null}
+    <div class="bk-row"><span class="bk-d">${fD(b.date)}</span><span class="bk-t">${i ? 'Book thêm ' : 'Book '}<b class="num">${fN(b.est)}</b>${showUsed ? html`<span class="meta">, dùng ${fN(b.used)}</span>` : null}</span><span class="bk-st">${showSt ? html`<span class=${'st sm '+st[0]}>${st[1]}</span>` : null}${b.idle && k === 'OK' ? html`<${Help} label="đã nhả chỗ" text=${'Job '+HOLD_DAYS+' ngày chưa ghi credit nên nhường chỗ cho job khác. Account còn credit thì vẫn gen được, ghi credit lại là giữ chỗ lại.'}/>` : null}${w ? html`<button type="button" class="icon-btn sm bare" aria-pressed=${edit} title="Sửa lần book này" aria-label=${'Sửa lần book '+fN(b.est)+' ngày '+fD(b.date)} onClick=${() => setEdit(!edit)}><${Ic} n=${edit ? 'x' : 'edit'} s=${14}/></button>` : null}</span></div>
+    ${!b.approved && b.status === 'open' && b.acc && k === 'VƯỢT CAP' && canApproveBooking() ? html`<div><button type="button" class="btn sm" onClick=${() => approve()}><${Ic} n="check" s=${16}/>Duyệt dù vượt cap</button></div>` : null}
     ${k === 'CHỜ DUYỆT' ? (canApproveBooking() ? html`<div><button type="button" class="btn sm ok" onClick=${() => approve()}><${Ic} n="check" s=${16}/>Duyệt ${fN(b.est)} credit</button></div>` : html`<p class="meta">Hào duyệt xong mới gen phần này.</p>`) : null}
-    ${sg ? html`<div class="acts"><span class="meta">Gợi ý đổi sang ${sg.a.code} (còn ${fN(sg.room)})</span><button type="button" class="btn xs" disabled=${!w} onClick=${() => patch({acc: sg.a.id, approved: false})}>Đổi sang ${sg.a.code}</button></div>` : (k === 'VƯỢT CAP' && b.status === 'open' ? html`<p class="meta bad-t">Không account nào đủ chỗ. Mua top-up, thêm account hoặc dời sang kỳ reset sau.</p>` : null)}
-    ${k === 'QUA KỲ RESET' && w ? html`<div class="acts"><span class="meta">Account đã reset kỳ mới.</span><button type="button" class="btn xs" onClick=${split}>Tách phần còn lại sang kỳ mới</button></div>` : null}
+    ${stuck && w ? html`<div class="acts bk-mv"><span class="meta">${k === 'QUA KỲ RESET' ? 'Account đã reset, chưa gen ' : mvN < b.rem ? 'Account thiếu ' : 'Chưa gen '}${fN(mvN)} credit.</span>${sg ? html`<button type="button" class="btn xs" title=${sg.a.code+' còn '+fN(sg.room)+' credit, reset '+fD(sg.per.end)} onClick=${() => move(sg.a.id, Math.min(mvN, sg.room))}>${b.used || mvN < b.rem ? 'Book tiếp ở ' : 'Đổi sang '}${sg.a.code}</button>` : null}${k === 'QUA KỲ RESET' ? html`<button type="button" class="btn xs" onClick=${() => move(b.acc, mvN)}>Giữ ở ${D.amap[b.acc] ? D.amap[b.acc].code : 'account này'}</button>` : null}</div>` : null}
+    ${stuck && !sg && k !== 'QUA KỲ RESET' ? html`<p class="meta bad-t">Không account nào còn chỗ. Mua top-up, thêm account hoặc dời sang kỳ reset sau.</p>` : null}
     ${edit ? html`<div class="editor">
-      <div class="field"><span class="lab">Account <${Help} label="đổi account" text="Đổi account thì Hào phải duyệt lại lần book này."/></span><select class="sel sm" value=${b.acc || ''} onChange=${e => patch({acc: e.target.value, approved: false})}><option value="">Chọn account…</option>${D.accounts.filter(x => x.active !== false || x.id === b.acc).map(x => html`<option key=${x.id} value=${x.id}>${x.code}, còn ${fN(x.m.bookable)}${x.scope === 'ext' ? ', chỉ job khách' : ''}</option>`)}</select></div>
+      <div class="field"><span class="lab">Account <${Help} label="đổi account" text="Đổi account thì Hào phải duyệt lại lần book này."/></span><select class="sel sm" value=${b.acc || ''} onChange=${e => patch(Object.assign({acc: e.target.value, approved: false}, !b.used && b.date < D.t ? {date: D.t, n: Date.now()} : {}))}><option value="">Chọn account…</option>${D.accounts.filter(x => x.active !== false || x.id === b.acc).sort(byReset).map(x => html`<option key=${x.id} value=${x.id}>${x.code}, còn ${fN(x.m.bookable)}, reset ${fD(x.m.per.end)}${x.scope === 'ext' ? ', chỉ job khách' : ''}</option>`)}</select></div>
       <div class="grid2"><div class="field"><span class="lab">Số credit book</span><${InlineNum} value=${b.est} label="Số credit book" onSave=${v => patch({est: v || 0})}/></div><div class="field"><span class="lab">Ngày book</span><input class="inp sm" type="date" value=${b.date || ''} aria-label="Ngày book" onChange=${e => e.target.value && patch({date: e.target.value})}/></div></div>
       <div class="acts">${b.status === 'open' ? html`<button type="button" class="btn sm" disabled=${p.closed} onClick=${() => { patch({status: 'done', doneAt: Date.now(), doneBy: me || null}); setEdit(false); }}>Báo xong lần book này</button>` : html`<button type="button" class="btn sm" disabled=${p.closed} onClick=${() => patch({status: 'open'})}>Mở lại</button>`}<button type="button" class="btn sm danger" disabled=${b.used !== 0} title=${b.used ? 'Đã có credit dùng: báo xong thay vì hủy' : ''} onClick=${() => { patch({status: 'cancelled'}); setEdit(false); toast('Đã hủy lần book '+fN(b.est)+' credit'); }}>Hủy lần book</button></div>
     </div>` : null}
@@ -4464,6 +4624,7 @@ function AccLane({p, l, D, me}){
     <div class="lane-h"><b class="code">${code}</b>${a ? html`<span class="lane-mail" title=${a.email}>${a.email}</span><${CopyBtn} text=${a.email || ''} label="Copy email đăng nhập"/>` : null}<span class=${'st sm '+st[0]}>${st[1]}</span></div>
     <div class="lane-num"><b class="num">${fN(l.used)}</b><span class="meta">/ ${fN(l.booked)}</span><span class=${'lane-rest'+(over > 0 ? ' bad-t' : '')}>${over > 0 ? 'vượt '+fN(over) : rest > 0 ? (l.state === 'done' ? 'trả lại ' : 'còn ')+fN(rest) : 'vừa hết'}</span></div>
     <div class="meter sm"><i class=${over > 0 ? 'over' : ''} style=${'width:'+pct+'%'}></i></div>
+    ${a && l.state === 'run' && a.m.daysLeft <= LAST_DAYS && rest > 0 && l.usable.some(b => b.per && b.per.a === a.m.per.a) ? html`<p class="lane-rs warn-t">${code} reset ${inDays(a.m.daysLeft)}, gen trước ${fD(a.m.per.end)}.</p>` : null}
     ${w && l.targets.length ? html`<div class="lane-upd">
       <div class="tform"><input class="inp sm" inputmode="numeric" placeholder="Nhập tổng mới" aria-label=${'Tổng credit Cinema Studio đang hiện cho job trên '+code} value=${val} onInput=${e => setVal(e.target.value)} onKeyDown=${e => { if(e.key === 'Enter') setTotal(); }}/><button type="button" class="btn sm primary" disabled=${!val.trim()} onClick=${setTotal}>Cập nhật</button><${Help} label="cập nhật tổng" text=${'Nhập số tổng credit Cinema Studio đang hiện cho project của job trên '+code+', không phải số gen trong ngày. App tự tính phần tăng thêm so với lần trước.'}/></div>
       ${l.last ? html`<span class="lane-last">Cập nhật ${rel(l.last.at)}, ${nameOf(D, l.last.by)}</span>` : null}
@@ -4478,22 +4639,37 @@ function AccLane({p, l, D, me}){
     ${hist ? html`<table class="mini"><tbody>${l.hist.map(h => html`<tr key=${h.k}><td class="nw">${h.at ? fT(h.at) : fD(h.date)}</td><td>${nameOf(D, h.by)}</td><td class="n">${h.legacy ? html`<span>+${fN(h.n)}</span>` : html`<span>tổng <b>${fN(h.tot)}</b></span><div class="meta">${h.n >= 0 ? '+' : '−'}${fN(Math.abs(h.n))}</div>`}</td><td>${h.legacy ? html`<span class="meta">ghi cộng dồn${h.note ? ': '+h.note : ''}</span>` : null}</td><td>${w && (h.legacy || h === newest) ? html`<button type="button" class="icon-btn sm" title=${h.legacy ? 'Xóa dòng' : 'Hoàn tác lần cập nhật này'} aria-label=${h.legacy ? 'Xóa dòng' : 'Hoàn tác lần cập nhật này'} onClick=${() => undo(h)}><${Ic} n=${h.legacy ? 'x' : 'undo'} s=${14}/></button>` : null}</td></tr>`)}</tbody></table>` : null}
   </div>`;
 }
+/* tên account trong ô chọn khi book: chỗ còn lại và ngày reset */
+const accOpt = r => r.a.code+', còn '+fN(r.room)+', reset '+fD(r.per.end)+(r.okScope ? '' : ', chỉ job khách');
+const inDays = n => n <= 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : 'sau '+n+' ngày';
+/* các lần book theo cách chia của suggestAcc; thiếu chỗ thì phần thiếu nằm ở account cuối (báo vượt cap để Hào quyết) */
+function planBookings(sg, date){
+  const o = {}, at = Date.now(), by = meId() || null;
+  sg.plan.forEach((x, i) => { o[rid('b')] = {acc: x.a.id, date, est: x.n + (i === sg.plan.length - 1 ? sg.short : 0), status: 'open', approved: false, n: at + i, by, usage: {}}; });
+  return o;
+}
+function PlanHint({sg, need, from}){
+  if(!need) return null;
+  if(!sg.plan.length) return html`<span class="hint bad-t">Không account nào còn chỗ.</span>`;
+  const over = sg.short || sum(sg.plan.map(x => Math.max(0, x.n - x.row.room)));
+  return html`${sg.plan.length > 1 ? html`<span class="hint">${sg.plan.map((x, i) => html`<span key=${x.a.id}>${i ? ', ' : ''}<b>${x.a.code}</b> ${fN(x.n)}</span>`)}. Gen ở ${sg.plan[0].a.code} trước.</span>` : null}${from ? html`<span class="hint">Tính từ ngày gen ${fD(from)}.</span>` : null}${over > 0 ? html`<span class="hint bad-t">Thiếu ${fN(over)} credit, ${sg.plan.length > 1 ? 'các account' : 'account này'} không đủ chỗ.</span>` : null}`;
+}
 function NewBooking({p, D, lanes}){
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({est: '', acc: ''});
   const need = toInt(f.est) || 0;
-  const sg = suggestAcc(D, p.useCase, need, today());
+  const date = genDay(p, D.t);
+  const sg = suggestAcc(D, p.useCase, need, date, {first: f.acc, have: lanes.filter(l => l.open.length).map(l => l.acc)});
   const accId = f.acc || (sg.best ? sg.best.a.id : '');
   const more = p.bookings.some(b => b.status !== 'cancelled');
-  const same = lanes.find(l => l.acc && l.acc === accId);
   if(!canW()) return null;
   if(!open) return html`<div class="cr-foot"><button type="button" class="btn sm" onClick=${() => setOpen(true)}><${Ic} n="plus" s=${16}/>${more ? 'Book thêm credit' : 'Book credit cho job'}</button></div>`;
-  const save = () => { if(!need){ toast('Nhập số credit cần book.', 'warn'); return; } W.project(p.id, {bookings: {[rid('b')]: {acc: accId, date: today(), est: need, status: 'open', approved: false, n: Date.now(), by: meId() || null, usage: {}}}}); setOpen(false); setF({est: '', acc: ''}); toast('Đã book '+fN(need)+' credit, chờ Hào duyệt'); };
+  const save = () => { if(!need){ toast('Nhập số credit cần book.', 'warn'); return; } W.project(p.id, {bookings: planBookings(sg, date)}); setOpen(false); setF({est: '', acc: ''}); toast('Đã book '+fN(need)+' credit, chờ Hào duyệt'); };
   return html`<div class="editor">
     <div class="field"><span class="lab">${more ? 'Book thêm bao nhiêu credit' : 'Số credit cần book'} <${Help} label="book credit" text="Tổng credit dự tính cho phần việc này. Hào duyệt xong mới được gen phần này."/></span><input class="inp sm" inputmode="numeric" placeholder="Tổng cho phần việc này" value=${f.est} onInput=${e => setF(Object.assign({}, f, {est: e.target.value.replace(/[^\d]/g, '')}))}/></div>
-    <div class="field"><span class="lab">Account <${Help} label="chọn account" text="Chọn cùng account job đang dùng thì phần book thêm gộp vào khung đó, tổng đã dùng vẫn cập nhật ở một ô. Chọn account khác thì thêm một khung mới (project riêng trên Cinema Studio của account đó)."/></span><select class="sel sm" value=${accId} onChange=${e => setF(Object.assign({}, f, {acc: e.target.value}))}><option value="">Chọn account…</option>${sg.rows.map(r => html`<option key=${r.a.id} value=${r.a.id} disabled=${!r.okScope}>${r.a.code}, còn ${fN(r.room)}${sg.best && sg.best.a.id === r.a.id ? ' (gợi ý)' : ''}</option>`)}</select>
-      ${need && !sg.best ? html`<span class="hint bad-t">Không account nào đủ chỗ cho ${fN(need)} credit.</span>` : null}</div>
-    <div class="acts"><button type="button" class="btn sm primary" disabled=${!need || !accId} onClick=${save}>Book ${need ? fN(need)+' ' : ''}credit</button><button type="button" class="btn sm" onClick=${() => setOpen(false)}>Hủy</button></div>
+    <div class="field"><span class="lab">Account <${Help} label="chọn account" text="Gợi ý account sắp reset trước để dùng hết credit, thiếu chỗ thì phần còn lại sang account kế. Cùng account job đang dùng thì gộp vào khung đó; account khác thì thêm khung mới (project riêng trên Cinema Studio)."/></span><select class="sel sm" value=${accId} onChange=${e => setF(Object.assign({}, f, {acc: e.target.value}))}><option value="">Chọn account…</option>${sg.rows.map(r => html`<option key=${r.a.id} value=${r.a.id} disabled=${!r.okScope}>${accOpt(r)}${!f.acc && sg.best && sg.best.a.id === r.a.id ? ' (gợi ý)' : ''}</option>`)}</select>
+      <${PlanHint} sg=${sg} need=${need} from=${date > D.t ? date : ''}/></div>
+    <div class="acts"><button type="button" class="btn sm primary" disabled=${!need || !sg.plan.length} onClick=${save}>Book ${need ? fN(need)+' ' : ''}credit</button><button type="button" class="btn sm" onClick=${() => setOpen(false)}>Hủy</button></div>
   </div>`;
 }
 /* báo gen xong mọi account đang mở trong job một lần (chỉ hiện khi có từ 2 account đang mở) */
@@ -4682,13 +4858,14 @@ function QCView({D, me}){
 /* ---------- Higgsfield view ---------- */
 /* Thanh credit của account, dài bằng Credit kỳ này: mỗi dự án đang giữ chỗ một màu (tối đa 8, còn lại gộp "job khác"),
    phần đậm là đã dùng, phần nhạt là booking chưa gen; sọc là đã dùng ngoài mọi booking; nền xám là còn book được.
-   Đã dùng của dự án = credit job đã ghi + phần đã trừ trên Higgsfield mà job chưa ghi, chia cho các booking theo thứ tự book (giống accMetrics).
+   Đã dùng của dự án = credit job đã ghi + phần đã trừ trên Higgsfield mà job chưa ghi, chia cho các booking theo thứ tự book, lần đã nhả chỗ trước (giống accMetrics).
    Rê chuột (hoặc chạm, hoặc Tab tới) một đoạn để xem tên dự án; bấm để mở dự án. */
 function resSegs(m){
-  let un = m.balOk ? Math.min(m.unlogged, Math.max(0, m.reserved - m.used)) : 0;
-  const one = (g, extra) => { const used = g.used || 0; const add = Math.min(un, Math.max(0, g.n - used)); un -= add; return Object.assign({}, g, extra, {logged: used, add, done: Math.min(g.n, used + add)}); };
-  const segs = m.parts.slice(0, 8).map((g, i) => one(g, {k: g.pid, cls: 'rs'+(i+1)}));
-  if(m.parts.length > 8){ const rest = m.parts.slice(8); segs.push(one({n: sum(rest.map(x => x.n)), used: sum(rest.map(x => x.used)), name: rest.length+' job khác', many: rest}, {k: 'other', cls: 'rs-o'})); }
+  let uf = Math.min(m.unlogged, m.free), un = Math.min(m.unlogged - uf, Math.max(0, m.reserved - m.used));
+  const one = (g, extra) => { const used = g.used || 0, f = Math.min(uf, g.free || 0), add = Math.min(un, Math.max(0, g.n - used)); uf -= f; un -= add; return Object.assign({}, g, extra, {n: g.n + f, logged: used, add: add + f, done: Math.min(g.n, used + add) + f, free: (g.free || 0) - f}); };
+  const list = m.parts.map(g => one(g, {k: g.pid})).filter(g => g.n > 0);
+  const segs = list.slice(0, 8).map((g, i) => Object.assign(g, {cls: 'rs'+(i+1)}));
+  if(list.length > 8){ const rest = list.slice(8), t = k => sum(rest.map(x => x[k])); segs.push({k: 'other', cls: 'rs-o', name: rest.length+' job khác', many: rest, n: t('n'), logged: t('logged'), add: t('add'), done: t('done'), free: t('free')}); }
   if(m.outside > 0) segs.push({k: 'out', cls: 'rs-u', name: 'Dùng ngoài booking', n: m.outside, done: m.outside, out: true});
   return segs;
 }
@@ -4715,7 +4892,7 @@ function ResBar({m}){
     ${taken > m.cap && m.cap > 0 ? html`<span class="cap-tick" style=${'left:calc('+(m.cap / total * 100)+'% - 1px)'} aria-hidden="true"></span>` : null}
     ${tip ? html`<div class="rs-tip" role="tooltip" style=${'left:'+tip.left+'px;top:'+tip.top+'px'}>${tip.x.out
       ? html`<b>Dùng ngoài booking ${fN(tip.x.n)}</b><span>Đã trừ trên Higgsfield, vượt quá mọi booking của account.</span>`
-      : html`<b>${tip.x.name}</b>${tip.x.code ? html`<span class="code">${tip.x.code}</span><br/>` : null}<span>Giữ ${fN(tip.x.n)} credit. Đã dùng ${fN(tip.x.done)}${tip.x.add ? ' (job ghi '+fN(tip.x.logged)+', tính thêm '+fN(tip.x.add)+' job chưa ghi)' : ''}.${tip.x.n > tip.x.done ? ' Chưa gen '+fN(tip.x.n - tip.x.done)+'.' : ''}${tip.x.many || tip.x.open ? '' : ' Booking đã đóng.'}</span>`}</div>` : null}
+      : html`<b>${tip.x.name}</b>${tip.x.code ? html`<span class="code">${tip.x.code}</span><br/>` : null}<span>Giữ ${fN(tip.x.n)} credit. Đã dùng ${fN(tip.x.done)}${tip.x.add ? ' (job ghi '+fN(tip.x.logged)+', tính thêm '+fN(tip.x.add)+' job chưa ghi)' : ''}.${tip.x.n > tip.x.done ? ' Chưa gen '+fN(tip.x.n - tip.x.done)+'.' : ''}${tip.x.free > 0 ? ' Đã nhả chỗ '+fN(tip.x.free)+'.' : ''}${tip.x.many || tip.x.open ? '' : ' Booking đã đóng.'}</span>`}</div>` : null}
   </div>`;
 }
 /* Loại account khỏi pool (dùng riêng, không log trên bảng): bắt buộc ghi lý do */
@@ -4734,28 +4911,77 @@ function PoolOut({a, D, onClose}){
     <div class="acts"><button type="submit" class="btn sm danger" disabled=${!why.trim()}>Loại khỏi pool</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
   </form>`;
 }
+/* Bấm khi account đã reset trên Higgsfield, thường sớm hơn ngày dự kiến trên bảng (Hào 25/12/2026). Kỳ cũ kết thúc, kỳ mới bắt đầu với số còn vừa nhập.
+   Gói năm reset 30 ngày một lần nên mỗi tháng sớm dần, gói tháng reset đúng ngày hằng tháng: chọn ngày reset kế tiếp theo gói, bảng nhớ cho các kỳ sau.
+   Kỳ này mới bắt đầu dưới 7 ngày (bảng đã tự sang kỳ, hoặc đã bấm Reset) thì chỉ ghi lại số còn và ngày reset kế tiếp, không mở thêm kỳ. */
+function AccReset({a, D, onClose}){
+  const m = a.m, code = a.code || a.id, pp = +a.perPeriod || 0;
+  const fresh = D.now - m.per.a < 7 * DAY_MS, d0 = fresh ? m.per.start : D.t;
+  /* gói tháng: gần ngày dự kiến thì giữ ngày reset cũ; cách xa (đổi gói giữa kỳ) thì lấy ngày hôm nay làm ngày reset mới */
+  const near = fresh || +a.cyc === 30 || m.daysLeft <= 7, rd = near ? m.rd : +D.t.slice(8, 10);
+  const nx = {y: addDays(d0, 30), m: nextReset({resetDay: rd}, d0)};
+  const [kind, setKind] = useState(+a.cyc === 30 || (!fresh && m.daysLeft > 0 && m.daysLeft <= 7) ? 'y' : 'm');
+  const keep = fresh ? m.topup : Math.min(m.topup, Math.max(0, m.left));   /* top-up còn lại không mất khi reset */
+  const [val, setVal] = useState(fN(fresh ? m.left : pp + keep));
+  const open = fresh ? [] : D.bookings.filter(b => b.acc === a.id && b.status === 'open' && b.rem > 0 && b.per && b.per.z > D.now && b.per.a <= D.now);
+  const go = () => {
+    const n = toInt(val), me = meId() || null, now = Date.now();
+    if(n === null || n < 0){ toast('Nhập số credit đang hiện trên Higgsfield.', 'warn'); return; }
+    const top = Math.max(keep, n - pp, 0), at = fresh ? m.per.a : resetMoment(a, D, now, pp + top - n), old = fresh && m.rec;
+    const key = old ? m.rec.k : rid('r'), rec = {at, next: nx[kind], by: me, ts: now};
+    if(!old){ const prev = {}; ['balance', 'balanceAt', 'balanceTs', 'balanceBy', 'topup', 'topupFrom', 'cyc', 'resetDay'].forEach(k => { if(a[k] !== null && a[k] !== undefined) prev[k] = a[k]; }); rec.prev = prev; }
+    if(!fresh) rec.left = Math.round(m.lose);
+    W.account(a.id, {balance: n, balanceAt: D.t, balanceTs: now, balanceBy: me, topup: top, topupFrom: top ? dayOf(at) : null, cyc: kind === 'y' ? 30 : null, resetDay: kind === 'm' ? rd : m.rd, rs: {[key]: rec}});
+    onClose(); toast(code+(fresh ? ': còn ' : ' đã sang kỳ mới, còn ')+fN(n)+' credit, reset kế tiếp '+fD(nx[kind]));
+  };
+  const note = [!fresh && m.lose >= 1 ? 'Kỳ cũ bỏ phí '+fN(m.lose)+' credit.' : '', open.length ? open.length+' lần book chưa gen xong sẽ được nhắc book tiếp.' : ''].filter(Boolean).join(' ');
+  return html`<form class="pool-ask" onSubmit=${e => { e.preventDefault(); go(); }}>
+    <b>${fresh ? code+' đã sang kỳ mới từ '+fD(m.per.start) : code+' đã reset trên Higgsfield?'}</b>
+    <div class="rst-f">
+      <label class="field"><span class="lab">Đang còn trên Higgsfield</span><input class="inp sm" inputmode="numeric" value=${val} onInput=${e => setVal(e.target.value)} autoFocus/></label>
+      <div class="field"><span class="lab">Reset kế tiếp<${Help} label="ngày reset kế tiếp" text="Higgsfield gói năm reset 30 ngày một lần nên mỗi tháng sớm dần. Gói tháng reset đúng ngày hằng tháng."/></span>
+        <div class="seg" role="group" aria-label="Reset kế tiếp">${[['y', 'gói năm'], ['m', 'gói tháng']].map(k => html`<button key=${k[0]} type="button" class=${kind === k[0] ? 'on' : ''} aria-pressed=${kind === k[0]} onClick=${() => setKind(k[0])}>${fD(nx[k[0]])}, ${k[1]}</button>`)}</div></div>
+    </div>
+    ${note ? html`<p class="meta">${note}</p>` : null}
+    <div class="acts"><button type="submit" class="btn sm primary"><${Ic} n="check" s=${16}/>${fresh ? 'Lưu' : 'Xác nhận reset'}</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
+  </form>`;
+}
+/* Hào thường bấm sau lúc reset thật vài giờ. Credit job ghi trong khoảng đó đã trừ vào kỳ mới (số còn nhập vào ít hơn số đầy: spent),
+   nên lùi mốc reset về trước các lần ghi gần nhất có tổng không quá spent, tối đa 2 ngày. */
+function resetMoment(a, D, now, spent){
+  const by = {}; let at = now, n = 0;
+  D.bookings.filter(b => b.acc === a.id).forEach(b => b.usage.forEach(u => { const x = +u.at; if(x > 1e12 && dayOf(x) === u.date && x > Math.max(a.m.per.a, now - 2 * DAY_MS)) by[x] = (by[x] || 0) + (+u.n || 0); }));
+  Object.keys(by).map(Number).sort((x, y) => y - x).every(x => { if(by[x] <= 0 || n + by[x] > spent) return false; n += by[x]; at = x - 1; return true; });
+  return at;
+}
+function undoReset(a){
+  const r = a.m.rec, v = k => r.prev && r.prev[k] !== undefined ? r.prev[k] : null;
+  W.account(a.id, {rs: {[r.k]: null}, balance: v('balance'), balanceAt: v('balanceAt'), balanceTs: v('balanceTs'), balanceBy: v('balanceBy'), topup: v('topup') || 0, topupFrom: v('topupFrom'), cyc: v('cyc'), resetDay: v('resetDay') || a.m.rd});
+  toast('Đã hoàn tác reset '+(a.code || a.id));
+}
 function Eq({op, n, l, cls, children}){ return html`<div class=${'eq'+(cls ? ' '+cls : '')}><span class="eq-op" aria-hidden="true">${op || ''}</span><b class="eq-n num">${n}</b><span class="eq-l">${l}</span>${children}</div>`; }
 /* Một account: thanh credit và phương trình Credit kỳ này − Đã dùng = Còn trên Higgsfield − Booking chưa gen = Còn book được.
    Gọn mặc định (Hào 18/12: ít chữ): chỉ thanh và 5 số; email, kỳ, dòng giải thích dưới từng số, nút Sửa account / Loại khỏi pool nằm trong Chi tiết.
-   Điều chỉnh số dư luôn có (nút bút chì cạnh số Còn trên Higgsfield). */
+   Điều chỉnh số dư luôn có (nút bút chì cạnh số Còn trên Higgsfield). Nút Reset cạnh dòng "reset sau n ngày", rõ hơn khi còn từ 3 ngày trở xuống. */
 function AccRow({a, D}){
-  const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const [open, setOpen] = useState(false); const w = canCredit();
+  const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const [rst, setRst] = useState(false); const [open, setOpen] = useState(false); const w = canCredit();
   const stx = {open:['done','Mở'], near:['review','Sắp đầy'], lock:['fix','Khóa'], off:['todo','Ngoài pool']}[m.state];
   const saveBal = v => { setEdit(false); if(v === ''){ if(a.balance !== null && a.balance !== undefined) W.account(a.id, {balance: null, balanceAt: null, balanceTs: null}); return; } const n = toInt(v); if(n === null){ toast('Cần nhập số.', 'warn'); return; } W.account(a.id, {balance: n, balanceAt: today(), balanceTs: Date.now(), balanceBy: meId() || null}); toast('Đã cập nhật số dư '+(a.code || a.id)+': '+fN(n)+' credit'); };
   const hasBal = !(a.balance === null || a.balance === undefined || a.balance === '');
   const who = a.balanceBy && S.staff[a.balanceBy] ? ', '+S.staff[a.balanceBy].name : '';
-  const nJobs = m.parts.length;
+  const nJobs = m.parts.filter(g => g.n > 0).length;
   const warnU = m.balOk && m.unlogged > D.cfg.unloggedWarn;
   const did = 'accd-'+a.id;
   return html`<div class=${'acc'+(open ? ' open' : '')}>
     <div class="acc-id">
       <div class="acc-top"><b class="code">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span><span class="sp"></span>
         <button type="button" class="btn xs bare acc-more" aria-expanded=${open} aria-controls=${did} onClick=${() => setOpen(!open)}>${open ? 'Thu gọn' : 'Chi tiết'}<${Ic} n="down" s=${14}/></button></div>
-      <div class="meta">reset sau ${m.daysLeft} ngày</div>
+      <div class="acc-rst"><span class=${'meta'+(m.daysLeft <= LAST_DAYS && m.lose >= MIN_PART ? ' warn-t' : '')}>reset ${inDays(m.daysLeft)}</span>${w ? html`<button type="button" class=${'btn xs'+(m.daysLeft <= 3 ? '' : ' bare')} aria-expanded=${rst} aria-label=${'Reset '+(a.code || a.id)} title="Bấm khi account đã reset trên Higgsfield" onClick=${() => { setRst(!rst); setOut(false); }}><${Ic} n="undo" s=${14}/>Reset</button>` : null}</div>
       ${open ? html`<div id=${did} class="acc-det">
         <div class="acc-mail"><span class="code" title=${a.email || null}>${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>
-        <div class="meta">Kỳ ${fD(m.per.start)} – ${fD(m.per.end)}, reset ngày ${m.rd}</div>
-        ${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => setOut(!out)}>Loại khỏi pool</button></div>` : null}
+        <div class="meta">Kỳ ${fD(m.per.start)} – ${fD(m.per.end)}, ${+a.cyc === 30 ? '30 ngày một lần' : 'ngày '+m.rd+' hằng tháng'}</div>
+        ${m.rec && m.rec.left > 0 ? html`<div class="meta">Kỳ trước bỏ phí ${fN(m.rec.left)}</div>` : null}
+        ${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => { setOut(!out); setRst(false); }}>Loại khỏi pool</button>${m.rec && m.rec.prev ? html`<button type="button" class="btn xs bare" onClick=${() => undoReset(a)}>Hoàn tác reset</button>` : null}</div>` : null}
       </div>` : null}
     </div>
     <div class="acc-cr">
@@ -4771,12 +4997,26 @@ function AccRow({a, D}){
           <span class="eq-l">Còn trên Higgsfield</span>
           ${open ? html`<span class="meta">${m.balOk ? 'check '+fD(a.balanceAt)+who+(m.usedSince ? ': '+fN(a.balance)+', sau đó job ghi thêm '+fN(m.usedSince) : '') : a.balanceAt && hasBal ? 'chưa check kỳ này (lần trước '+fD(a.balanceAt)+')' : 'chưa check kỳ này'}</span>` : null}
         </div>
-        <${Eq} op="−" n=${fN(m.hold)} l="Booking chưa gen">${open ? html`<span class="meta">${m.reserved > 0 ? 'giữ '+fN(m.reserved)+(nJobs ? ' cho '+nJobs+' job' : '')+(m.hold <= 0 ? ', đã dùng hết' : m.reserved > m.hold ? ', đã dùng '+fN(m.reserved - m.hold) : '') : 'chưa có booking'}</span>` : null}<//>
+        <${Eq} op="−" n=${fN(m.hold)} l="Booking chưa gen">${open ? html`<span class="meta">${m.reserved > 0 ? 'giữ '+fN(m.reserved)+(nJobs ? ' cho '+nJobs+' job' : '')+(m.hold <= 0 ? ', đã dùng hết' : m.reserved > m.hold ? ', đã dùng '+fN(m.reserved - m.hold) : '') : m.free > 0 ? '' : 'chưa có booking'}</span>${m.free > 0 ? html`<span class="meta">đã nhả chỗ ${fN(m.free)}</span>` : null}` : null}<//>
         <${Eq} op="=" n=${fN(m.bookable)} l="Còn book được" cls=${'fin'+(m.bookable <= 0 ? ' bad' : '')}/>
       </div>
     </div>
+    ${rst ? html`<div class="acc-pool"><${AccReset} a=${a} D=${D} onClose=${() => setRst(false)}/></div>` : null}
     ${out ? html`<div class="acc-pool"><${PoolOut} a=${a} D=${D} onClose=${() => setOut(false)}/></div>` : null}
   </div>`;
+}
+/* Credit sắp phí: account sắp reset còn credit chưa job nào dùng, kèm job nên chuyển sang gen trước. Hào bấm Chuyển là duyệt luôn, người làm job được báo ở chuông. */
+function BurnPanel({D}){
+  const list = burnPlan(D), ok = canApproveBooking();
+  if(!list.length) return null;
+  const move = (a, x) => { W.project(x.b.pid, {bookings: moveRest(x.b, a.id, x.n, true)}); toast('Đã chuyển '+fN(x.n)+' credit của '+x.b.p.name+' sang '+a.code); };
+  return html`<section class="panel flush burn" aria-label="Credit sắp phí">
+    <div class="panel-h"><div class="ph-t"><h2>Sắp phí ${fN(sum(list.map(x => x.idle)))} credit</h2><${Help} label="credit sắp phí" text="Account reset trong 7 ngày tới còn credit mà chưa job nào kịp dùng. Bấm Chuyển để job đang book ở account reset muộn hơn gen ở đây trước. Booking mới cũng được gợi ý vào các account này trước."/></div></div>
+    <ul>${list.map(({a, idle, jobs}) => html`<li key=${a.id}>
+      <div class="bn-a"><b class="code">${a.code || a.id}</b><span><b class="num">${fN(idle)}</b><span class="meta warn-t">reset ${inDays(a.m.daysLeft)}</span></span></div>
+      ${jobs.length ? html`<ul>${jobs.map(x => html`<li key=${x.b.pid+x.b.bid}><span class="bn-j"><a href=${'#job-'+x.b.pid}>${x.b.p.name}</a><span class="meta">${fN(x.n)} chưa gen ở ${D.amap[x.b.acc] ? D.amap[x.b.acc].code : '—'}, deadline ${fD(x.b.p.deadline)}</span></span>${ok ? html`<button type="button" class="btn xs" aria-label=${'Chuyển '+fN(x.n)+' credit của '+x.b.p.name+' sang '+a.code} onClick=${() => move(a, x)}>Chuyển</button>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có job nào để chuyển sang.</p>`}
+    </li>`)}</ul>
+  </section>`;
 }
 /* Account ngoài pool: chỉ hiện lý do, ai loại, lúc nào; không tính credit */
 function PoolOutList({list, D}){
@@ -4796,7 +5036,7 @@ function CreditView({D, me}){
   const [scope, setScope] = useState('cur');
   const acts = D.accounts.filter(a => a.active !== false);
   const tot = {res: sum(acts.map(a => a.m.reserved)), hold: sum(acts.map(a => a.m.hold)), book: sum(acts.map(a => Math.max(0, a.m.bookable))), lock: acts.filter(a => a.m.state === 'lock').length, near: acts.filter(a => a.m.state === 'near').length, open: acts.filter(a => a.m.state === 'open').length, unl: sum(acts.map(a => a.m.unlogged))};
-  const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.date >= a.m.per.start && b.date < a.m.per.end) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
+  const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.per && b.per.a === a.m.per.a) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
   const pend = D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT');
   return html`
     <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${lead ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
@@ -4807,50 +5047,63 @@ function CreditView({D, me}){
       <div class="stat"><b>${tot.open} / ${acts.length}</b><span>Account còn chỗ</span></div>
     </div>
     ${pend.length ? html`<div class="banner warn">${pend.length} booking chờ Hào duyệt: ${pend.map((b, i) => html`<span key=${b.pid+b.bid}>${i ? ', ' : ''}<a href=${'#job-'+b.pid}>${b.p.name}</a></span>`)}</div>` : null}
+    <${BurnPanel} D=${D}/>
     <section class="panel flush" aria-label="Account">
-      <div class="panel-h"><div class="ph-t"><h2>Account</h2><${Help} label="cách tính credit" text="Còn trên Higgsfield là số Hào check trên Higgsfield (bút chì để sửa). Đã dùng = Credit kỳ này − số đó, gồm cả phần job chưa ghi. Booking chưa gen = giữ chỗ − đã dùng. Còn book được = Còn trên Higgsfield − Booking chưa gen. Thanh màu: mỗi màu một dự án, đậm là đã dùng, nhạt là chưa gen, sọc là dùng ngoài booking, xám là còn book được. Rê chuột lên thanh để xem tên dự án."/></div>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
+      <div class="panel-h"><div class="ph-t"><h2>Account</h2><${Help} label="cách tính credit" text="Còn trên Higgsfield là số Hào check trên Higgsfield (bút chì để sửa). Đã dùng = Credit kỳ này − số đó, gồm cả phần job chưa ghi. Booking chưa gen = giữ chỗ − đã dùng; job 3 ngày không ghi credit thì nhả chỗ, tuần cuối trước reset chỉ giữ phần kịp gen. Còn book được = Còn trên Higgsfield − Booking chưa gen. Thanh màu: mỗi màu một dự án, đậm là đã dùng, nhạt là chưa gen, sọc là dùng ngoài booking, xám là còn book được. Rê chuột lên thanh để xem tên dự án."/></div>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
       ${acts.length ? html`<div class="accl">${acts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</div>` : html`<p class="empty" style="margin:0 22px 22px">${D.accounts.length ? 'Mọi account đang ở ngoài pool.' : 'Chưa có account. Hào thêm bằng nút Thêm account.'}</p>`}
       ${D.accounts.length > acts.length ? html`<${PoolOutList} list=${D.accounts.filter(a => a.active === false)} D=${D}/>` : null}
     </section>
     <section class="panel flush" aria-label="Booking">
       <div class="panel-h"><h2>Booking</h2><div class="acts"><div class="seg" role="group" aria-label="Phạm vi"><button type="button" class=${scope === 'cur' ? 'on' : ''} aria-pressed=${scope === 'cur'} onClick=${() => setScope('cur')}>Kỳ hiện tại</button><button type="button" class=${scope === 'all' ? 'on' : ''} aria-pressed=${scope === 'all'} onClick=${() => setScope('all')}>Tất cả</button></div>${isHao() ? html`<button type="button" class="btn sm" onClick=${() => copyText(bookingsTSV(D))}><${Ic} n="copy" s=${16}/>Copy sang Sheets</button>` : null}<${XlsxBtn} D=${D} sm=${true}/></div></div>
       ${rows.length ? html`<div class="tbl-wrap"><table class="tbl bk"><thead><tr><th>Ngày book</th><th>Dự án</th><th>Người order</th><th>Account</th><th>Check</th><th class="n">Dự kiến</th><th class="n">Đã dùng</th><th class="n">Còn lại</th><th class="n">Giữ chỗ</th><th class="n">Lũy kế acc</th></tr></thead><tbody>
-        ${rows.map(b => html`<tr key=${b.pid+b.bid}><td class="nw">${fD(b.date)}</td><td><a href=${'#job-'+b.pid}>${b.p.name}</a><div class="meta">${b.p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}, deadline ${fD(b.p.deadline)}</div></td><td>${nameOf(D, b.p.pic)}</td><td class="nw code">${D.amap[b.acc] ? D.amap[b.acc].code : '—'}</td><td><span class=${'st sm '+(CHECK_CLS[b.chk.k] || 'todo')}>${b.chk.k}</span></td><td class="n">${fN(b.est)}</td><td class="n">${fN(b.used)}</td><td class=${'n'+(b.status === 'open' && b.est - b.used < 0 ? ' bad' : '')}>${b.status === 'open' ? fN(b.est - b.used) : '—'}</td><td class="n">${fN(reservedOf(b))}</td><td class="n">${b.cum ? fN(b.cum) : '—'}</td></tr>`)}
+        ${rows.map(b => html`<tr key=${b.pid+b.bid}><td class="nw">${fD(b.date)}</td><td><a href=${'#job-'+b.pid}>${b.p.name}</a><div class="meta">${b.p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}, deadline ${fD(b.p.deadline)}</div></td><td>${nameOf(D, b.p.pic)}</td><td class="nw code">${D.amap[b.acc] ? D.amap[b.acc].code : '—'}</td><td><span class=${'st sm '+(CHECK_CLS[b.chk.k] || 'todo')}>${b.chk.k}</span></td><td class="n">${fN(b.est)}</td><td class="n">${fN(b.used)}</td><td class=${'n'+(b.status === 'open' && b.est - b.used < 0 ? ' bad' : '')}>${b.status === 'open' ? fN(b.est - b.used) : '—'}</td><td class="n">${fN(reservedOf(b))}${b.idle && b.free ? html`<div class="meta">đã nhả ${fN(b.free)}</div>` : null}</td><td class="n">${b.cum ? fN(b.cum) : '—'}</td></tr>`)}
       </tbody></table></div>` : html`<p class="empty" style="margin:0 22px 22px">Chưa có booking nào.</p>`}
     </section>
     <details class="panel rules"><summary>Quy trình dùng credit</summary><ol>
       <li>Không có booking thì không gen. Mỗi booking là 1 job trên 1 account trong 1 kỳ reset.</li>
       <li>Ước lượng credit cho cả dự án (gen ảnh, video draft, sửa feedback, final, upscale). Số này được giữ chỗ ngay từ đầu.</li>
-      <li>Chọn account theo gợi ý. Chỉ bắt đầu gen khi Check là OK, tức Hào đã duyệt.</li>
+      <li>Chọn account theo gợi ý: account sắp reset đứng trước, dùng hết rồi mới sang account kế. Chỉ bắt đầu gen khi Check là OK, tức Hào đã duyệt.</li>
+      <li>Book rồi mà 3 ngày không ghi credit thì phần chưa gen nhả chỗ cho job khác. Tuần cuối trước reset, job đang gen chỉ giữ phần kịp gen. Lần book vẫn mở, account còn credit thì vẫn gen được.</li>
+      <li>Account hết credit giữa chừng: bấm Book tiếp ở account kế ngay trong khung credit của job.</li>
       <li>Người gen cập nhật số tổng Cinema Studio của job trong trang dự án; app tự tính phần tăng thêm.</li>
       <li>Còn lại âm là job đã vượt dự kiến: tăng credit dự kiến ngay và xem lại Check.</li>
       <li>Hào check số còn lại của từng account trên Higgsfield và nhập ở Còn trên Higgsfield. Đã dùng = Credit kỳ này − số đó, tức mọi credit job đã gen. Phần đã dùng mà job chưa ghi được tính là các booking đang mở đã dùng, nên Booking chưa gen = giữ chỗ − đã dùng; vượt mọi booking thì là Dùng ngoài booking. Còn book được = Còn trên Higgsfield − Booking chưa gen. Job ghi credit sau lần check thì trước hết bù vào phần job chưa ghi; chỉ phần vượt mới trừ tiếp vào số còn lại.</li>
       <li>Credit log tính vào kỳ có ngày log, kể cả khi log trên booking của kỳ trước.</li>
       <li>Xong job: bấm Hoàn tất dự án (trang dự án hoặc khay Chờ hoàn tất ở trang Dự án), giữ chỗ về đúng số thực tế. Hủy job: credit đã ghi vẫn được tính.</li>
       <li>Account dùng riêng, không log trên bảng: bấm Loại khỏi pool và ghi lý do. Account đó không nhận booking và không tính vào các số trên.</li>
-      <li>Tới ngày reset, account tự mở lại đủ Cap. Job chưa xong lúc reset: bấm “Tách phần còn lại sang kỳ mới” trong booking.</li>
+      <li>Tới ngày reset, account tự mở lại đủ Cap. Account reset sớm hơn thì Hào bấm Reset ở account đó và nhập số đang còn. Job chưa xong lúc reset: bấm Book tiếp (account kế) hoặc Giữ ở (kỳ mới của account cũ) trong khung credit của job.</li>
     </ol></details>`;
 }
 function AccountForm({D, aid}){
   const a0 = aid ? D.amap[aid] : null;
   const nextNo = D.accounts.length + 1;
-  const [f, setF] = useState(() => a0 ? {code: a0.code || '', email: a0.email || '', resetDay: String(a0.resetDay || 1), perPeriod: String(a0.perPeriod || 9000), topup: String(a0.m.topup || ''), scope: a0.scope || 'all', note: a0.note || '', outReason: a0.outReason || ''} : {code: 'ACC-'+pad(nextNo), email: '', resetDay: String(+today().slice(8,10)), perPeriod: String((D.accounts[0] && D.accounts[0].perPeriod) || 9000), topup: '', scope: 'all', note: '', outReason: ''});
+  const [f, setF] = useState(() => a0 ? {code: a0.code || '', email: a0.email || '', resetDay: String(a0.resetDay || 1), cyc: +a0.cyc === 30 ? 'y' : 'm', next: a0.m.per.end, perPeriod: String(a0.perPeriod || 9000), topup: String(a0.m.topup || ''), scope: a0.scope || 'all', note: a0.note || '', outReason: a0.outReason || ''} : {code: 'ACC-'+pad(nextNo), email: '', resetDay: String(+today().slice(8,10)), cyc: 'm', next: addDays(today(), 30), perPeriod: String((D.accounts[0] && D.accounts[0].perPeriod) || 9000), topup: '', scope: 'all', note: '', outReason: ''});
   const set = (k, v) => setF(Object.assign({}, f, {[k]: v}));
   const save = () => {
     const rd = Math.min(31, Math.max(1, toInt(f.resetDay) || 1));
     const doc = {code: f.code.trim(), email: f.email.trim(), resetDay: rd, perPeriod: toInt(f.perPeriod) || 0, scope: f.scope, note: f.note.trim()};
-    const tp = toInt(f.topup) || 0;
+    const tp = toInt(f.topup) || 0, yr = f.cyc === 'y', rec = a0 && a0.m.rec;
+    if(yr && !(f.next > today() && f.next <= addDays(today(), 31))){ toast('Lần reset kế tiếp phải trong 30 ngày tới.', 'warn'); return; }
+    /* gói năm cần một mốc để đếm 30 ngày: ghi ngày reset kế tiếp vào lần reset mở đầu kỳ này (chưa có thì tạo, mốc kỳ giữ nguyên) */
+    if(yr){ if(!a0 || +a0.cyc !== 30 || f.next !== a0.m.per.end) doc.rs = {[rec ? rec.k : rid('r')]: rec ? {next: f.next} : {at: a0 ? a0.m.per.a : msOf(addDays(f.next, -30)), next: f.next, by: meId() || null, ts: Date.now()}}; }
+    else if(rec && (+a0.cyc === 30 || rd !== a0.m.rd)) doc.rs = {[rec.k]: {next: nextReset({resetDay: rd}, a0.m.per.start)}};
+    if(aid ? (+a0.cyc === 30) !== yr : yr) doc.cyc = yr ? 30 : null;
+    /* top-up gắn với kỳ đang chạy sau khi đổi ngày reset */
+    const nu = Object.assign({}, a0 || {}, doc, {rs: Object.assign({}, a0 && a0.rs)}); Object.keys(doc.rs || {}).forEach(k => { nu.rs[k] = Object.assign({}, nu.rs[k], doc.rs[k]); });
+    const start = perAt(nu, Date.now()).start;
     if(aid && a0 && a0.active === false){ if(!f.outReason.trim()){ toast('Ghi lý do account ở ngoài pool.', 'warn'); return; } doc.outReason = f.outReason.trim(); }
     if(!aid) doc.active = true;
-    if(aid){ Object.assign(doc, {topup: tp, topupFrom: tp ? a0.m.per.start : null}); W.account(aid, doc); }
-    else W.account('acc'+Date.now().toString(36), Object.assign(doc, {topup: tp, topupFrom: tp ? periodFor(rd, today()).start : null, balance: null, balanceAt: null, order: nextNo}));
+    Object.assign(doc, {topup: tp, topupFrom: tp ? start : null});
+    if(aid) W.account(aid, doc);
+    else W.account('acc'+Date.now().toString(36), Object.assign(doc, {balance: null, balanceAt: null, order: nextNo}));
     closeModal(); toast(aid ? 'Đã lưu account' : 'Đã thêm account');
   };
   return html`<${Modal} title=${aid ? 'Sửa account '+(a0 ? a0.code : '') : 'Thêm account Higgsfield'} onClose=${closeModal}>
     <form class="form" onSubmit=${e => { e.preventDefault(); save(); }}>
-      <div class="grid2"><div class="field"><span class="lab">Mã account</span><input class="inp code" value=${f.code} onInput=${e => set('code', e.target.value)}/></div><div class="field"><span class="lab">Ngày reset hằng tháng</span><input class="inp" inputmode="numeric" value=${f.resetDay} onInput=${e => set('resetDay', e.target.value)}/></div></div>
-      <div class="field"><span class="lab">Email đăng nhập</span><input class="inp code" type="email" value=${f.email} onInput=${e => set('email', e.target.value)}/></div>
-      <div class="grid2"><div class="field"><span class="lab">Credit mỗi kỳ</span><input class="inp" inputmode="numeric" value=${f.perPeriod} onInput=${e => set('perPeriod', e.target.value)}/></div><div class="field"><span class="lab">Top-up kỳ này</span><input class="inp" inputmode="numeric" placeholder="0" value=${f.topup} onInput=${e => set('topup', e.target.value)}/><span class="hint">Tự hết khi account reset.</span></div></div>
+      <div class="grid2"><div class="field"><span class="lab">Mã account</span><input class="inp code" value=${f.code} onInput=${e => set('code', e.target.value)}/></div><div class="field"><span class="lab">Email đăng nhập</span><input class="inp code" type="email" value=${f.email} onInput=${e => set('email', e.target.value)}/></div></div>
+      <div class="grid2"><div class="field"><span class="lab">Gói Higgsfield<${Help} label="gói Higgsfield" text="Gói năm reset 30 ngày một lần nên mỗi tháng sớm dần. Gói tháng reset đúng ngày hằng tháng."/></span><div class="seg fill" role="group" aria-label="Gói Higgsfield">${[['m', 'Gói tháng'], ['y', 'Gói năm']].map(k => html`<button key=${k[0]} type="button" class=${f.cyc === k[0] ? 'on' : ''} aria-pressed=${f.cyc === k[0]} onClick=${() => set('cyc', k[0])}>${k[1]}</button>`)}</div></div>
+        ${f.cyc === 'y' ? html`<label class="field"><span class="lab">Lần reset kế tiếp</span><input class="inp" type="date" value=${f.next} min=${addDays(today(), 1)} max=${addDays(today(), 31)} onInput=${e => set('next', e.target.value)}/></label>` : html`<label class="field"><span class="lab">Ngày reset hằng tháng</span><input class="inp" inputmode="numeric" value=${f.resetDay} onInput=${e => set('resetDay', e.target.value)}/></label>`}</div>
+      <div class="grid2"><div class="field"><span class="lab">Credit mỗi kỳ</span><input class="inp" inputmode="numeric" value=${f.perPeriod} onInput=${e => set('perPeriod', e.target.value)}/></div><div class="field"><span class="lab">Top-up kỳ này</span><input class="inp" inputmode="numeric" placeholder="0" value=${f.topup} onInput=${e => set('topup', e.target.value)}/><span class="hint">Mua thêm ngoài gói, dùng được 90 ngày.</span></div></div>
       <div class="field"><span class="lab">Dành cho</span><div class="opts"><label class=${'opt'+(f.scope === 'all' ? ' on' : '')}><input type="radio" name="acc-scope" checked=${f.scope === 'all'} onChange=${() => set('scope', 'all')}/><span><b>Mọi job</b><small>Job khách và nội bộ</small></span></label><label class=${'opt'+(f.scope === 'ext' ? ' on' : '')}><input type="radio" name="acc-scope" checked=${f.scope === 'ext'} onChange=${() => set('scope', 'ext')}/><span><b>Chỉ job khách</b><small>Giữ riêng cho EXT</small></span></label></div></div>
       <div class="field"><span class="lab">Ghi chú</span><input class="inp" value=${f.note} onInput=${e => set('note', e.target.value)}/></div>
       ${a0 && a0.active === false ? html`<div class="field"><span class="lab">Lý do ở ngoài pool</span><input class="inp" value=${f.outReason} onInput=${e => set('outReason', e.target.value)}/><span class="hint">Đưa lại vào pool bằng nút ở trang Credit.</span></div>` : null}
@@ -5641,10 +5894,11 @@ function ProjectForm({D, pid, pre}){
   const dup = !!code && D.projects.some(p => p.code === code && p.id !== pid);
   const parents = D.projects.filter(p => p.id !== pid && p.jobOk && parseJob(p.code).cc === cc && p.code !== code);
   const need = toInt(f.est) || 0;
-  const bdate = f.start && f.start > D.t ? f.start : D.t;
-  const sg = !editing ? suggestAcc(D, f.useCase, need, bdate) : null;
+  /* credit tính từ ngày job bắt đầu gen (bước Asset hoặc Generation theo lịch), để không giữ chỗ và không chọn account reset trước lúc đó */
+  const genSch = !editing && need && TIERS[f.tier] ? autoSchedule(TIERS[f.tier].steps, f.start, f.deadline) : {};
+  const bdate = [D.t, (GEN_STEPS.map(x => genSch[x]).find(Boolean) || {start: f.start}).start || ''].sort()[1];
+  const sg = !editing ? suggestAcc(D, f.useCase, need, bdate, {first: f.acc}) : null;
   const accId = sg ? (f.acc || (sg.best ? sg.best.a.id : '')) : '';
-  const accRow = sg ? sg.rows.find(r => r.a.id === accId) : null;
   const loads = D.staffList.filter(s => s.active !== false).map(s => Object.assign({s}, loadInRange(D, s.id, f.start, f.deadline, pid)));
   const badDates = f.start && f.deadline && f.start > f.deadline;
   const valid = f.name.trim() && f.start && f.deadline && !badDates;
@@ -5679,8 +5933,7 @@ function ProjectForm({D, pid, pre}){
     const id = rid('p');
     const steps = {};
     if(TIERS[f.tier]){ const sch = autoSchedule(TIERS[f.tier].steps, f.start, f.deadline); const asg = assignByRoles(TIERS[f.tier].steps, tm.team, base.pic); TIERS[f.tier].steps.forEach(sid => { steps[sid] = {on: true, who: asg[sid], start: sch[sid].start, end: sch[sid].end}; }); }
-    const bookings = {};
-    if(need) bookings[rid('b')] = {acc: accId, date: bdate, est: need, status: 'open', approved: false, n: Date.now(), usage: {}};
+    const bookings = need ? planBookings(sg, bdate) : {};
     const used = {}; D.projects.filter(p => !p.closed).forEach(p => { used[p.color] = (used[p.color] || 0) + 1; });
     let col = 1; for(let i = 2; i <= 7; i++){ if((used[i] || 0) < (used[col] || 0)) col = i; }
     const doc = Object.assign(base, {tier: TIERS[f.tier] ? f.tier : '', status: f.start > D.t ? 'planned' : 'active', c: col, steps, gates: {}, revs: {}, bookings, createdAt: Date.now(), createdBy: meId(), updatedAt: Date.now()});
@@ -5786,8 +6039,8 @@ function ProjectForm({D, pid, pre}){
       <div><button type="button" class="btn xs" onClick=${() => set('jidMode', 'auto')}>Tạo theo chuẩn mới</button></div>
     </div>`;
   /* phần ít dùng: đóng thì tóm tắt những ô đã điền để không ai tưởng là trống */
-  const creditBad = !editing && !!need && !(accRow && accRow.fits);
-  const moreSum = [f.type, need ? fN(need)+' credit'+(accRow ? ' vào '+accRow.a.code : '') : '', f.parent ? 'job gốc '+f.parent : '', f.folder.trim() ? 'có link folder' : '', f.workflow !== 'Full AI' ? f.workflow : '', f.duration.trim(), ext && f.value ? fN(+f.value)+' triệu' : '', f.note.trim() ? 'có ghi chú' : ''].filter(Boolean);
+  const creditBad = !editing && !!need && (!sg.plan.length || sg.short > 0 || sg.plan.some(x => x.n > x.row.room));
+  const moreSum = [f.type, need ? fN(need)+' credit'+(sg && sg.plan.length ? ' vào '+sg.plan.map(x => x.a.code).join(', ') : '') : '', f.parent ? 'job gốc '+f.parent : '', f.folder.trim() ? 'có link folder' : '', f.workflow !== 'Full AI' ? f.workflow : '', f.duration.trim(), ext && f.value ? fN(+f.value)+' triệu' : '', f.note.trim() ? 'có ghi chú' : ''].filter(Boolean);
   return html`<${Modal} title=${editing ? 'Sửa thông tin dự án' : 'Tạo dự án mới'} onClose=${closeModal} wide=${true} flush=${true}>
     <form class="pform" onSubmit=${e => { e.preventDefault(); if(canSave) save(); }}>
       <div class="modal-b">
@@ -5811,7 +6064,7 @@ function ProjectForm({D, pid, pre}){
       </section>
       <section class="pf-s pf-more" aria-label="Thêm chi tiết">
         <button type="button" class="pf-more-h" aria-expanded=${more} aria-controls="pf-more-b" onClick=${() => setMore(!more)}><${Ic} n=${more ? 'down' : 'right'} s=${18}/><b>Thêm chi tiết</b>${more ? null : html`<span class="pf-more-s">${moreSum.length ? moreSum.join(', ') : (editing ? 'Type, job gốc, folder, hợp đồng, ghi chú' : 'Type, job gốc, credit, folder, hợp đồng, ghi chú')}</span>`}</button>
-        ${!more && creditBad ? html`<span class="hint bad-t">Credit dự kiến: không account nào đủ chỗ. Mở Thêm chi tiết để chọn account.</span>` : null}
+        ${!more && creditBad ? html`<span class="hint bad-t">Credit dự kiến: các account không đủ chỗ. Mở Thêm chi tiết để chọn account.</span>` : null}
         ${more ? html`<div class="pf-more-b" id="pf-more-b">
           <div class="grid2 al-top">
             <div class="field"><label class="lab" for="pf-type">Type trong Job Register</label><select id="pf-type" class="sel" value=${f.type} onChange=${e => set('type', e.target.value)}><option value="">Chưa chọn</option>${REG_TYPES.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></div>
@@ -5820,9 +6073,9 @@ function ProjectForm({D, pid, pre}){
           </div>
           ${!editing ? html`<div class="field"><label class="lab" for="pf-est">Credit Higgsfield dự kiến<${Help} label="Credit dự kiến" text="Tổng cho cả dự án. Để trống nếu chưa gen, có thể book credit sau trong trang dự án."/></label>
             <div class="pf-credit"><input id="pf-est" class="inp" inputmode="numeric" value=${f.est} placeholder="Tổng cho cả dự án" onInput=${e => set('est', e.target.value.replace(/[^\d]/g, ''))}/>
-            ${need ? (accEdit ? html`<select class="sel" value=${accId} aria-label="Account Higgsfield" onChange=${e => set('acc', e.target.value)}><option value="">Chưa chọn</option>${sg.rows.map(rw => html`<option key=${rw.a.id} value=${rw.a.id} disabled=${!rw.okScope}>${rw.a.code}, còn ${fN(rw.room)}${!rw.okScope ? ', chỉ job khách' : ''}${rw.okScope && !rw.fits ? ', không đủ' : ''}</option>`)}</select>`
-              : accRow ? html`<div class="acts"><span class="hint">Book vào <b>${accRow.a.code}</b> (còn ${fN(accRow.room)})${accRow.fits ? '' : html`, <span class="bad-t">không đủ chỗ</span>`}</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Đổi account</button></div>`
-              : html`<div class="acts"><span class="hint bad-t">Không account nào đủ chỗ. Đề xuất mua top-up hoặc dời sang kỳ reset sau.</span><button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>Chọn account</button></div>`) : null}</div></div>` : null}
+            ${need ? (accEdit ? html`<select class="sel" value=${accId} aria-label="Account Higgsfield" onChange=${e => set('acc', e.target.value)}><option value="">Theo gợi ý</option>${sg.rows.map(rw => html`<option key=${rw.a.id} value=${rw.a.id} disabled=${!rw.okScope}>${accOpt(rw)}</option>`)}</select>`
+              : html`<div class="acts">${sg.plan.length ? html`<span class="hint">${bdate > D.t ? 'Gen từ '+fD(bdate)+', book' : 'Book'} vào ${sg.plan.map((x, i) => html`<span key=${x.a.id}>${i ? ', ' : ''}<b>${x.a.code}</b>${sg.plan.length > 1 ? ' '+fN(x.n) : ', reset '+fD(x.row.per.end)}</span>`)}</span>` : null}<button type="button" class="btn xs" onClick=${() => setAccEdit(true)}>${sg.plan.length ? 'Đổi account' : 'Chọn account'}</button></div>`) : null}</div>
+            ${creditBad ? html`<span class="hint bad-t">Các account không đủ chỗ. Mua top-up, thêm account hoặc dời sang kỳ reset sau.</span>` : null}</div>` : null}
           <div class="field"><label class="lab" for="pf-folder">Link folder Drive</label><input id="pf-folder" class="inp" type="url" value=${f.folder} placeholder=${!editing && regCap('folder') ? 'Để trống thì bảng tự tạo folder trên Drive' : 'https://drive.google.com/drive/folders/…'} onInput=${e => set('folder', e.target.value)}/></div>
           <div class="grid2 al-top">
             <div class="field"><span class="lab">Workflow</span><div class="seg fill" role="group" aria-label="Workflow">${['Full AI','Hybrid'].map(o => html`<button key=${o} type="button" class=${f.workflow === o ? 'on' : ''} aria-pressed=${f.workflow === o} onClick=${() => set('workflow', o)}>${o}</button>`)}</div></div>
