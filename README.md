@@ -1,7 +1,7 @@
 # MagentX Production Board
 
 Bảng sản xuất dùng chung cho phòng: lịch, dự án, duyệt QC, credit Higgsfield, sổ job, khách hàng.
-Web tĩnh trên Cloudflare Pages (https://board.tieuchankiet.id.vn), dữ liệu lưu ở Firebase Firestore. Không cần đăng nhập.
+Đây là mã nguồn của bảng đang chạy tại https://production.magentx.ai/board: sửa ở đây rồi dựng sang repo `magentx-ai-production` (các bước ở đầu `CLAUDE.md`). Bản chạy riêng trên Firebase (board.tieuchankiet.id.vn) đã ngừng từ 25/12/2026; những mục dưới nói về Firebase, Firestore là của bản đó.
 
 - `public/index.html`: toàn bộ app
 - `firestore.rules`: quyền đọc/ghi database
@@ -86,7 +86,7 @@ Cloudflare Pages (dự án `board`) nối với repo này: đẩy hoặc merge v
 - Ghi chú và nét vẽ lưu trong `projects/{id}.steps.{bước}.vn`. Phím tắt: Space phát/dừng, ← → từng khung hình, Shift + ← → 1 giây, D bật vẽ, N gõ ghi chú, Ctrl + Enter lưu.
 
 ## Gửi link duyệt cho khách
-- Trong player, bấm **Gửi khách**, rồi **Tạo link mới cho V…**. Link tự copy, dạng `https://board.tieuchankiet.id.vn/r/<dự án>/<mã>`. Link tạo trước khi chuyển còn mang địa chỉ magentx-board.vercel.app: đổi phần đầu thành board.tieuchankiet.id.vn là mở được.
+- Trong player, bấm **Gửi khách**, rồi **Tạo link mới cho V…**. Link tự copy, dạng `https://production.magentx.ai/r/<dự án>/<mã>`.
 - Khách mở link không cần đăng nhập: xem video, tua từng khung hình, vẽ, gửi góp ý theo thời điểm, và bấm **Đồng ý bản này** hoặc **Cần sửa**. Khách chỉ thấy video, tên bước và góp ý của khách; không thấy dữ liệu nào khác.
 - Góp ý của khách hiện ngay trong player nội bộ với nhãn **Khách: tên**; team tick **Đã sửa** như ghi chú thường, khách thấy "MagentX đã sửa". Khách yêu cầu sửa thì dự án hiện cảnh báo trong **Cần xử lý**.
 - Link mở 30 ngày. Có bản mới thì bấm **Đưa V… lên link này** để khách xem bản mới trên cùng link. **Tắt link** khi không muốn khách mở nữa.

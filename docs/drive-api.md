@@ -48,7 +48,6 @@ Cloudflare › **Workers & Pages › magentx-ai-production › Settings › Vari
 
 Tuỳ chọn: `GDRIVE_SHEET` = link sheet Job Register (không đặt thì bảng tìm `[MagentX] Job Register` trong `00_ADMIN`); `GDRIVE_SHARE` = `off` để không tự mở "ai có link đều xem được" cho file vừa tải lên (player và link khách sẽ không phát được những file đó).
 Xong vào **Deployments**, ở bản mới nhất bấm **⋯ › Retry deployment** (biến mới chỉ có hiệu lực từ lần deploy sau).
-Bảng cũ (board.tieuchankiet.id.vn) thì đặt cùng các biến ở dự án `board`, nhưng nút Dựng khung Drive và tải file lên chỉ chạy trên app công ty.
 
 ## 7. Dựng khung Drive và sheet Job Register mới
 1. (Tuỳ chọn) Muốn sheet mới giữ đúng định dạng, dropdown, tab Monthly và tab Clients của sheet cũ: mở sheet cũ › **Share**, thêm Gmail công ty quyền **Viewer**.

@@ -45,7 +45,7 @@ Vào bảng › **Cài đặt › Khách hàng và Job Register**. Dòng trạng
 
 Ngay dưới là dòng về Drive:
 - **Đã nối Drive.** Tạo dự án có folder, nhân sự tải file lên được.
-- **Đã nối Drive một phần.** Chỉ tạo folder. Gặp ở bảng cũ (board.tieuchankiet.id.vn): tải file lên chỉ chạy trong app công ty.
+- **Đã nối Drive một phần.** Chỉ tạo folder. Gặp ở bản chạy riêng đã ngừng (board.tieuchankiet.id.vn): tải file lên chỉ chạy trong app công ty.
 - **Chưa nối Drive: script trong sheet là bản cũ.** Làm mục "Cập nhật script" ở cuối trang.
 
 Thử thật một lần: mở một dự án thử, bấm **Tạo folder trên Drive** ở khung "Folder trên Drive", rồi ở một bước bấm **Tải file lên Drive**, chọn một video nhỏ. Xong thì mở Drive xem file có nằm ở `<Job ID>/<folder bước>/V01/` không.

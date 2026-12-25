@@ -1906,9 +1906,12 @@ function isReq(id){ const st = id && S.staff[id]; return !!(st && st.kind === 'r
 function nameTaken(nm, except){ const f = logFold(nm); const k = Object.keys(S.staff).find(k => k !== except && S.staff[k] && S.staff[k].active !== false && logFold(S.staff[k].name) === f); return k ? Object.assign({id: k}, S.staff[k]) : null; }
 /* ---------- phân quyền từng tài khoản ----------
    staff.perm = {<khóa>: true|false} ghi đè mặc định; thiếu khóa thì theo loại tài khoản (permDefault).
-   Hào luôn toàn quyền. Duyệt booking credit, sửa account và số dư, đặt lại mã PIN luôn chỉ Hào. */
+   Hào luôn toàn quyền. Duyệt booking credit, thêm và sửa account, đặt lại mã PIN luôn chỉ Hào.
+   'credit-ql' Quản lý credit (Hào 25/12/2026, cho người phòng khác theo dõi credit như Hào): thấy mọi dự án, cập nhật số còn trên Higgsfield, bấm Reset.
+   Kho dữ liệu chỉ có một quyền ghi là 'edit', nên người quản lý credit mà không làm dự án vẫn lưu perm.edit = true kèm cờ perm['edit-cr'] = true:
+   kho cho ghi account, còn trên bảng permOf trả edit = false nên không mở phần sửa dự án. */
 const PERM_PAGES = [['lich', 'Lịch tháng'], ['du-an', 'Dự án'], ['noi-bo', 'Booking nội bộ'], ['qc', 'Duyệt QC'], ['credit', 'Credit'], ['khach', 'Khách hàng'], ['so-job', 'Sổ job'], ['cai-dat', 'Cài đặt'], ['nhat-ky', 'Nhật ký']];
-const PERM_ACTS = [['edit', 'Sửa, làm dự án', 'Tạo và sửa dự án, nộp bản, góp ý, duyệt nếu là người duyệt QC, ghi credit đã dùng'], ['book', 'Gửi booking', 'Gửi yêu cầu việc nội bộ'], ['take', 'Nhận booking', 'Nhận yêu cầu nội bộ, lập dự án và giao người làm']];
+const PERM_ACTS = [['edit', 'Sửa, làm dự án', 'Tạo và sửa dự án, nộp bản, góp ý, duyệt nếu là người duyệt QC, ghi credit đã dùng'], ['book', 'Gửi booking', 'Gửi yêu cầu việc nội bộ'], ['take', 'Nhận booking', 'Nhận yêu cầu nội bộ, lập dự án và giao người làm'], ['credit-ql', 'Quản lý credit', 'Thấy mọi dự án trên trang Credit như Hào, cập nhật số còn trên Higgsfield, bấm Reset account']];
 const PERM_LABEL = {}; PERM_PAGES.concat(PERM_ACTS).forEach(x => { PERM_LABEL[x[0]] = x[1]; });
 const PERM_KEYS = PERM_PAGES.concat(PERM_ACTS).map(x => x[0]);
 const PERM_PRESETS = [
@@ -1924,16 +1927,28 @@ function permDefault(st, key){
   if(key === 'khach') return false;
   /* Sổ job (bảng tổng mọi job, có tiền job): chỉ Hào và người được tick */
   if(key === 'so-job') return false;
+  if(key === 'credit-ql') return false;
   if(st.kind === 'req'){ if(key === 'noi-bo' || key === 'book') return true; return st.access === 'view' && (key === 'lich' || key === 'du-an'); }
   if(key === 'take') return !!st.lead;
   return true;
 }
+function permOf(st, key){
+  const pm = st.perm || {}, v = pm[key];
+  if(key === 'edit' && pm['edit-cr'] === true) return false;
+  return v === true || v === false ? v : permDefault(st, key);
+}
 function can(id, key){
   if(!id) return false;
   if(id === 'hao') return true;
-  const st = S.staff[id]; if(!st) return false;
-  const v = (st.perm || {})[key];
-  return v === true || v === false ? v : permDefault(st, key);
+  const st = S.staff[id]; return !!st && permOf(st, key);
+}
+/* perm cần ghi để tài khoản có đúng các quyền want = {<khóa>: bool}; quyền giống mặc định thì xóa khóa */
+function permPatch(st, want){
+  const o = {}, cr = !!want['credit-ql'] && !want.edit;
+  PERM_KEYS.forEach(k => { o[k] = !!want[k] === permDefault(st, k) ? null : !!want[k]; });
+  if(cr) o.edit = true;
+  o['edit-cr'] = cr ? true : null;
+  return o;
 }
 function pagesOf(id){ return PERM_PAGES.map(x => x[0]).filter(k => can(id, k)); }
 /* cần tải dự án và account khi được xem trang nào khác ngoài Booking nội bộ */
@@ -1948,9 +1963,10 @@ function permPreset(u){
   const m = PERM_PRESETS.find(x => x[2].length === on.length && x[2].every(k => on.indexOf(k) >= 0));
   return m ? m[0] : 'custom';
 }
-/* credit balances and account settings: only Hào */
+/* Duyệt booking, thêm và sửa account: chỉ Hào. Cập nhật số còn trên Higgsfield và bấm Reset (canBal): Hào và người có quyền Quản lý credit */
 function canApproveBooking(){ return canW() && meId() === 'hao'; }
 function canCredit(){ return canW() && !!S.isOwner && meId() === 'hao'; }
+function canBal(){ return S.phase === 'ready' && !S.readOnly && can(meId(), 'credit-ql'); }
 function meId(){ if(S.uid && S.members[S.uid] && S.members[S.uid].staff) return S.members[S.uid].staff; return S.localMe || null; }
 function openJob(pid, stepId){ S.focus = {pid, step: stepId || null}; location.hash = 'job-'+pid; }
 
@@ -2004,8 +2020,9 @@ async function boot(){
 }
 
 const wq = {};
-function wdoc(path, op, beforeLogin){
-  if(!(beforeLogin ? S.phase === 'ready' && !S.readOnly : canW())){ toast(meId() ? 'Bạn đang ở chế độ chỉ xem.' : 'Đăng nhập để sửa.', 'warn'); return Promise.resolve(false); }
+/* allowed: nơi gọi đã tự kiểm quyền (tạo PIN trước khi đăng nhập, gửi booking, quản lý credit), không cần quyền sửa dự án */
+function wdoc(path, op, allowed){
+  if(!(allowed ? S.phase === 'ready' && !S.readOnly : canW())){ toast(meId() ? 'Bạn đang ở chế độ chỉ xem.' : 'Đăng nhập để sửa.', 'warn'); return Promise.resolve(false); }
   const run = () => op(S.db.doc(path));
   const p = (wq[path] || Promise.resolve()).then(() => run().catch(e => {
     if(e && e.code === 'unavailable') return new Promise(r => setTimeout(r, 500 + Math.random()*700)).then(run);
@@ -2139,7 +2156,7 @@ const W = {
   },
   delStaff: sid => { const st = S.staff[sid]; const lg = [{t: 'admin', text: 'xóa người dùng '+((st && st.name) || sid)}]; return logAfter(wdoc('staff/'+sid, r => r.delete()), lg); },
   staff: (sid, patch) => { const lg = logDescStaff(sid, patch); return logAfter(wdoc('staff/'+sid, r => S.staff[sid] ? r.update(patch) : r.set(patch)), lg); },
-  account: (aid, patch) => { const lg = logDescAccount(aid, patch); return logAfter(wdoc('accounts/'+aid, r => S.accounts[aid] ? r.update(patch) : r.set(patch)), lg); },
+  account: (aid, patch) => { const lg = logDescAccount(aid, patch); return logAfter(wdoc('accounts/'+aid, r => S.accounts[aid] ? r.update(patch) : r.set(patch), canBal()), lg); },
   config: patch => { const lg = logDescConfig(patch); return logAfter(wdoc('config/main', r => S.configExists ? r.update(patch) : r.set(Object.assign({}, DEF_CFG, patch))), lg); },
   member: (uid, staffId) => wdoc('members/'+uid, r => r.set({staff: staffId, at: Date.now()})),
 };
@@ -2320,10 +2337,9 @@ function logDescStaff(sid, patch){
     else if(k === 'dept') add('admin', 'đổi bộ phận của '+nm+' thành '+v);
     else if(k === 'perm'){
       /* chỉ ghi các quyền thực sự đổi, gộp một dòng cho mỗi tài khoản */
-      const was = x => { const o = (old.perm || {})[x]; return o === true || o === false ? o : permDefault(old, x); };
-      const now = x => v === null ? permDefault(old, x) : (v[x] === true || v[x] === false ? v[x] : (x in v ? permDefault(old, x) : was(x)));
+      const next = Object.assign({}, old, {perm: v === null ? {} : Object.assign({}, old.perm, v)});
       const on = [], offs = [];
-      PERM_KEYS.forEach(x => { if(now(x) !== was(x)) (now(x) ? on : offs).push(PERM_LABEL[x] || x); });
+      PERM_KEYS.forEach(x => { const now = permOf(next, x); if(now !== permOf(old, x)) (now ? on : offs).push(PERM_LABEL[x] || x); });
       if(on.length || offs.length) add('admin', 'đổi quyền của '+nm+': '+[on.length ? 'mở '+on.join(', ') : '', offs.length ? 'tắt '+offs.join(', ') : ''].filter(Boolean).join('; '));
     }
     else if(k === 'ava') add('admin', (sid === meId() ? 'đổi' : 'đổi giúp') + ' ảnh đại diện của '+nm+(v ? '' : ' (bỏ ảnh)'));
@@ -2982,7 +2998,7 @@ function buildActivity(projects){
   return ev.filter(e => e.t).sort((a,b) => b.t - a.t).slice(0, 30);
 }
 /* Người đặt booking (kind 'req') chỉ thấy dự án lập từ booking của chính họ. Số liệu account vẫn tính trên mọi booking
-   (để số còn book đúng), nhưng phần giữ chỗ của dự án khác gộp thành "Dự án khác", không lộ tên. */
+   (để số còn book đúng), nhưng phần giữ chỗ của dự án khác gộp thành "Dự án khác", không lộ tên. Có quyền Quản lý credit thì không lọc. */
 function minePids(me){ const o = {}; Object.keys(S.intake || {}).forEach(k => { const b = S.intake[k]; if(b && b.by === me && b.pid) o[b.pid] = true; }); return o; }
 function reqScope(D, me){
   const mine = minePids(me), ok = p => !!mine[p.id];
@@ -3023,7 +3039,7 @@ function derive(){
   const meNow = meId();
   const myNew = meNow ? projects.filter(p => asgNew(p, meNow)).sort((a, b) => b.asg[meNow].at - a.asg[meNow].at) : [];
   const D = {t, now, cfg, myNew, staffList, reqList, staffMap, reviewers, projects, pmap, bookings, accounts, amap, allSteps, qcPending};
-  if(isReq(meNow) && meNow !== 'hao') reqScope(D, meNow);
+  if(isReq(meNow) && meNow !== 'hao' && !can(meNow, 'credit-ql')) reqScope(D, meNow);
   D.activity = buildActivity(D.projects);
   return D;
 }
@@ -3993,15 +4009,16 @@ function ProjectsView({D}){
     return true;
   });
   /* chưa lọc theo người: dự án mình có phần hiện trước, dự án khác vẫn hiện bên dưới */
-  const me = meId(), split = !fp && !!me;
-  const mineFirst = list => split ? list.filter(p => inProj(p, me)).concat(list.filter(p => !inProj(p, me))) : list;
+  const me = meId(), split = !fp && !!me, booked = isReq(me) ? minePids(me) : {};
+  const mine = p => inProj(p, me) || !!booked[p.id];
+  const mineFirst = list => split ? list.filter(mine).concat(list.filter(p => !mine(p))) : list;
   const open = base.filter(p => !p.closed);
   const wait = mineFirst(open.filter(p => p.allDone).sort((a, b) => allDoneAt(a) - allDoneAt(b)));
   const run = open.filter(p => !p.allDone);
   const done = base.filter(p => p.status === 'done').sort((a, b) => (+b.doneAt || 0) - (+a.doneAt || 0) || (b.deadline || '').localeCompare(a.deadline || ''));
   const tabs = [['open', 'Đang chạy', open.length], ['done', 'Hoàn tất', done.length], ['all', 'Tất cả', base.length]];
   const groups = (list, title) => {
-    const a = split ? list.filter(p => inProj(p, me)) : [], b = split ? list.filter(p => !inProj(p, me)) : list;
+    const a = split ? list.filter(mine) : [], b = split ? list.filter(p => !mine(p)) : list;
     const head = (t, n) => html`<div class="fin-th"><h2>${t}<span class="sec-n num">${n}</span></h2></div>`;
     if(!a.length || !b.length) return html`${title ? head(title, list.length) : null}<${PList} list=${list} D=${D}/>`;
     return html`${head('Dự án của bạn', a.length)}<${PList} list=${a} D=${D}/>${head('Dự án khác', b.length)}<${PList} list=${b} D=${D}/>`;
@@ -4801,7 +4818,7 @@ function ProjectDetail({D, id, me}){
       <div class="fact"><span>${Object.keys(teamFromProject(p)).length > 1 ? 'Đội dự án' : 'PIC'}</span><b>${teamText(D, p)}</b></div>
       <div class="fact"><span>Thời gian</span><b class="num">${fD(p.start)} – ${fDY(p.deadline)}</b></div>
       ${dl.t ? html`<div class="fact"><span>Deadline</span><b class=${dl.c === 'faint' ? '' : dl.c}>${dl.t}</b></div>` : null}
-      ${p.value ? html`<div class="fact"><span>Giá trị HĐ</span><b>${fN(p.value)} triệu${p.pay ? ', thu 50/30/20' : ''}</b></div>` : null}
+      ${p.value && (!isReq(me) || can(me, 'khach')) ? html`<div class="fact"><span>Giá trị HĐ</span><b>${fN(p.value)} triệu${p.pay ? ', thu 50/30/20' : ''}</b></div>` : null}
     </div>
     <${FinishBand} p=${p} D=${D} ask=${finAsk} setAsk=${setFinAsk}/>
     ${p.alerts.length && !p.closed ? html`<div class=${'alertbox'+(hasBad ? '' : ' warn')} role="note"><${Ic} n="alert" s=${20}/><div><b>Cần xử lý</b><ul>${alertLines(p).map(a => html`<li key=${a.text} class=${a.tone}>${a.text}${a.pipe ? html`. <button type="button" class="lnk" onClick=${() => { const el = document.getElementById('pipeline'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }}>Xem ở Pipeline</button>` : null}</li>`)}</ul></div></div>` : null}
@@ -4964,7 +4981,7 @@ function Eq({op, n, l, cls, children}){ return html`<div class=${'eq'+(cls ? ' '
    Gọn mặc định (Hào 18/12: ít chữ): chỉ thanh và 5 số; email, kỳ, dòng giải thích dưới từng số, nút Sửa account / Loại khỏi pool nằm trong Chi tiết.
    Điều chỉnh số dư luôn có (nút bút chì cạnh số Còn trên Higgsfield). Nút Reset cạnh dòng "reset sau n ngày", rõ hơn khi còn từ 3 ngày trở xuống. */
 function AccRow({a, D}){
-  const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const [rst, setRst] = useState(false); const [open, setOpen] = useState(false); const w = canCredit();
+  const m = a.m; const [edit, setEdit] = useState(false); const [out, setOut] = useState(false); const [rst, setRst] = useState(false); const [open, setOpen] = useState(false); const w = canCredit(), bal = canBal(), canUndo = bal && m.rec && m.rec.prev;
   const stx = {open:['done','Mở'], near:['review','Sắp đầy'], lock:['fix','Khóa'], off:['todo','Ngoài pool']}[m.state];
   const saveBal = v => { setEdit(false); if(v === ''){ if(a.balance !== null && a.balance !== undefined) W.account(a.id, {balance: null, balanceAt: null, balanceTs: null}); return; } const n = toInt(v); if(n === null){ toast('Cần nhập số.', 'warn'); return; } W.account(a.id, {balance: n, balanceAt: today(), balanceTs: Date.now(), balanceBy: meId() || null}); toast('Đã cập nhật số dư '+(a.code || a.id)+': '+fN(n)+' credit'); };
   const hasBal = !(a.balance === null || a.balance === undefined || a.balance === '');
@@ -4976,12 +4993,12 @@ function AccRow({a, D}){
     <div class="acc-id">
       <div class="acc-top"><b class="code">${a.code || a.id}</b><span class=${'st sm '+stx[0]}>${stx[1]}</span><span class="sp"></span>
         <button type="button" class="btn xs bare acc-more" aria-expanded=${open} aria-controls=${did} onClick=${() => setOpen(!open)}>${open ? 'Thu gọn' : 'Chi tiết'}<${Ic} n="down" s=${14}/></button></div>
-      <div class="acc-rst"><span class=${'meta'+(m.daysLeft <= LAST_DAYS && m.lose >= MIN_PART ? ' warn-t' : '')}>reset ${inDays(m.daysLeft)}</span>${w ? html`<button type="button" class=${'btn xs'+(m.daysLeft <= 3 ? '' : ' bare')} aria-expanded=${rst} aria-label=${'Reset '+(a.code || a.id)} title="Bấm khi account đã reset trên Higgsfield" onClick=${() => { setRst(!rst); setOut(false); }}><${Ic} n="undo" s=${14}/>Reset</button>` : null}</div>
+      <div class="acc-rst"><span class=${'meta'+(m.daysLeft <= LAST_DAYS && m.lose >= MIN_PART ? ' warn-t' : '')}>reset ${inDays(m.daysLeft)}</span>${bal ? html`<button type="button" class=${'btn xs'+(m.daysLeft <= 3 ? '' : ' bare')} aria-expanded=${rst} aria-label=${'Reset '+(a.code || a.id)} title="Bấm khi account đã reset trên Higgsfield" onClick=${() => { setRst(!rst); setOut(false); }}><${Ic} n="undo" s=${14}/>Reset</button>` : null}</div>
       ${open ? html`<div id=${did} class="acc-det">
         <div class="acc-mail"><span class="code" title=${a.email || null}>${a.email || '—'}</span>${a.email ? html`<${CopyBtn} text=${a.email} label="Copy email đăng nhập"/>` : null}</div>
         <div class="meta">Kỳ ${fD(m.per.start)} – ${fD(m.per.end)}, ${+a.cyc === 30 ? '30 ngày một lần' : 'ngày '+m.rd+' hằng tháng'}</div>
         ${m.rec && m.rec.left > 0 ? html`<div class="meta">Kỳ trước bỏ phí ${fN(m.rec.left)}</div>` : null}
-        ${w ? html`<div class="cell-actions"><button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => { setOut(!out); setRst(false); }}>Loại khỏi pool</button>${m.rec && m.rec.prev ? html`<button type="button" class="btn xs bare" onClick=${() => undoReset(a)}>Hoàn tác reset</button>` : null}</div>` : null}
+        ${w || canUndo ? html`<div class="cell-actions">${w ? html`<button type="button" class="btn xs" onClick=${() => openModal({type:'account', aid: a.id})}><${Ic} n="edit" s=${14}/>Sửa account</button><button type="button" class="btn xs bare" aria-expanded=${out} onClick=${() => { setOut(!out); setRst(false); }}>Loại khỏi pool</button>` : null}${canUndo ? html`<button type="button" class="btn xs bare" onClick=${() => undoReset(a)}>Hoàn tác reset</button>` : null}</div>` : null}
       </div>` : null}
     </div>
     <div class="acc-cr">
@@ -4993,7 +5010,7 @@ function AccRow({a, D}){
           : html`<span class="meta">theo credit job đã ghi</span>`}<//>
         <div class="eq"><span class="eq-op" aria-hidden="true">=</span>
           <div class=${'eq-n num'+(m.balOk ? '' : ' faint')}>${edit ? html`<${InlineEdit} value=${hasBal ? String(a.balance) : ''} placeholder="Số còn trên Higgsfield" onDone=${saveBal}/>`
-            : html`<span>${m.balOk && !m.usedSince ? '' : html`<span class="eq-ap">khoảng</span>`}${fN(m.left)}${w ? html`<button type="button" class="eq-ed" aria-label=${'Điều chỉnh số dư '+(a.code || a.id)} title="Điều chỉnh số dư" onClick=${() => setEdit(true)}><${Ic} n="edit" s=${15}/></button>` : null}</span>`}</div>
+            : html`<span>${m.balOk && !m.usedSince ? '' : html`<span class="eq-ap">khoảng</span>`}${fN(m.left)}${bal ? html`<button type="button" class="eq-ed" aria-label=${'Điều chỉnh số dư '+(a.code || a.id)} title="Điều chỉnh số dư" onClick=${() => setEdit(true)}><${Ic} n="edit" s=${15}/></button>` : null}</span>`}</div>
           <span class="eq-l">Còn trên Higgsfield</span>
           ${open ? html`<span class="meta">${m.balOk ? 'check '+fD(a.balanceAt)+who+(m.usedSince ? ': '+fN(a.balance)+', sau đó job ghi thêm '+fN(m.usedSince) : '') : a.balanceAt && hasBal ? 'chưa check kỳ này (lần trước '+fD(a.balanceAt)+')' : 'chưa check kỳ này'}</span>` : null}
         </div>
@@ -5049,7 +5066,7 @@ function CreditView({D, me}){
     ${pend.length ? html`<div class="banner warn">${pend.length} booking chờ Hào duyệt: ${pend.map((b, i) => html`<span key=${b.pid+b.bid}>${i ? ', ' : ''}<a href=${'#job-'+b.pid}>${b.p.name}</a></span>`)}</div>` : null}
     <${BurnPanel} D=${D}/>
     <section class="panel flush" aria-label="Account">
-      <div class="panel-h"><div class="ph-t"><h2>Account</h2><${Help} label="cách tính credit" text="Còn trên Higgsfield là số Hào check trên Higgsfield (bút chì để sửa). Đã dùng = Credit kỳ này − số đó, gồm cả phần job chưa ghi. Booking chưa gen = giữ chỗ − đã dùng; job 3 ngày không ghi credit thì nhả chỗ, tuần cuối trước reset chỉ giữ phần kịp gen. Còn book được = Còn trên Higgsfield − Booking chưa gen. Thanh màu: mỗi màu một dự án, đậm là đã dùng, nhạt là chưa gen, sọc là dùng ngoài booking, xám là còn book được. Rê chuột lên thanh để xem tên dự án."/></div>${!lead ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
+      <div class="panel-h"><div class="ph-t"><h2>Account</h2><${Help} label="cách tính credit" text="Còn trên Higgsfield là số check trên Higgsfield (bút chì để sửa). Đã dùng = Credit kỳ này − số đó, gồm cả phần job chưa ghi. Booking chưa gen = giữ chỗ − đã dùng; job 3 ngày không ghi credit thì nhả chỗ, tuần cuối trước reset chỉ giữ phần kịp gen. Còn book được = Còn trên Higgsfield − Booking chưa gen. Thanh màu: mỗi màu một dự án, đậm là đã dùng, nhạt là chưa gen, sọc là dùng ngoài booking, xám là còn book được. Rê chuột lên thanh để xem tên dự án."/></div>${!lead && !canBal() ? html`<span class="meta">Hào cập nhật số dư sau khi check trên Higgsfield.</span>` : null}</div>
       ${acts.length ? html`<div class="accl">${acts.map(a => html`<${AccRow} key=${a.id} a=${a} D=${D}/>`)}</div>` : html`<p class="empty" style="margin:0 22px 22px">${D.accounts.length ? 'Mọi account đang ở ngoài pool.' : 'Chưa có account. Hào thêm bằng nút Thêm account.'}</p>`}
       ${D.accounts.length > acts.length ? html`<${PoolOutList} list=${D.accounts.filter(a => a.active === false)} D=${D}/>` : null}
     </section>
@@ -5067,11 +5084,11 @@ function CreditView({D, me}){
       <li>Account hết credit giữa chừng: bấm Book tiếp ở account kế ngay trong khung credit của job.</li>
       <li>Người gen cập nhật số tổng Cinema Studio của job trong trang dự án; app tự tính phần tăng thêm.</li>
       <li>Còn lại âm là job đã vượt dự kiến: tăng credit dự kiến ngay và xem lại Check.</li>
-      <li>Hào check số còn lại của từng account trên Higgsfield và nhập ở Còn trên Higgsfield. Đã dùng = Credit kỳ này − số đó, tức mọi credit job đã gen. Phần đã dùng mà job chưa ghi được tính là các booking đang mở đã dùng, nên Booking chưa gen = giữ chỗ − đã dùng; vượt mọi booking thì là Dùng ngoài booking. Còn book được = Còn trên Higgsfield − Booking chưa gen. Job ghi credit sau lần check thì trước hết bù vào phần job chưa ghi; chỉ phần vượt mới trừ tiếp vào số còn lại.</li>
+      <li>Hào hoặc người quản lý credit check số còn lại của từng account trên Higgsfield và nhập ở Còn trên Higgsfield. Đã dùng = Credit kỳ này − số đó, tức mọi credit job đã gen. Phần đã dùng mà job chưa ghi được tính là các booking đang mở đã dùng, nên Booking chưa gen = giữ chỗ − đã dùng; vượt mọi booking thì là Dùng ngoài booking. Còn book được = Còn trên Higgsfield − Booking chưa gen. Job ghi credit sau lần check thì trước hết bù vào phần job chưa ghi; chỉ phần vượt mới trừ tiếp vào số còn lại.</li>
       <li>Credit log tính vào kỳ có ngày log, kể cả khi log trên booking của kỳ trước.</li>
       <li>Xong job: bấm Hoàn tất dự án (trang dự án hoặc khay Chờ hoàn tất ở trang Dự án), giữ chỗ về đúng số thực tế. Hủy job: credit đã ghi vẫn được tính.</li>
       <li>Account dùng riêng, không log trên bảng: bấm Loại khỏi pool và ghi lý do. Account đó không nhận booking và không tính vào các số trên.</li>
-      <li>Tới ngày reset, account tự mở lại đủ Cap. Account reset sớm hơn thì Hào bấm Reset ở account đó và nhập số đang còn. Job chưa xong lúc reset: bấm Book tiếp (account kế) hoặc Giữ ở (kỳ mới của account cũ) trong khung credit của job.</li>
+      <li>Tới ngày reset, account tự mở lại đủ Cap. Account reset sớm hơn thì Hào hoặc người quản lý credit bấm Reset ở account đó và nhập số đang còn. Job chưa xong lúc reset: bấm Book tiếp (account kế) hoặc Giữ ở (kỳ mới của account cũ) trong khung credit của job.</li>
     </ol></details>`;
 }
 function AccountForm({D, aid}){
@@ -5229,31 +5246,33 @@ function PermPanel({D, me}){
   const edit = canW() && me === 'hao';
   const rows = D.staffList.concat(D.reqList);
   const set = (u, k, val) => {
-    const st = S.staff[u.id] || {}, o = {};
-    const put = (key, v) => { o[key] = v === permDefault(st, key) ? null : v; };
-    put(k, val);
+    const st = S.staff[u.id] || {}, want = {};
+    PERM_KEYS.forEach(x => { want[x] = can(u.id, x); });
+    want[k] = val;
     /* nhận booking cần sửa dự án và trang Booking nội bộ; gửi booking cần trang Booking nội bộ */
-    if(val && k === 'take'){ if(!can(u.id, 'edit')) put('edit', true); if(!can(u.id, 'noi-bo')) put('noi-bo', true); }
-    if(val && k === 'book' && !can(u.id, 'noi-bo')) put('noi-bo', true);
-    if(!val && k === 'noi-bo'){ if(can(u.id, 'book')) put('book', false); if(can(u.id, 'take')) put('take', false); }
+    if(val && k === 'take') want.edit = want['noi-bo'] = true;
+    if(val && k === 'book') want['noi-bo'] = true;
+    if(!val && k === 'noi-bo') want.book = want.take = false;
     /* Sổ job mở từng job ở trang Dự án nên cần cả quyền xem Dự án */
-    if(val && k === 'so-job' && !can(u.id, 'du-an')) put('du-an', true);
-    if(!val && k === 'du-an' && can(u.id, 'so-job')) put('so-job', false);
-    W.staff(u.id, {perm: o});
+    if(val && k === 'so-job') want['du-an'] = true;
+    if(!val && k === 'du-an') want['so-job'] = false;
+    /* quản lý credit trên trang Credit, bấm tên dự án ở đó thì mở trang Dự án */
+    if(val && k === 'credit-ql') want.credit = want['du-an'] = true;
+    if(!val && k === 'credit') want['credit-ql'] = false;
+    W.staff(u.id, {perm: permPatch(st, want)});
   };
   const preset = (u, key) => {
     if(!key){ W.staff(u.id, {perm: null}); return; }
     const pr = PERM_PRESETS.find(x => x[0] === key); if(!pr) return;
-    const st = S.staff[u.id] || {}, o = {};
-    PERM_KEYS.forEach(k => { const v = pr[2].indexOf(k) >= 0; o[k] = v === permDefault(st, k) ? null : v; });
-    W.staff(u.id, {perm: o});
+    const want = {}; PERM_KEYS.forEach(k => { want[k] = pr[2].indexOf(k) >= 0; });
+    W.staff(u.id, {perm: permPatch(S.staff[u.id] || {}, want)});
   };
   const cell = (u, k) => {
-    const locked = u.id === 'hao' || !edit, on = can(u.id, k), ovr = u.id !== 'hao' && ((S.staff[u.id] || {}).perm || {})[k] !== undefined && ((S.staff[u.id] || {}).perm || {})[k] !== null;
+    const locked = u.id === 'hao' || !edit, on = can(u.id, k), ovr = u.id !== 'hao' && on !== permDefault(S.staff[u.id] || {}, k);
     return html`<td key=${k} class=${'pm-c'+(ovr ? ' ovr' : '')}><label class="check"><input type="checkbox" checked=${on} disabled=${locked} aria-label=${PERM_LABEL[k]+': '+u.name} onChange=${e => set(u, k, e.target.checked)}/></label></td>`;
   };
   return html`<section class="panel flush" aria-label="Phân quyền từng tài khoản">
-    <div class="panel-h"><div><h2>Phân quyền từng tài khoản</h2><p class="meta">Tick để mở trang hoặc thao tác cho từng người, chọn mẫu để đặt nhanh. Ô có chấm là khác mặc định của loại tài khoản; "Mặc định" bỏ mọi tùy chỉnh. Duyệt booking credit, sửa account và số dư, đặt lại mã PIN luôn chỉ Hào.</p></div>${!edit ? html`<span class="meta">Chỉ Hào sửa.</span>` : null}</div>
+    <div class="panel-h"><div><h2>Phân quyền từng tài khoản</h2><p class="meta">Tick để mở trang hoặc thao tác cho từng người, chọn mẫu để đặt nhanh. Ô có chấm là khác mặc định của loại tài khoản; "Mặc định" bỏ mọi tùy chỉnh. Quản lý credit là thấy mọi dự án, cập nhật số còn và bấm Reset account như Hào. Duyệt booking credit, thêm và sửa account, đặt lại mã PIN luôn chỉ Hào.</p></div>${!edit ? html`<span class="meta">Chỉ Hào sửa.</span>` : null}</div>
     <div class="tbl-wrap"><table class="tbl perm-tbl">
       <thead>
         <tr class="pm-grp"><th></th><th></th><th colspan=${PERM_PAGES.length}>Trang được xem</th><th colspan=${PERM_ACTS.length}>Thao tác</th></tr>
@@ -5303,7 +5322,7 @@ function ReqUsersPanel({D, me}){
     setNu({name: '', dept: '', access: ''}); toast('Đã thêm '+nm+'. Lần đầu đăng nhập, họ tự tạo mã PIN.');
   };
   return html`<section class="panel flush" aria-label="Người dùng phòng ban khác">
-    <div class="panel-h"><div><h2>Người dùng phòng ban khác</h2><p class="meta">Quyền "Đặt booking": chỉ tab Booking nội bộ, gửi yêu cầu và xem yêu cầu của mình. Quyền "Xem lịch, dự án" (VD admin operation): xem thêm Lịch tháng, Dự án và mọi booking, không sửa được gì ngoài gửi yêu cầu. Không ai trong nhóm này thấy credit, cài đặt hay nhật ký.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
+    <div class="panel-h"><div><h2>Người dùng phòng ban khác</h2><p class="meta">Quyền "Đặt booking": chỉ tab Booking nội bộ, gửi yêu cầu và xem yêu cầu của mình. Quyền "Xem lịch, dự án" (VD admin operation): xem thêm Lịch tháng, Dự án và mọi booking, không sửa được gì ngoài gửi yêu cầu. Mặc định không ai trong nhóm này thấy credit, cài đặt hay nhật ký; muốn mở cho riêng ai thì tick ở Phân quyền từng tài khoản.</p></div>${!lead ? html`<span class="meta">Chỉ leader sửa.</span>` : null}</div>
     <div class="cl-links"><div class="field"><span class="lab">Mã mời khi tự tạo tài khoản</span><${InlineText} value=${D.cfg.inviteCode || ''} placeholder="Để trống: ai mở bảng cũng tạo được tài khoản" label="Mã mời tạo tài khoản" plain disabled=${!lead} onSave=${v => W.config({inviteCode: v.trim()})}/><span class="hint">Có mã mời thì người mới phải gõ đúng mã này ở màn hình Tạo tài khoản mới.</span></div></div>
     ${D.reqList.length ? html`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tên</th><th>Bộ phận</th><th>Quyền</th><th>Mã PIN</th><th class="num">Yêu cầu</th><th>Đang dùng</th><th></th></tr></thead><tbody>
       ${D.reqList.map(u => html`<tr key=${u.id}>

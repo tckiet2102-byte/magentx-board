@@ -33,8 +33,8 @@ const OLD = 'Apps Script trong Job Register là bản cũ, chưa làm được v
    app công ty thay hai dòng dưới bằng kiểm phiên ở kho (tools/board-dung.mjs của magentx-ai-production). */
 const UP_AUTH = false;
 const callerOf = async req => null;
-/* được tải lên: tài khoản còn dùng và có quyền sửa (cùng quy tắc với can(id, 'edit') trên bảng) */
-const mayUp = w => !!w && w.active !== false && (w.id === 'hao' || (w.perm && w.perm.edit === true) || (w.kind !== 'req' && !(w.perm && w.perm.edit === false)));
+/* được tải lên: tài khoản còn dùng và có quyền sửa (cùng quy tắc với can(id, 'edit') trên bảng: cờ 'edit-cr' là chỉ được ghi account credit) */
+const mayUp = w => !!w && w.active !== false && (w.id === 'hao' || !(w.perm && w.perm['edit-cr'] === true) && ((w.perm && w.perm.edit === true) || (w.kind !== 'req' && !(w.perm && w.perm.edit === false))));
 /* Mỗi khúc file là một lượt gọi: nhớ người được phép theo phiên trong 60 giây để không hỏi kho lại mỗi khúc
    (đỡ chờ giữa các khúc, và một lần kho trả lời chậm không làm đứt cả lượt tải). Chỉ nhớ kết quả "được". */
 const UP_OK = new Map();
