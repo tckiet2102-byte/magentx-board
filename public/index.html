@@ -22,7 +22,7 @@
   --badge:#e41e3f;
   --ok:#17794a; --ok-soft:#e3f4e8; --wait:#8a5300; --wait-soft:#fdf0d5; --bad:#c41633; --bad-soft:#fde7ea; --on-wait:#2a1d00;
   --d-todo:#a8adb4; --d-doing:#1877f2; --d-review:#e0a000; --d-fix:#e0393e; --d-done:#2e9c59;
-  --c-todo:#e4e6eb; --c-doing:#d8e6fd; --c-review:#fbe6b0; --c-fix:#f9d3d4; --c-done:#d1eedb; --c-nopipe:#e4e6eb;
+  --c-todo:#e4e6eb; --c-doing:#d8e6fd; --c-review:#fbe6b0; --c-fix:#f9d3d4; --c-done:#d1eedb; --c-passed:#e1ece5; --c-nopipe:#e4e6eb;
   --heat3:#f9d0d3;
   --shadow:0 12px 28px rgb(0 0 0 / .2),0 2px 4px rgb(0 0 0 / .1);
   --shadow-card:0 1px 2px rgb(0 0 0 / .2);
@@ -49,7 +49,7 @@
     --badge:#e41e3f;
     --ok:#5ccf8a; --ok-soft:#1b3a26; --wait:#f0bd5a; --wait-soft:#3d3016; --bad:#ff7d73; --bad-soft:#47232a; --on-wait:#2a1d00;
     --d-todo:#6b6e72; --d-doing:#4f9bff; --d-review:#e5ad2e; --d-fix:#ff6b62; --d-done:#4cc27d;
-    --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-nopipe:#3a3b3c;
+    --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-passed:#2c3b34; --c-nopipe:#3a3b3c;
     --heat3:#5d2824;
     --shadow:0 12px 28px rgb(0 0 0 / .5),0 2px 4px rgb(0 0 0 / .3);
     --shadow-card:0 1px 2px rgb(0 0 0 / .45);
@@ -69,7 +69,7 @@
   --badge:#e41e3f;
   --ok:#5ccf8a; --ok-soft:#1b3a26; --wait:#f0bd5a; --wait-soft:#3d3016; --bad:#ff7d73; --bad-soft:#47232a; --on-wait:#2a1d00;
   --d-todo:#6b6e72; --d-doing:#4f9bff; --d-review:#e5ad2e; --d-fix:#ff6b62; --d-done:#4cc27d;
-  --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-nopipe:#3a3b3c;
+  --c-todo:#3a3b3c; --c-doing:#1f3b66; --c-review:#4d3c13; --c-fix:#552a2a; --c-done:#1b4430; --c-passed:#2c3b34; --c-nopipe:#3a3b3c;
   --heat3:#5d2824;
   --shadow:0 12px 28px rgb(0 0 0 / .5),0 2px 4px rgb(0 0 0 / .3);
   --shadow-card:0 1px 2px rgb(0 0 0 / .45);
@@ -371,6 +371,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .sb.review{background:var(--c-review)}
 .sb.fix{background:var(--c-fix)}
 .sb.done{background:var(--c-done);color:var(--ink-2)}
+.sb.passed{background:var(--c-passed);color:var(--ink-2)}
 .sb.nopipe{background:repeating-linear-gradient(135deg,var(--c-nopipe) 0 6px,transparent 6px 12px);color:var(--ink-3);font-weight:500;box-shadow:inset 0 0 0 1px var(--field)}
 .sb.late{box-shadow:inset 0 0 0 2px var(--d-fix)}
 .sb:hover{filter:brightness(.94)}
@@ -388,6 +389,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .sbar b.review{background:var(--c-review)}
 .sbar b.fix{background:var(--c-fix)}
 .sbar b.done{background:var(--c-done)}
+.sbar b.passed{background:var(--c-passed)}
 .sbar em{position:absolute;inset:0;padding:0 6px;font-style:normal;overflow:hidden;text-overflow:ellipsis}
 .sbar.late{outline:2px solid var(--d-fix);outline-offset:-2px}
 .sbar.cutl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
@@ -426,6 +428,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .pstrip i.ps-doing{background:var(--d-doing)}
 .pstrip i.ps-review{background:var(--d-review)}
 .pstrip i.ps-fix{background:var(--d-fix)}
+.pstrip i.ps-passed{background:color-mix(in oklab,var(--d-done) 38%,var(--c-todo))}
 .pstrip i.cur{height:10px}
 .seg-n{margin-left:7px;color:var(--ink-3);font-weight:600}
 .seg button.on .seg-n{color:inherit;opacity:.7}
@@ -475,22 +478,36 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .d-title{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 460px}
 .code-line{display:flex;align-items:center;gap:8px;font-size:var(--fs-body);color:var(--ink-2)}
 .code-line .code{color:var(--ink);font-size:var(--fs-body)}
+.d-head .acts{align-items:center}
+@media (max-width:640px){.d-head .acts{flex:1 1 100%}.d-head .acts .btn{flex:1 1 auto;height:44px}}
 .facts-grid{display:flex;flex-wrap:wrap;gap:16px 40px;padding:18px 22px;background:var(--surface);border:0;border-radius:var(--r-card);box-shadow:var(--shadow-card)}
 .fact{display:flex;flex-direction:column;gap:4px;min-width:0}
 .fact > span{font-size:var(--fs-sm);color:var(--ink-2)}
 .fact > b{font-size:var(--fs-lg);font-weight:600}
-.alertbox{border-radius:12px;padding:14px 18px;background:var(--bad-soft);border:1px solid color-mix(in oklab,var(--bad) 30%,var(--rule));display:flex;gap:12px;align-items:flex-start}
-.alertbox.warn{background:var(--wait-soft);border-color:color-mix(in oklab,var(--d-review) 45%,var(--rule))}
-.alertbox svg{flex:none;margin-top:2px;color:var(--bad)}
+.facts-more{margin-left:auto;align-self:center}
+.facts-more svg{transition:transform .15s}
+.facts-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.facts-x{flex-basis:100%;display:flex;flex-wrap:wrap;gap:14px 40px;padding-top:16px;border-top:1px solid var(--rule)}
+.facts-x .fact > b{font-size:var(--fs-body)}
+.fact .fact-s{margin-left:10px;font-size:var(--fs-md);font-weight:600}
+/* cảnh báo của dự án: một dải mảnh, chỉ những việc chưa hiện ở chỗ khác trên trang */
+.alertbox{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-radius:12px;background:var(--bad-soft)}
+.alertbox.warn{background:var(--wait-soft)}
+.alertbox svg{flex:none;margin-top:1px;color:var(--bad)}
 .alertbox.warn svg{color:var(--wait)}
-.alertbox ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:var(--fs-md)}
-.alertbox li.bad{color:var(--bad)}
-.alertbox li.warn{color:var(--wait)}
-.alertbox .lnk{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.d-grid{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
-.d-grid > :first-child{flex:999 1 560px;min-width:0}
-.d-grid > .side{flex:1 1 330px;min-width:0}
-#pipeline{scroll-margin-top:calc(var(--headh) + 20px)}
+.alertbox ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px;font-size:var(--fs-md);font-weight:600;color:var(--ink)}
+.alertbox .lnk{margin-left:6px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.d-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.note-t{white-space:pre-wrap;overflow-wrap:anywhere}
+.d-sub > :empty{display:none}
+.d-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.d-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:959px){
+  .d-grid{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .d-main,.d-sub,.d-grid > .side{display:contents}
+  .d-grid .o2{order:2}.d-grid .o3{order:3}.d-grid .o4{order:4}.d-grid .o5{order:5}
+}
+#cac-buoc{scroll-margin-top:calc(var(--headh) + 20px)}
 /* mục lục trang dài (Cài đặt) */
 .toc{position:sticky;top:var(--headh);z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-14px 0 -8px;padding:10px 0;background:var(--paper)}
 .toc::-webkit-scrollbar{display:none}
@@ -498,82 +515,130 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .toc-i{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);box-shadow:var(--shadow-card);color:var(--ink-2);font:600 var(--fs-sm) var(--f);cursor:pointer;white-space:nowrap}
 .toc-i:hover{color:var(--ink);background:var(--subtle)}
 .page > section{scroll-margin-top:calc(var(--headh) + 64px)}
-@media (max-width:899px){.toc{top:0}.page > section{scroll-margin-top:64px}#pipeline{scroll-margin-top:16px}}
+@media (max-width:899px){.toc{top:0}.page > section{scroll-margin-top:64px}#cac-buoc{scroll-margin-top:16px}}
 .side{display:flex;flex-direction:column;gap:18px;min-width:0}
-/* pipeline track: steps are circles, client gates are diamonds on one rail */
+/* các bước của dự án: mỗi bước một dòng trên một trục, số trong vòng tròn, nút Xong ở cuối dòng */
 .track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tk{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:6px;--mc:26px}
-.tk.gate{--mc:19px}
+.tk{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:6px;--mc:24px}
 .tk::before,.tk::after{content:"";position:absolute;left:19px;width:2px;background:var(--rule)}
 .tk::before{top:0;height:var(--mc)}
 .tk::after{top:var(--mc);bottom:0}
 .tk:first-child::before,.tk:last-child::after{display:none}
 .tk.pd::before,.tk.rd::after{background:var(--d-done)}
-.tk-m{position:relative;z-index:1;justify-self:center;display:grid;place-items:center}
-.tk.step .tk-m{width:30px;height:30px;margin-top:11px;border-radius:50%;border:2px solid var(--field);background:var(--surface);color:var(--ink-3);font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums}
-.tk.s-doing .tk-m{border-color:var(--d-doing);background:var(--action-soft);color:var(--action)}
-.tk.s-review .tk-m{border-color:var(--d-review);background:var(--wait-soft);color:var(--wait)}
-.tk.s-fix .tk-m{border-color:var(--d-fix);background:var(--bad-soft);color:var(--bad)}
-.tk.s-done .tk-m{border-color:var(--d-done);background:var(--d-done);color:var(--on-action)}
-.tk.cur.s-doing .tk-m,.tk.cur.s-todo .tk-m{box-shadow:0 0 0 4px var(--action-soft)}
-.tk.cur.s-review .tk-m{box-shadow:0 0 0 4px var(--wait-soft)}
-.tk.cur.s-fix .tk-m{box-shadow:0 0 0 4px var(--bad-soft)}
-.tk.gate .tk-m{width:16px;height:16px;margin-top:11px}
-.tk.gate .tk-m i{width:11px;height:11px;border-radius:2px;transform:rotate(45deg);border:2px solid var(--ink-3);background:var(--surface)}
-.tk.g-ok .tk-m i{border-color:var(--d-done);background:var(--d-done)}
-.tk.g-warn .tk-m i{border-color:var(--d-review);background:var(--d-review)}
-.tk.g-bad .tk-m i{border-color:var(--d-fix);background:var(--d-fix)}
-.tk.g-na .tk-m i{border-style:dashed;border-color:var(--field)}
+.tk-m{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:30px;height:30px;margin-top:9px;border-radius:50%;border:2px solid var(--field);background:var(--surface);color:var(--ink-3);font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums}
+.s-doing > .tk-m{border-color:var(--d-doing);background:var(--action-soft);color:var(--action)}
+.s-review > .tk-m{border-color:var(--d-review);background:var(--wait-soft);color:var(--wait)}
+.s-fix > .tk-m{border-color:var(--d-fix);background:var(--bad-soft);color:var(--bad)}
+.s-done > .tk-m{border-color:var(--d-done);background:var(--d-done);color:var(--on-action)}
+.tk.fold > .tk-m.up{border:0;background:var(--surface);color:var(--ink-3)}
+.tk.fold > .tk-m.up svg{transform:rotate(180deg)}
+.s-passed > .tk-m{border-color:var(--field);background:var(--surface);color:var(--ink-3)}
+.st-h{justify-content:flex-start;gap:10px}
+.st-h h2{margin-right:auto}
+@media (max-width:640px){.st-h .st-all{order:3;flex:1 1 100%;justify-content:center}}
+.h-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
 .tk-c{min-width:0}
-.tk-row,.tk-grow{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 116px minmax(0,1.3fr) 20px;gap:12px;align-items:center;width:100%;border:0;border-radius:8px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.tk-row{min-height:52px;padding:6px 10px 6px 6px}
-.tk-grow{min-height:38px;padding:4px 10px 4px 6px}
-.tk-row:hover,.tk-grow:hover{background:var(--subtle)}
-.tk-grow:disabled{cursor:default;background:transparent}
+.tk-line{display:flex;align-items:center;gap:4px;border-radius:10px}
+.tk-line:hover{background:var(--subtle)}
+.tk.cur > .tk-c > .tk-line{background:var(--action-soft)}
+.tk-row{flex:1 1 auto;min-width:0;min-height:48px;padding:5px 6px 5px 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) 112px minmax(0,1.15fr);gap:4px 12px;align-items:center;border:0;border-radius:10px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .tk-name{font-size:var(--fs-body);font-weight:700;color:var(--ink);min-width:0}
-.tk.s-done .tk-name{font-weight:600;color:var(--ink-2)}
+.s-done .tk-name,.s-passed .tk-name{font-weight:600;color:var(--ink-2)}
 .tk-meta{display:contents}
 .tk-who{font-size:var(--fs-md);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tk-date{font-size:var(--fs-md);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk.s-done .tk-who,.tk.s-done .tk-date{color:var(--ink-3)}
-.tk-st{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-width:0}
-.tk-st .late{font-size:var(--fs-sm);font-weight:700;color:var(--bad);white-space:nowrap}
-.tk-chev{display:flex;justify-content:flex-end;color:var(--ink-3)}
-.tk-chev svg{transform:rotate(-90deg)}
-.tk.open .tk-chev svg{transform:none}
-@media (hover:hover){.tk-chev{opacity:0}.tk-row:hover .tk-chev,.tk-row:focus-visible .tk-chev,.tk.open .tk-chev{opacity:1}}
-.g-lab{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);min-width:0}
-.g-code{font-weight:800;color:var(--ink);margin-right:3px}
-.g-st{grid-column:2 / 5;font-size:var(--fs-sm);color:var(--ink-3);min-width:0}
-.g-st.ok{color:var(--ok)}
-.g-st.warn{color:var(--wait);font-weight:600}
-.g-st.bad{color:var(--bad);font-weight:600}
-.gpanel{display:flex;flex-direction:column;gap:12px;margin:2px 0 12px;padding:14px 16px;border-radius:10px;background:var(--subtle);border:1px solid var(--rule)}
-.glink{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.glink .inp{flex:1 1 260px;max-width:440px}
+.tk-st{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}
+.tk-st .st{font-size:var(--fs-sm);white-space:normal}
+.tk-act{flex:none;width:126px;display:flex;justify-content:flex-end}
+.tk-chev{flex:none;display:grid;place-items:center;width:32px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);cursor:pointer}
+.tk-chev svg{transform:rotate(-90deg);transition:transform .15s}
+.tk.open > .tk-c > .tk-line .tk-chev svg{transform:none}
+/* nút Xong của từng bước: ô vuông trống (chưa tick) để không nhầm với bước đã xong; bước đang làm thì viền xanh lá */
+.tick-b{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--ink-3)}
+.tick-b svg{opacity:0;color:var(--on-action)}
+.btn.tick:hover .tick-b,.btn.tick:active .tick-b{background:var(--ok);color:var(--ok)}
+.btn.tick:hover .tick-b svg,.btn.tick:active .tick-b svg{opacity:1}
+.btn.tick.on .tick-b{color:var(--ok)}
+.btn.tick{background:var(--surface);box-shadow:inset 0 0 0 1px var(--field);color:var(--ink-2)}
+.btn.tick:hover{background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok)}
+.btn.tick.on{box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--ok)}
+.btn.tick.on:hover{background:var(--ok-soft)}
+/* nhiều bước đã xong ở đầu gom lại một dòng */
+.tk.fold .tk-row{display:flex;gap:10px}
+.tk.fold.open .fold-n{font-size:var(--fs-md)}
+.fold-n{flex:none;font-size:var(--fs-body);font-weight:600;color:var(--ink-2)}
+.fold-l{min-width:0;font-size:var(--fs-sm);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:780px){
   .tk{grid-template-columns:34px minmax(0,1fr);column-gap:4px}
   .tk::before,.tk::after{left:16px}
-  .tk-row{grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"name chev" "meta chev" "st chev";row-gap:3px;padding:8px 6px 8px 4px}
-  .tk-name{grid-area:name}
-  .tk-meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
-  .tk-who,.tk-date{font-size:var(--fs-sm)}
-  .tk-st{grid-area:st}
-  .tk-st:empty{display:none}
-  .tk-chev{grid-area:chev}
-  .tk-grow{display:flex;flex-wrap:wrap;gap:0 10px;padding:6px 6px 6px 4px}
+  .tk-line{gap:2px}
+  .tk-act{width:auto}
+  .tk-chev{width:26px}
 }
+@media (max-width:780px),(min-width:960px) and (max-width:1160px){
+  .tk-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:9px 4px 9px 6px}
+  .tk-meta{display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
+  .tk-who,.tk-date{font-size:var(--fs-sm)}
+  .tk-st:empty{display:none}
+}
+/* mốc khách duyệt: một hàng thẻ thay cho sáu dòng cổng G0 tới G5 */
+.gates{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--headh) + 20px)}
+.gates-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gates-l{display:inline-flex;align-items:center;gap:7px;margin-right:6px;font-size:var(--fs-md);font-weight:700}
+.gchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border:0;border-radius:999px;background:var(--tint);color:var(--ink-2);font:600 var(--fs-sm)/1 var(--f);cursor:pointer;white-space:nowrap}
+.gchip:hover{background:var(--tint-2);color:var(--ink)}
+.gchip i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.gchip.ok{background:var(--ok-soft);color:var(--ok)}
+.gchip.warn{background:var(--wait-soft);color:var(--wait)}
+.gchip.warn i{background:var(--d-review);box-shadow:none}
+.gchip.bad{background:var(--bad-soft);color:var(--bad)}
+.gchip.bad i{background:var(--d-fix);box-shadow:none}
+.gchip.on{box-shadow:0 0 0 2px var(--action)}
+.g-st{font-size:var(--fs-sm);color:var(--ink-2)}
+.g-st.ok{color:var(--ok)}
+.g-st.warn{color:var(--wait);font-weight:600}
+.g-st.bad{color:var(--bad);font-weight:600}
+.gpanel{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:10px;background:var(--subtle)}
+.gp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:var(--fs-md)}
+.glink{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.glink .inp{flex:1 1 260px;max-width:440px}
+/* bản thử: kiểu 2, thanh bước ngang */
+.path{list-style:none;margin:0;padding:4px 0 6px;display:flex;overflow-x:auto;scrollbar-width:none}
+.path::-webkit-scrollbar{display:none}
+.pa{position:relative;flex:1 0 74px;display:flex}
+.pa::before{content:"";position:absolute;top:23px;left:-50%;width:100%;height:2px;background:var(--rule)}
+.pa:first-child::before{display:none}
+.pa.pd::before{background:var(--d-done)}
+.pa-b{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 2px 9px;border:0;border-radius:10px;background:transparent;font:600 var(--fs-sm)/1.2 var(--f);color:var(--ink-2);cursor:pointer}
+.pa-b:hover{color:var(--ink)}
+.pa-b .tk-m{margin:0}
+.pa.on .pa-b{background:var(--action-soft);color:var(--action)}
+.pa.on .tk-m{box-shadow:0 0 0 3px var(--surface)}
+.pa-d{display:flex;flex-direction:column;gap:12px}
+.pa-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.pa-h h3{font-size:var(--fs-h2)}
+.pa-h .sp{flex:1}
+.pa-h .btn.tick{height:36px;padding:0 16px;font-size:var(--fs-body)}
+/* bản thử: kiểu 3, kanban */
+.kbs{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:10px;overflow-x:auto}
+.kbs-c{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border-radius:12px;background:var(--paper)}
+.kbs-h{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 4px;font-size:var(--fs-md);font-weight:700}
+.kbs-h span{color:var(--ink-3)}
+.kbs-i{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow-card)}
+.kbs-i.on{box-shadow:0 0 0 2px var(--action)}
+.kbs-t{border:0;padding:0;background:none;text-align:left;font:700 var(--fs-md)/1.35 var(--f);color:var(--ink);cursor:pointer}
+.kbs-t .no{margin-right:5px;color:var(--ink-3);font-weight:600}
+.kbs-e{padding:14px 6px;text-align:center;font-size:var(--fs-sm);color:var(--ink-3)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;border-radius:12px;background:var(--action-soft);font-size:var(--fs-md)}
 /* expanded step */
-.sbody{display:flex;flex-direction:column;gap:14px;margin:4px 0 16px;padding:16px 18px;border-radius:10px;background:var(--subtle);border:1px solid var(--rule)}
-.sb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.sb-head .meta{padding-top:5px}
+.sbody{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px;padding:14px 16px;border-radius:10px;background:var(--subtle)}
+.sb-foot{display:flex;justify-content:flex-end;margin:-4px -8px -6px 0}
 .sb-sec{display:flex;flex-direction:column;gap:10px}
 .sb-sec > h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
 /* nộp bản mới: dòng riêng trên cùng */
 .vsubmit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 /* lưới một cột (không dùng flex cột: Chrome tính hàng .slot cao gấp đôi, hở một khoảng trống) */
 .vsubmit.open{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;padding:12px 14px;border:1.5px dashed var(--field);border-radius:10px;background:var(--surface)}
-.vsubmit.open.first{border-style:solid;border-color:var(--action);background:var(--action-soft)}
 .vsubmit-h{display:flex;align-items:center;gap:8px;font-size:var(--fs-md)}
 .vsubmit-h svg{color:var(--action)}
 /* tải file từ máy lên Drive ngay trong ô nộp bản */
@@ -618,6 +683,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .flink:hover .flink-t b{text-decoration:underline;text-underline-offset:3px}
 .vc-play{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .vc-sec{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;align-items:start;padding-top:12px;border-top:1px solid var(--rule)}
+.vc-acts{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--rule)}
 .vc-lab{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);padding-top:6px}
 .vc-val{display:flex;flex-direction:column;gap:6px;min-width:0}
 .qc-p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px}
@@ -629,12 +695,13 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 .vold-t b{font-size:var(--fs-md)}
 .vold-i{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--subtle)}
 .vold-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-@media (max-width:780px){.sbody{padding:14px}.tk-c > .sbody{position:relative;z-index:2;margin-left:-38px}.vc-sec{grid-template-columns:minmax(0,1fr)}.vc-lab{padding-top:0}.vcard{padding:12px}.sb-head{flex-wrap:wrap}.sb-head .meta{flex:1 1 200px}}
+@media (max-width:780px){.sbody{padding:14px}.tk-c > .sbody{position:relative;z-index:2;margin-left:-38px}.vc-sec{grid-template-columns:minmax(0,1fr)}.vc-lab{padding-top:0}.vcard{padding:12px}}
 .blk{display:flex;flex-direction:column;gap:10px}
 .linkline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:36px}
 .linkline .ext{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-body);font-weight:600;overflow-wrap:anywhere}
 .slot{display:flex;gap:10px;flex-wrap:wrap}
-.slot .inp{flex:1 1 300px;width:auto}
+.slot .inp{flex:1 1 260px;width:auto}
+.slot .help-w{align-self:center}
 .vchip{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:36px;height:24px;padding:0 8px;border-radius:7px;background:var(--tint);color:var(--ink-2);font-size:var(--fs-sm);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
 .vchip.sm{min-width:30px;height:20px;padding:0 6px;border-radius:6px;font-size:var(--fs-xs)}
 .vchip.review{background:var(--wait-soft);color:var(--wait)}
@@ -1117,6 +1184,8 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 @media (max-width:899px){.toasts{bottom:calc(var(--bbar-h) + 26px + env(safe-area-inset-bottom,0px))}}
 .toast{background:var(--ink);color:var(--surface);padding:12px 16px;border-radius:10px;font-size:var(--fs-md);font-weight:600;box-shadow:var(--shadow);text-align:center}
 .toast.warn{background:var(--wait);color:var(--surface)}
+.toast-b{pointer-events:auto;margin:-6px -8px -6px 14px;padding:6px 10px;border:0;border-radius:7px;background:color-mix(in oklab,var(--surface) 18%,transparent);color:inherit;font:700 var(--fs-md)/1.2 var(--f);cursor:pointer}
+.toast-b:hover{background:color-mix(in oklab,var(--surface) 30%,transparent)}
 .toast.bad{background:var(--bad);color:var(--surface)}
 @media (max-width:640px){:root{--namew:118px;--dayw:32px}.cname.cn-av > .ava{display:none}h1{font-size:var(--fs-h1)}.cname{padding:8px 10px}.sub .cname{padding-left:16px}.sub.proj .cname{padding-left:10px}.pname{font-size:var(--fs-sm);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pn{font-size:var(--fs-body)}.mnav h1{min-width:0}.uform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uform .btn{grid-column:1 / -1}}
 /* iPhone tự phóng to trang khi chạm vào ô nhập chữ nhỏ hơn 16px: máy cảm ứng dùng 16px */
@@ -1894,7 +1963,9 @@ const subs = new Set();
 let queued = false;
 function emit(){ if(queued) return; queued = true; Promise.resolve().then(() => { queued = false; S.v++; subs.forEach(f => f()); }); }
 function useStore(){ const [, force] = useState(0); useEffect(() => { const f = () => force(x => x+1); subs.add(f); return () => subs.delete(f); }, []); return S; }
-function toast(msg, tone){ const id = rid('t'); S.toasts = S.toasts.concat([{id, msg, tone}]); emit(); setTimeout(() => { S.toasts = S.toasts.filter(t => t.id !== id); emit(); }, 3600); }
+/* act = ['Hoàn tác', hàm]: thông báo có nút, để lâu hơn cho kịp bấm */
+function toast(msg, tone, act){ const id = rid('t'); S.toasts = S.toasts.filter(t => !t.act).concat([{id, msg, tone, act}]); emit(); setTimeout(() => toastOff(id), act ? 8000 : 3600); }
+function toastOff(id){ S.toasts = S.toasts.filter(t => t.id !== id); emit(); }
 function openModal(m){ S.modal = m; emit(); }
 function closeModal(){ S.modal = null; emit(); }
 /* Ghi dữ liệu theo quyền của tài khoản đang đăng nhập (can 'edit', 'book'); xem PERM_* bên dưới */
@@ -2769,7 +2840,12 @@ function enrich(id, raw, t, cfg, reviewers){
   p.steps = STEPS.filter(d => sr[d.id] && sr[d.id].on).map(d => enrichStep(d, sr[d.id], t, reviewers));
   p.total = p.steps.length;
   p.doneN = p.steps.filter(s => s.state === 'done').length;
-  p.cur = p.steps.find(s => s.state !== 'done') || null;
+  /* Bước đã qua: quá hạn, chưa nộp gì, nhưng bước sau đã nộp hoặc đã xong. Việc đã đi tiếp nên không tính trễ,
+     không giữ chân dự án, chỉ nhắc đánh dấu xong. */
+  let moved = false;
+  for(let i = p.steps.length - 1; i >= 0; i--){ const s = p.steps[i]; s.passed = moved && s.late && !s.link; if(s.passed) s.late = false; if(s.link || s.finAt) moved = true; }
+  p.passed = p.steps.filter(s => s.passed);
+  p.cur = p.steps.find(s => s.state !== 'done' && !s.passed) || null;
   p.closed = p.status === 'done' || p.status === 'cancelled';
   /* dự án đã hoàn tất hoặc hủy: bước chưa duyệt không còn tính là trễ lịch */
   if(p.closed) p.steps.forEach(st => { st.late = false; });
@@ -2785,8 +2861,10 @@ function enrich(id, raw, t, cfg, reviewers){
   }).sort(cmpBooking);
   p.est = sum(p.bookings.filter(b => b.status !== 'cancelled').map(b => b.est));
   p.used = sum(p.bookings.map(b => b.used));
+  p.pay = raw.useCase === 'EXT' && (p.tier === 'A' || (+raw.value||0) >= cfg.payMin);
+  /* Mốc khách duyệt: job nội bộ không có khách nên bỏ qua hết; bước đã tắt thì mốc của bước đó cũng bỏ qua (trừ mốc có thu tiền). Mốc đã xác nhận thì luôn giữ. */
   const gr = raw.gates || {};
-  p.gates = (p.tier ? TIERS[p.tier].gates : []).map(gid => Object.assign({}, GATES[gid], gr[gid] || {}, {id: gid, na: gid === 'g0' && raw.useCase === 'INT'}));
+  p.gates = (p.tier ? TIERS[p.tier].gates : []).map(gid => { const d = GATES[gid], r = gr[gid] || {}, off = gid !== 'g0' && !(sr[d.after] && sr[d.after].on) && !(p.pay && d.pay); return Object.assign({}, d, r, {id: gid, na: !r.ok && !r.note && (raw.useCase === 'INT' || off)}); });
   const shr = raw.shares || {};
   p.shareList = Object.keys(shr).filter(k => shr[k] && shr[k].sid).map(k => Object.assign({tok: k}, shr[k])).sort((a, b) => (b.at || 0) - (a.at || 0));
   p.steps.forEach(st => {
@@ -2795,17 +2873,17 @@ function enrich(id, raw, t, cfg, reviewers){
   });
   p.revs = Object.keys(raw.revs||{}).filter(k => raw.revs[k]).map(k => Object.assign({rid:k}, raw.revs[k])).sort((a,b) => (a.at||0) - (b.at||0));
   p.revAllowed = (raw.revAllowed === 0 || raw.revAllowed) ? +raw.revAllowed : null;
-  p.pay = raw.useCase === 'EXT' && (p.tier === 'A' || (+raw.value||0) >= cfg.payMin);
+  /* chỉ thiếu HĐ + cọc (G0) là báo đỏ; khách chưa duyệt Treatment, Board… thì nhắc màu vàng */
   p.gates.forEach(g => {
-    g.violated = false; g.soft = false;
+    g.violated = false; g.soft = g.id !== 'g0';
     if(g.na || g.ok) return;
     const ai = STEP_ORDER.indexOf(g.after);
     const later = p.steps.filter(s => STEP_ORDER.indexOf(s.id) > ai);
     const started = later.filter(s => s.link || s.finAt);
-    if(started.length){ g.violated = true; g.vText = 'Bước '+started.map(s => s.def.no).join(', ')+' đã nộp hoặc đã xong khi gate chưa xác nhận'; g.vShort = 'Chưa xác nhận, bước '+started.map(s => s.def.no).join(', ')+' đã nộp'; return; }
+    if(started.length){ g.violated = true; g.vText = 'Bước '+started.map(s => s.def.no).join(', ')+' đã nộp hoặc đã xong khi gate chưa xác nhận'; g.vShort = 'Chưa xác nhận, đã làm tới bước '+started[started.length-1].def.no; return; }
     if(p.closed) return;
     const next = later.find(s => s.start);
-    if(next && next.start <= t){ g.violated = true; g.soft = g.id !== 'g0'; g.vText = g.id === 'g0' ? 'Đã tới lịch sản xuất nhưng chưa có HĐ + cọc' : 'Đã tới lịch bước '+next.def.no+' nhưng gate chưa xác nhận'; g.vShort = g.id === 'g0' ? 'Chưa có HĐ + cọc, đã tới lịch sản xuất' : 'Chưa xác nhận, đã tới lịch bước '+next.def.no; }
+    if(next && next.start <= t){ g.violated = true; g.vText = g.id === 'g0' ? 'Đã tới lịch sản xuất nhưng chưa có HĐ + cọc' : 'Đã tới lịch bước '+next.def.no+' nhưng gate chưa xác nhận'; g.vShort = g.id === 'g0' ? 'Chưa có HĐ + cọc, đã tới lịch sản xuất' : 'Chưa xác nhận, đã tới lịch bước '+next.def.no; }
   });
   return p;
 }
@@ -2950,38 +3028,33 @@ function burnPlan(D){
     return {a, idle: idle(a), jobs};
   });
 }
-/* khung "Cần xử lý" ở trang dự án: các cổng G1… chưa xác nhận gom thành một dòng (chi tiết từng cổng đã có trong Pipeline). G0 giữ dòng riêng. */
-function alertLines(p){
-  const gs = p.alerts.filter(a => a.gate && a.gate !== 'g0');
-  if(gs.length < 2) return p.alerts;
-  const same = gs.every(a => a.gt === gs[0].gt);
-  const line = {tone: gs.some(a => a.tone === 'bad') ? 'bad' : 'warn', pipe: true, text: 'Cổng '+gs.map(a => a.gl).join(', ')+(same ? ': '+gs[0].gt.toLowerCase() : ' cần xác nhận')};
-  const out = []; let put = false;
-  p.alerts.forEach(a => { if(a.gate && a.gate !== 'g0'){ if(!put){ out.push(line); put = true; } } else out.push(a); });
-  return out;
-}
+/* Cảnh báo của dự án. at: nơi trang dự án đã hiện sẵn điều đó ('steps' dòng bước, 'gates' mốc khách duyệt, 'credit' khung Credit)
+   nên trang dự án không nhắc lại; danh sách dự án vẫn dùng đủ. */
 function finishAlerts(p, codeCount){
   const al = [];
   if(p.code && codeCount[p.code] > 1) al.push({tone:'bad', text:'Trùng mã job với dự án khác'});
-  p.gates.forEach(g => { if(g.violated) al.push({tone: g.soft ? 'warn' : 'bad', text: g.id === 'g0' ? 'Chưa qua G0: '+g.vText.toLowerCase() : g.label.split(' ·')[0]+': '+g.vText.toLowerCase(), gate: g.id, gl: g.label.split(' ·')[0], gt: g.vText}); });
+  if(p.gates.some(g => g.id === 'g0' && g.violated)) al.push({tone:'bad', text:'Chưa có HĐ + cọc', gate:'g0'});
+  p.steps.forEach(st => { if(clientFix(st)) al.push({tone:'warn', at:'steps', text:'Khách yêu cầu sửa '+st.def.no+' '+st.def.name+' '+vTag(st.ver)}); });
+  const fixN = p.steps.filter(s => s.state === 'fix').length;
+  if(fixN) al.push({tone:'warn', at:'steps', text: fixN+' bước đang cần sửa'});
+  /* chỉ nêu bước đang kẹt; các bước sau trễ theo là do bước này */
+  const lateS = p.closed ? null : p.steps.find(s => s.late);
+  if(lateS) al.push({tone:'warn', at:'steps', text: lateS.def.no+' '+lateS.def.name+' trễ '+diffDays(lateS.end, today())+' ngày'});
   if(p.est > 0 && p.used > p.est) al.push({tone:'bad', text:'Đã vượt credit dự kiến '+fN(p.used - p.est)+' credit'});
-  if(!p.closed && p.tier && !p.bookings.length) al.push({tone:'warn', text:'Chưa book credit Higgsfield'});
+  if(!p.closed && p.tier && !p.bookings.length) al.push({tone:'warn', at:'credit', text:'Chưa book credit Higgsfield'});
   p.bookings.forEach(b => {
     if(b.status !== 'open') return;
     const k = b.chk.k;
-    if(k === 'VƯỢT CAP') al.push(b.idle ? {tone:'warn', text:'Account đã hết chỗ, gen tiếp thì đổi account'} : {tone:'bad', text:'Account không đủ credit, cần book tiếp ở account khác'});
+    if(k === 'VƯỢT CAP') al.push(b.idle ? {tone:'warn', at:'credit', text:'Account đã hết chỗ, gen tiếp thì đổi account'} : {tone:'bad', text:'Account không đủ credit, cần book tiếp ở account khác'});
     else if(k === 'NGOÀI POOL') al.push({tone:'bad', text:'Account đã loại khỏi pool, cần đổi account'});
-    else if(k === 'CHỜ DUYỆT') al.push({tone:'warn', text:'Booking credit chờ Hào duyệt'});
+    else if(k === 'CHỜ DUYỆT') al.push({tone:'warn', at:'credit', text:'Booking credit chờ Hào duyệt'});
     else if(k === 'ACC CHỈ CHO EXT') al.push({tone:'bad', text:'Account chỉ dành cho job khách'});
-    else if(k === 'QUA KỲ RESET') al.push({tone:'warn', text:'Account đã reset, phần chưa gen cần book tiếp'});
-    else if(k === 'CHƯA CHỌN ACC' || k === 'THIẾU ƯỚC LƯỢNG') al.push({tone:'warn', text:'Booking credit thiếu thông tin'});
+    else if(k === 'QUA KỲ RESET') al.push({tone:'warn', at:'credit', text:'Account đã reset, phần chưa gen cần book tiếp'});
+    else if(k === 'CHƯA CHỌN ACC' || k === 'THIẾU ƯỚC LƯỢNG') al.push({tone:'warn', at:'credit', text:'Booking credit thiếu thông tin'});
   });
   if(p.revAllowed !== null && p.revs.length > p.revAllowed) al.push({tone:'bad', text:'Vòng sửa '+p.revs.length+'/'+p.revAllowed+', vượt số vòng trong HĐ'});
-  const lateN = p.steps.filter(s => s.late).length;
-  if(lateN && !p.closed) al.push({tone:'warn', text: lateN+' bước trễ lịch'});
-  p.steps.forEach(st => { if(st.cdec && !st.cdec.ok && (+st.cdec.ver || 0) === st.ver && !(st.state === 'done' && stApprAt(st) > +st.cdec.at)) al.push({tone:'warn', text:'Khách yêu cầu sửa '+st.def.no+' '+st.def.name+' '+vTag(st.ver)}); });
-  const fixN = p.steps.filter(s => s.state === 'fix').length;
-  if(fixN) al.push({tone:'warn', text: fixN+' bước đang cần sửa'});
+  const gs = p.gates.filter(g => g.soft && g.violated);
+  if(gs.length) al.push({tone:'warn', at:'gates', text:'Khách chưa duyệt '+gs.map(g => gateParts(g)[1]).join(', ')});
   const seen = {}; p.alerts = al.filter(a => seen[a.text] ? false : (seen[a.text] = true));
 }
 function buildActivity(projects){
@@ -3049,9 +3122,12 @@ function stepStatus(st, D){
   if(st.state === 'done') return {cls:'done', text: st.finAt && !st.approvedBy.length ? 'Đã xong' : 'Đã duyệt'};
   if(st.state === 'fix') return {cls:'fix', text:'Cần sửa'};
   if(st.state === 'review') return {cls:'review', text:'Chờ '+st.waitBy.map(r => nameOf(D, r)).join(' hoặc ')+' duyệt'};
+  if(st.passed) return {cls:'todo', text:'Chưa đánh dấu xong'};
   if(st.state === 'doing') return {cls:'doing', text:'Đang làm'};
   return {cls:'todo', text:'Chưa tới'};
 }
+/* khách yêu cầu sửa bản hiện tại và chưa được duyệt lại sau đó */
+function clientFix(st){ return !!(st.cdec && !st.cdec.ok && (+st.cdec.ver || 0) === st.ver && !(st.state === 'done' && stApprAt(st) > +st.cdec.at)); }
 function dlInfo(p){
   if(p.status === 'done') return {t:'Hoàn thành', c:'good-t'};
   if(p.status === 'cancelled') return {t:'Đã hủy', c:'faint'};
@@ -3077,6 +3153,14 @@ function pIds(p){ const ids = [], add = w => { if(w && ids.indexOf(w) < 0) ids.p
 function inProj(p, id){ return !!id && pIds(p).indexOf(id) >= 0; }
 function canFinish(p){ const me = meId(); return !!me && canW() && (me === 'hao' || leadsOf(p).indexOf(me) >= 0); }
 function leadNames(D, p){ const ids = leadsOf(p); return ids.length ? ids.map(w => nameOf(D, w)).join(' hoặc ') : 'người chủ trì'; }
+/* Đánh dấu bước xong không cần nộp link: người làm bước, chủ trì, người duyệt bước, Hào */
+function canMarkStep(p, st){ const me = meId(); return !!me && canW() && !p.closed && (me === 'hao' || st.who.indexOf(me) >= 0 || leadsOf(p).indexOf(me) >= 0 || st.qcBy.indexOf(me) >= 0); }
+function markSteps(p, list, on){ const at = Date.now(), by = meId(), steps = {}; list.forEach(s => { steps[s.id] = {fin: on ? {at, by} : null}; }); return W.project(p.id, {steps}); }
+let DONE_T = 0;
+function doneSteps(p, list){
+  if(Date.now() - DONE_T < 600) return; DONE_T = Date.now(); /* bấm đúp không tính sang bước kế */
+  markSteps(p, list, true); toast(list.length > 1 ? 'Đã đánh dấu xong '+list.length+' bước' : 'Đã xong '+list[0].def.no+' '+list[0].def.name, '', ['Hoàn tác', () => { DONE_T = 0; markSteps(p, list, false); }]);
+}
 function finishPatch(p, me){
   const at = Date.now(), by = me || null, o = {status: 'done', doneAt: at, doneBy: by}, bk = {};
   p.bookings.forEach(b => { if(b.status === 'open') bk[b.bid] = {status: 'done', doneAt: at, doneBy: by}; });
@@ -3174,11 +3258,6 @@ function placeSegs(segs, nd){
     }
   });
   return Math.max(1, lanes.length);
-}
-function buildSequence(p){
-  const seq = []; const sm = {}; p.steps.forEach(s => { sm[s.id] = s; });
-  STEPS.forEach(d => { if(sm[d.id]) seq.push({type:'step', st: sm[d.id]}); p.gates.filter(g => g.after === d.id).forEach(g => seq.push({type:'gate', g})); });
-  return seq;
 }
 function copyText(text){
   const done = ok => toast(ok ? 'Đã copy: '+(text.length > 60 ? text.slice(0,58)+'…' : text) : 'Không copy tự động được. Bôi đen rồi copy thủ công.', ok ? '' : 'warn');
@@ -3385,7 +3464,7 @@ function Modal({title, onClose, wide, flush, children}){
     </div></div>`;
 }
 function Toasts(){
-  return html`<div class="toasts" role="status" aria-live="polite">${S.toasts.map(t => html`<div key=${t.id} class=${'toast '+(t.tone || '')}>${t.msg}</div>`)}</div>`;
+  return html`<div class="toasts" role="status" aria-live="polite">${S.toasts.map(t => html`<div key=${t.id} class=${'toast '+(t.tone || '')}>${t.msg}${t.act ? html`<button type="button" class="toast-b" onClick=${() => { toastOff(t.id); t.act[1](); }}>${t.act[0]}</button>` : null}</div>`)}</div>`;
 }
 
 /* ---------- date range picker ---------- */
@@ -3796,13 +3875,15 @@ function buildProjRows(D, days, mStart, mEnd, dw){
   });
   return rows;
 }
+/* màu thanh trên Lịch: bước đã qua (bước sau đã nộp) mà chưa đánh dấu xong thì nhạt màu, không tô như đang làm */
+const barCls = st => st.passed ? 'passed' : st.state;
 function Seg({it, D}){
   const p = it.p, st = it.st;
   let title, cls;
   if(st){
     const who = st.who.map(w => nameOf(D, w)).join(', ');
     title = p.name+'\n'+st.def.no+' '+st.def.name+': '+stepStatus(st, D).text+(st.late ? ' (trễ lịch)' : '')+'\n'+fD(st.start)+' – '+fD(st.end)+(who ? '\nNgười làm: '+who : '');
-    cls = 'sb '+st.state+(st.late ? ' late' : '');
+    cls = 'sb '+barCls(st)+(st.late ? ' late' : '');
   } else {
     title = p.name+'\nChưa lập pipeline, '+fD(p.start)+' – '+fD(p.deadline)+(p.late ? ', quá hạn' : '');
     cls = 'sb nopipe'+(p.late ? ' late' : '');
@@ -3812,7 +3893,7 @@ function Seg({it, D}){
 function ClusterSeg({sg, D}){
   const span = sg.b - sg.a + 1, out = sg.side ? sg.ext : 0, tot = span + out;
   const c0 = sg.side === 'l' ? sg.a - out : sg.a, c1 = sg.side === 'r' ? sg.b + out : sg.b;
-  const cells = []; for(let d = sg.a; d <= sg.b; d++){ let best = null; sg.parts.forEach(x => { if(d >= x.a && d <= x.b && (!best || URG[x.st.state] > URG[best.st.state])) best = x; }); cells.push(best ? best.st.state : 'todo'); }
+  const cells = []; for(let d = sg.a; d <= sg.b; d++){ let best = null; sg.parts.forEach(x => { if(d >= x.a && d <= x.b && (!best || URG[x.st.state] > URG[best.st.state])) best = x; }); cells.push(best ? barCls(best.st) : 'todo'); }
   const late = sg.parts.some(x => x.st.late), done = sg.parts.every(x => x.st.state === 'done');
   const title = sg.p.name+'\n'+sg.parts.map(x => x.st.def.no+' '+x.st.def.name+': '+stepStatus(x.st, D).text+(x.st.late ? ' (trễ lịch)' : '')+', '+fD(x.st.start)+(x.st.end && x.st.end !== x.st.start ? ' – '+fD(x.st.end) : '')+(x.st.who.length ? ', '+x.st.who.map(w => nameOf(D, w)).join(', ') : '')).join('\n');
   const target = (sg.parts.find(x => x.st.state !== 'done') || sg.parts[0]).st.id;
@@ -3932,7 +4013,7 @@ function CalendarView({D, me}){
 /* ---------- projects list ---------- */
 /* Dải tiến độ: mỗi bước một đoạn theo trạng thái, bước đang làm cao hơn */
 function PipeStrip({p, D}){
-  return html`<div class="pstrip" role="img" aria-label=${'Xong '+p.doneN+'/'+p.total+' bước'}>${p.steps.map(s => html`<i key=${s.id} class=${'ps-'+s.state+(!p.closed && p.cur && p.cur.id === s.id ? ' cur' : '')} title=${s.def.no+' '+s.def.name+': '+stepStatus(s, D).text}></i>`)}</div>`;
+  return html`<div class="pstrip" role="img" aria-label=${'Xong '+p.doneN+'/'+p.total+' bước'}>${p.steps.map(s => html`<i key=${s.id} class=${'ps-'+(s.passed ? 'passed' : s.state)+(!p.closed && p.cur && p.cur.id === s.id ? ' cur' : '')} title=${s.def.no+' '+s.def.name+': '+stepStatus(s, D).text}></i>`)}</div>`;
 }
 function ProjectRow({p, D}){
   const go = e => { if(e.target.closest('a,button')) return; location.hash = 'job-'+p.id; };
@@ -3975,13 +4056,13 @@ function FinishAsk({p, D, onClose}){
   const go = () => { W.project(p.id, finishPatch(p, meId())); if(onClose) onClose(); toast('Đã hoàn tất '+p.name+(back ? ', trả lại '+fN(back)+' credit giữ chỗ' : '')); };
   return html`<div class="fin-ask" role="group" aria-label=${'Hoàn tất '+p.name}>
     <ul class="fin-notes">
-      ${left.length ? html`<li class="warn">Còn ${left.length} bước chưa duyệt: ${left.map(s => s.def.no+' '+s.def.name).join(', ')}.</li>` : null}
+      ${left.length ? html`<li class="warn">Còn ${left.length} bước chưa xong: ${left.map(s => s.def.no+' '+s.def.short).join(', ')}.</li>` : null}
       ${lanes.map(l => html`<li key=${l.code} class=${l.used ? '' : 'warn'}>${l.used
         ? html`${l.code}: tổng credit cuối <b class="num">${fN(l.used)}</b> / ${fN(l.booked)} đã book${l.booked > l.used ? ', trả lại '+fN(l.booked - l.used)+' cho account' : l.used > l.booked ? ', vượt '+fN(l.used - l.booked)+' so với phần book' : ''}.`
         : html`${l.code}: chưa ghi credit nào trên ${fN(l.booked)} đã book. Đã gen thì cập nhật tổng ở khung Credit trước khi hoàn tất.`}</li>`)}
       <li>Dự án chuyển sang tab Hoàn tất, mở lại được khi cần.</li>
     </ul>
-    <div class="acts"><button type="button" class="btn sm ok" onClick=${go}><${Ic} n="check" s=${16}/>Hoàn tất</button><button type="button" class="btn sm" onClick=${onClose}>Thôi</button></div>
+    <div class="acts"><button type="button" class="btn ok" onClick=${go}><${Ic} n="check"/>Hoàn tất dự án</button><button type="button" class="btn" onClick=${onClose}>Để sau</button></div>
   </div>`;
 }
 /* Khay "Chờ hoàn tất": dự án đã duyệt hết bước nhưng chưa đóng, bấm Hoàn tất ngay tại đây */
@@ -4052,35 +4133,30 @@ function gateState(p, g){
   if(g.violated) return {cls: g.soft ? 'warn' : 'bad', text: g.vShort || g.vText};
   return {cls: '', text: g.id === 'g0' ? 'Chờ ký HĐ, nhận cọc' : g.id === 'g5' ? 'Chờ biên bản nghiệm thu' : 'Chờ khách duyệt'};
 }
-function GateRow({p, g, me, cls, next}){
-  const [open, setOpen] = useState(false);
-  const w = canW();
-  const [code, name] = gateParts(g);
-  const gs = gateState(p, g);
-  const pct = g.pay ? g.pay.split(' ')[0] : '';
+/* Mốc khách duyệt: mỗi mốc một thẻ, bấm để đánh dấu hoặc dán link xác nhận. Job nội bộ không có. */
+function GateChips({p, me, open, setOpen}){
+  const w = canW(), gs = p.gates.filter(g => !g.na);
+  if(!gs.length) return null;
+  const g = gs.find(x => x.id === open) || null;
   const set = o => W.project(p.id, {gates: {[g.id]: o}});
-  const isUrl = !!(g.note && /^https?:\/\//i.test(g.note));
-  const mark = g.na ? 'na' : g.ok ? 'ok' : g.violated ? (g.soft ? 'warn' : 'bad') : '';
-  return html`<li class=${'tk gate'+(mark ? ' g-'+mark : '')+(open ? ' open' : '')+(cls || '')}>
-    <span class="tk-m" aria-hidden="true"><i></i></span>
-    <div class="tk-c">
-      <button type="button" class="tk-grow" disabled=${g.na} aria-expanded=${g.na ? undefined : open} onClick=${() => setOpen(!open)}>
-        <span class="g-lab"><b class="g-code">${code}</b> ${name}${p.pay && g.pay ? ', thu '+pct : ''}</span>
-        ${gs.cls || g.na || next ? html`<span class=${'g-st '+gs.cls}>${gs.text}</span>` : html`<span class="sr">${gs.text}</span>`}
-      </button>
-      ${open ? html`<div class="gpanel">
-        <div class="checks">
-          <label class="check"><input type="checkbox" checked=${!!g.ok} disabled=${!w} onChange=${e => set({ok: e.target.checked, at: Date.now(), by: me || null})}/>${g.need}</label>
-          ${p.pay && g.pay ? html`<label class="check"><input type="checkbox" checked=${!!g.paid} disabled=${!w} onChange=${e => set({paid: e.target.checked, paidAt: Date.now()})}/>Đã thu ${g.pay}</label>` : null}
-        </div>
-        <div class="glink">
-          ${w ? html`<${InlineText} value=${g.note || ''} placeholder="Link xác nhận: email hoặc biên bản (không bắt buộc)" label="Link xác nhận" onSave=${v => set({note: v})}/>` : (g.note && !isUrl ? html`<span class="meta">${g.note}</span>` : (!g.note ? html`<span class="meta">Chưa có link xác nhận.</span>` : null))}
-          ${isUrl ? html`<a class="btn xs" href=${g.note} target="_blank" rel="noopener"><${Ic} n="ext" s=${14}/>Mở link</a>` : null}
-        </div>
-        ${g.ok && g.at ? html`<span class="meta">${S.staff[g.by] ? S.staff[g.by].name : 'Ai đó'} xác nhận lúc ${fT(g.at)}</span>` : null}
-      </div>` : null}
-    </div>
-  </li>`;
+  const isUrl = !!(g && g.note && /^https?:\/\//i.test(g.note));
+  const tone = x => x.ok ? (gateState(p, x).cls === 'warn' ? 'warn' : 'ok') : x.violated && !p.closed ? (x.soft ? 'warn' : 'bad') : '';
+  return html`<section class="gates" id="khach-duyet" aria-label="Khách duyệt">
+    <div class="gates-r"><span class="gates-l">Khách duyệt<${Help} label="Khách duyệt" text="Các mốc cần khách xác nhận trước khi làm tiếp. Bấm vào một mốc để đánh dấu đã duyệt hoặc dán link email, biên bản."/></span>
+      ${gs.map(x => { const t = tone(x), gs1 = gateState(p, x); return html`<button key=${x.id} type="button" class=${'gchip'+(t ? ' '+t : '')+(g && g.id === x.id ? ' on' : '')} aria-expanded=${!!g && g.id === x.id} title=${gs1.text} onClick=${() => setOpen(g && g.id === x.id ? '' : x.id)}>${x.ok ? html`<${Ic} n="check" s=${14}/>` : html`<i aria-hidden="true"></i>`}${gateParts(x)[1]}<span class="sr">, ${gs1.text.toLowerCase()}</span></button>`; })}</div>
+    ${g ? html`<div class="gpanel">
+      <div class="gp-h"><b>${gateParts(g).join(' ')}</b><span class=${'g-st '+gateState(p, g).cls}>${gateState(p, g).text}</span></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" checked=${!!g.ok} disabled=${!w} onChange=${e => set({ok: e.target.checked, at: Date.now(), by: me || null})}/>${g.need}</label>
+        ${p.pay && g.pay ? html`<label class="check"><input type="checkbox" checked=${!!g.paid} disabled=${!w} onChange=${e => set({paid: e.target.checked, paidAt: Date.now()})}/>Đã thu ${g.pay}</label>` : null}
+      </div>
+      <div class="glink">
+        ${w ? html`<${InlineText} key=${g.id} value=${g.note || ''} placeholder="Link xác nhận: email hoặc biên bản (không bắt buộc)" label="Link xác nhận" onSave=${v => set({note: v})}/>` : (g.note && !isUrl ? html`<span class="meta">${g.note}</span>` : (!g.note ? html`<span class="meta">Chưa có link xác nhận.</span>` : null))}
+        ${isUrl ? html`<a class="btn xs" href=${g.note} target="_blank" rel="noopener"><${Ic} n="ext" s=${14}/>Mở link</a>` : null}
+      </div>
+      ${g.ok && g.at ? html`<span class="meta">${S.staff[g.by] ? S.staff[g.by].name : 'Ai đó'} xác nhận lúc ${fT(g.at)}</span>` : null}
+    </div>` : null}
+  </section>`;
 }
 function StepEditor({p, st, D}){
   const patch = o => W.project(p.id, {steps: {[st.id]: o}});
@@ -4125,9 +4201,10 @@ function FileLink({url, name, big}){
     <span class="flink-t"><b>${nm || (ref ? (ref.kind === 'folder' ? 'Folder Google Drive' : 'File Google Drive') : shortUrl(url))}</b>${big ? html`<small>${sub}</small>` : null}</span>
   </a>`;
 }
-function LinkInput({value, onInput, onEnter, label, placeholder}){
+/* still: không tự nhảy con trỏ vào ô (mở bước chỉ để xem thì bàn phím điện thoại không bật lên) */
+function LinkInput({value, onInput, onEnter, label, placeholder, still}){
   const ref = useRef(null);
-  useEffect(() => { if(ref.current) ref.current.focus(); }, []);
+  useEffect(() => { if(ref.current && !still) ref.current.focus(); }, []);
   return html`<input ref=${ref} class="inp sm" type="url" placeholder=${placeholder} value=${value} aria-label=${label} onInput=${e => onInput(e.target.value)} onKeyDown=${e => { if(e.key === 'Enter') onEnter(); if(e.key === 'Escape') onEnter('cancel'); }}/>`;
 }
 /* ---------- brief dạng bảng (bước 01) ---------- */
@@ -4388,64 +4465,64 @@ function StepBody({p, st, D, me}){
   const decCur = st.cdec && (+st.cdec.ver || 0) === st.ver ? st.cdec : null;
   const liveShares = st.shares.filter(x => x.on !== false && !(x.exp && x.exp < Date.now()) && (+x.ver || 0) === st.ver);
 
-  /* Xong không cần nộp: người làm bước, chủ trì, người duyệt, Hào. Bước Brief (NOSUB_STEPS) không có ô nộp. */
-  const canMark = w && !!me && (me === 'hao' || st.who.indexOf(me) >= 0 || leadsOf(p).indexOf(me) >= 0 || st.qcBy.indexOf(me) >= 0);
+  /* Nút Xong nằm ngay trên dòng của bước (StepAct); ở đây chỉ có Mở lại. Bước Brief (NOSUB_STEPS) không có ô nộp. */
+  const canMark = canMarkStep(p, st);
   const noSub = !!NOSUB_STEPS[st.id] && !st.link;
-  const markDone = () => { patch({fin: {at: Date.now(), by: me}}); toast('Đã đánh dấu xong '+st.def.no+' '+st.def.name); };
   const reopen = () => { patch({fin: null}); toast('Đã mở lại '+st.def.no+' '+st.def.name); };
-  const markRow = !st.link && canMark ? html`<div class="up-or"><span class="meta">hoặc</span><span class="up-or-b"><button type="button" class="btn sm" onClick=${markDone}><${Ic} n="check" s=${16}/>Xong, không cần nộp</button><${Help} label="Xong, không cần nộp" text="Bước không có file để nộp thì bấm để đánh dấu xong. Mở lại được nếu cần làm tiếp."/></span></div>` : null;
-  const upRow = canUp ? html`<div class="up-or"><span class="meta">hoặc</span><button type="button" class="btn sm" disabled=${busy} onClick=${() => { if(fileRef.current) fileRef.current.click(); }}><${Ic} n="upload" s=${16}/>Tải file lên Drive</button><${Help} label="Tải file lên Drive" text=${'Chọn file trên máy, bảng đưa thẳng vào folder '+st.def.folder+'/'+subNext+' của job trên Drive rồi nộp luôn thành '+nextV+'. Không cần mở Drive. Chọn nhiều file thì nộp cả folder '+subNext+'. Tên file được bỏ dấu, khoảng trắng đổi thành gạch ngang.'}/><input ref=${fileRef} type="file" multiple hidden onChange=${pick}/></div>` : null;
+  const upHelp = 'Tải file: chọn file trên máy, bảng đưa thẳng vào folder '+st.def.folder+'/'+subNext+' của job trên Drive rồi nộp luôn thành '+nextV+'. Chọn nhiều file thì nộp cả folder '+subNext+'. Tên file được bỏ dấu, khoảng trắng đổi thành gạch ngang.';
+  const upBtn = canUp ? html`<button type="button" class="btn sm" disabled=${busy} onClick=${() => { if(fileRef.current) fileRef.current.click(); }}><${Ic} n="upload" s=${16}/>Tải file lên</button><input ref=${fileRef} type="file" multiple hidden onChange=${pick}/>` : null;
   const submitBar = st.finAt ? html`<div class="sdone on"><${Ic} n="check" s=${16}/><b>Đã xong</b><span class="meta">${(st.finBy ? nameOf(D, st.finBy)+', ' : '')+fT(st.finAt)}</span><span class="sp"></span>${canMark ? html`<button type="button" class="btn xs bare" onClick=${reopen}>Mở lại bước</button>` : null}</div>`
     : up ? html`<${UpPanel} pid=${p.id} sid=${st.id}/>`
-    : noSub ? (canMark ? html`<div class="sdone"><button type="button" class="btn sm ok" onClick=${markDone}><${Ic} n="check" s=${16}/>Đánh dấu ${st.def.short} xong</button><${Help} label=${'Đánh dấu '+st.def.short+' xong'} text="Brief đủ thông tin thì bấm để chuyển sang bước sau. Không cần nộp link."/></div>` : null)
+    : noSub ? null
     : !w ? (st.link ? null : html`<p class="meta">Chưa nộp kết quả.</p>`)
-    : !st.link || submitOpen
-      ? html`<div class=${'vsubmit open'+(st.link ? '' : ' first')}>
-          <div class="vsubmit-h"><${Ic} n="upload" s=${16}/><b>${st.link ? 'Nộp '+nextV+' (bản sửa mới)' : 'Nộp kết quả '+nextV}</b></div>
-          <div class="slot"><${LinkInput} value=${link} onInput=${setLink} onEnter=${x => { if(x === 'cancel'){ if(st.link){ setSubmitOpen(false); setLink(''); } } else submit(); }} label=${'Link kết quả '+nextV} placeholder="Dán link file hoặc folder Google Drive, Frame.io, Higgsfield"/>
+    : !st.link
+      ? html`<div class="slot"><${LinkInput} still value=${link} onInput=${setLink} onEnter=${x => { if(x !== 'cancel') submit(); }} label=${'Link kết quả '+nextV} placeholder="Dán link kết quả: Google Drive, Frame.io, Higgsfield"/>
+          <button type="button" class="btn primary sm" disabled=${!link.trim() || busy} onClick=${submit}><${Ic} n="send" s=${16}/>${busy ? 'Đang nộp…' : 'Nộp '+nextV}</button>
+          ${upBtn}<${Help} label=${'nộp '+nextV} text=${'Cần có: '+st.def.out+'. Lưu trong folder '+st.def.folder+'. Không có gì để nộp thì bấm Xong ở dòng của bước.'+(canUp ? ' '+upHelp : '')}/></div>`
+    : submitOpen
+      ? html`<div class="vsubmit open">
+          <div class="vsubmit-h"><${Ic} n="upload" s=${16}/><b>Nộp ${nextV} (bản sửa mới)</b><${Help} label=${'nộp '+nextV} text=${curV+' chuyển xuống "Các bản trước". Người duyệt duyệt lại từ đầu với '+nextV+'.'+(canUp ? ' '+upHelp : '')}/></div>
+          <div class="slot"><${LinkInput} value=${link} onInput=${setLink} onEnter=${x => { if(x === 'cancel'){ setSubmitOpen(false); setLink(''); } else submit(); }} label=${'Link kết quả '+nextV} placeholder="Dán link kết quả: Google Drive, Frame.io, Higgsfield"/>
             <button type="button" class="btn primary sm" disabled=${!link.trim() || busy} onClick=${submit}><${Ic} n="send" s=${16}/>${busy ? 'Đang nộp…' : 'Nộp '+nextV}</button>
-            ${st.link ? html`<button type="button" class="btn sm" onClick=${() => { setSubmitOpen(false); setLink(''); }}>Hủy</button>` : null}</div>
-          ${upRow}
-          ${markRow}
-          ${st.link ? html`<span class="hint">${curV} chuyển xuống "Các bản trước". Người duyệt duyệt lại từ đầu với ${nextV}.</span>` : null}
+            ${upBtn}
+            <button type="button" class="btn sm bare" onClick=${() => { setSubmitOpen(false); setLink(''); }}>Hủy</button></div>
         </div>`
-      : html`<div class="vsubmit"><button type="button" class="btn sm" onClick=${() => setSubmitOpen(true)}><${Ic} n="upload" s=${16}/>Nộp ${nextV}</button><span class="meta">Có bản sửa thì nộp ở đây.</span></div>`;
+      : null;
+  const canNext = w && !!st.link && !st.finAt && !up && !submitOpen;
 
   const card = st.link ? html`<section class=${'vcard s-'+st.state} aria-label=${'Bản đang duyệt '+curV}>
-      <div class="vc-h"><${VChip} v=${st.ver} tone=${st.state}/><span class=${'st sm '+ss.cls}>${ss.text}</span><span class="sp"></span><span class="meta">${nameOf(D, st.subBy)} nộp ${rel(st.subAt)}${st.hist['v'+st.ver] && st.hist['v'+st.ver].edAt ? ', đã sửa link '+rel(st.hist['v'+st.ver].edAt) : ''}</span></div>
+      <div class="vc-h"><${VChip} v=${st.ver} tone=${st.state}/><span class=${'st sm '+ss.cls}>${st.state === 'fix' && st.fix ? nameOf(D, st.fix.by)+' yêu cầu sửa' : ss.text}</span><span class="sp"></span><span class="meta">${nameOf(D, st.subBy)} nộp ${rel(st.subAt)}${st.hist['v'+st.ver] && st.hist['v'+st.ver].edAt ? ', đã sửa link '+rel(st.hist['v'+st.ver].edAt) : ''}</span></div>
       ${editLink !== null
         ? html`<div class="vc-edit"><div class="slot"><${LinkInput} value=${editLink} onInput=${setEditLink} onEnter=${x => x === 'cancel' ? setEditLink(null) : saveLink()} label=${'Sửa link của '+curV} placeholder="Dán link đúng"/><button type="button" class="btn primary sm" disabled=${!editLink.trim() || busy} onClick=${saveLink}>${busy ? 'Đang lưu…' : 'Lưu link'}</button><button type="button" class="btn sm" onClick=${() => setEditLink(null)}>Hủy</button></div><span class="hint">Chỉ thay link của ${curV}, không tạo bản mới.</span></div>`
         : html`<div class="vc-file"><${FileLink} url=${st.link} name=${st.lname} big=${true}/>${canEditLink ? html`<button type="button" class="btn xs" disabled=${approvedAny} title=${approvedAny ? 'Đã có người duyệt '+curV+'. Cần đổi file thì nộp '+nextV+'.' : 'Dán nhầm link thì sửa ở đây'} onClick=${() => setEditLink(st.link)}><${Ic} n="edit" s=${14}/>Sửa link</button>` : null}</div>`}
       ${vurl || (w && VIDEO_STEPS[st.id]) ? html`<div class="vc-play">
-          ${vurl ? html`<button type="button" class="btn sm" onClick=${() => openModal({type:'review', pid: p.id, sid: st.id})}><${Ic} n="play" s=${16}/>Duyệt trên player</button><span class="meta">${vnCur.length ? vnCur.length+' ghi chú trên '+curV+(vnOpen ? ', '+vnOpen+' chưa xử lý' : ', đã xử lý hết') : 'Tua từng khung hình, vẽ và ghi chú lên video.'}</span>` : null}
+          ${vurl ? html`<button type="button" class="btn sm" onClick=${() => openModal({type:'review', pid: p.id, sid: st.id})}><${Ic} n="play" s=${16}/>Duyệt trên player</button><span class="meta">${vnCur.length ? vnCur.length+' ghi chú trên '+curV+(vnOpen ? ', '+vnOpen+' chưa xử lý' : ', đã xử lý hết') : ''}</span>` : null}
           ${w && (!vurl || !canReview(st.link)) ? html`<${VideoLinkAdd} p=${p} st=${st} has=${!!vurl}/>` : null}
         </div>` : null}
-      <div class="vc-sec"><span class="vc-lab">Duyệt nội bộ</span><div class="vc-val">
-        ${!st.qcBy.length ? html`<span class="meta">Bước này không cần duyệt.</span>`
-          : st.state === 'done' ? st.approvedBy.map(r => { const q = (st.qc || {})[r]; return html`<div key=${r} class="qc-p"><span class="st sm done">${nameOf(D, r)} đã duyệt</span>${q && q.at ? html`<span class="meta">${fT(q.at)}</span>` : null}${r === me && w ? html`<button type="button" class="btn xs" onClick=${() => approve(false)}>Bỏ duyệt</button>` : null}</div>`; })
-          : html`<div class="qc-p"><span class=${'st sm '+(st.fixOn ? 'fix' : 'review')}>${st.fixOn && st.fix ? nameOf(D, st.fix.by)+' yêu cầu sửa' : 'Chờ '+st.qcBy.map(r => nameOf(D, r)).join(' hoặc ')+' duyệt'}</span>${me && w && st.qcBy.indexOf(me) >= 0 ? html`<button type="button" class="btn ok sm" onClick=${() => approve(true)}><${Ic} n="check" s=${16}/>Duyệt ${curV}</button>` : null}</div>
-            ${st.qcBy.length > 1 ? html`<span class="hint">Một trong ${st.qcBy.length === 2 ? 'hai' : st.qcBy.length} người duyệt là xong.</span>` : null}`}
-        ${!me && st.qcBy.length ? html`<span class="hint">Đăng nhập để duyệt.</span>` : null}
-      </div></div>
+      ${st.state === 'done' && st.approvedBy.length ? html`<div class="vc-sec"><span class="vc-lab">Duyệt nội bộ</span><div class="vc-val">
+        ${st.approvedBy.map(r => { const q = (st.qc || {})[r]; return html`<div key=${r} class="qc-p"><span class="st sm done">${nameOf(D, r)} đã duyệt</span>${q && q.at ? html`<span class="meta">${fT(q.at)}</span>` : null}${r === me && w ? html`<button type="button" class="btn xs" onClick=${() => approve(false)}>Bỏ duyệt</button>` : null}</div>`; })}
+      </div></div>` : null}
       ${decCur || st.shares.length ? html`<div class="vc-sec"><span class="vc-lab">Khách</span><div class="vc-val">
         ${decCur ? html`<div class="qc-p"><span class=${'st sm '+(decCur.ok ? 'done' : 'fix')}>${decCur.name} ${decCur.ok ? 'đồng ý' : 'yêu cầu sửa'}</span><span class="meta">${fT(decCur.at)}</span></div>${decCur.text ? html`<p class="vc-quote">${decCur.text}</p>` : null}`
           : html`<span class="meta">${liveShares.length ? 'Đã gửi link '+curV+', chưa có phản hồi.' : st.cdec ? 'Chưa gửi '+curV+' cho khách. Bản trước: '+st.cdec.name+' '+(st.cdec.ok ? 'đồng ý' : 'yêu cầu sửa')+' '+vTag(st.cdec.ver)+'.' : 'Chưa gửi '+curV+' cho khách.'}</span>`}
       </div></div>` : null}
+      ${canNext || (st.state !== 'done' && myReview && w) ? html`<div class="vc-acts">
+        ${st.state !== 'done' && myReview && w ? html`<button type="button" class="btn ok sm" onClick=${() => approve(true)}><${Ic} n="check" s=${16}/>Duyệt ${curV}</button>` : null}
+        ${canNext ? html`<button type="button" class="btn sm" title="Có bản sửa thì nộp ở đây" onClick=${() => setSubmitOpen(true)}><${Ic} n="upload" s=${16}/>Nộp ${nextV}</button>` : null}
+      </div>` : null}
     </section>` : null;
 
   const prev = st.prev;
   return html`<div class="sbody">
-    <div class="sb-head"><p class="meta">${st.def.out}${st.def.folder ? html`<span class="sb-folder">Lưu trong <span class="code">${st.def.folder}</span>.</span>` : null}</p>${w ? html`<button type="button" class="btn xs" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'check' : 'edit'} s=${14}/>${editing ? 'Xong' : 'Sửa bước'}</button>` : null}</div>
-    ${editing ? html`<${StepEditor} p=${p} st=${st} D=${D}/>` : null}
     ${st.id === 's01' ? html`<${BriefTable} p=${p} D=${D} me=${me}/>` : null}
     ${submitBar}
     ${card}
     ${st.id === 's09' ? html`<div class="sb-sec"><h4>Tự kiểm 6 nhóm trước khi gửi khách</h4><div class="checks col">${QC_GROUPS.map(g => html`<label key=${g.k} class="check al-top"><input type="checkbox" checked=${!!chk[g.k]} disabled=${!w} onChange=${e => patch({chk: {[g.k]: e.target.checked}, chkBy: me || null, chkAt: Date.now()})}/><span><b>${g.name}:</b> <span class="meta">${g.desc}</span></span></label>`)}</div></div>` : null}
     <div class="sb-sec">
-      <h4>${st.link ? html`Góp ý cho ${curV}` : 'Góp ý'}${curCm.length ? html` <span class="faint">${curCm.length}</span>` : null}</h4>
+      ${curCm.length ? html`<h4>${st.link ? 'Góp ý cho '+curV : 'Góp ý'} <span class="faint">${curCm.length}</span></h4>` : null}
       ${curCm.length > 3 && !all ? html`<div><button type="button" class="btn xs" onClick=${() => setAll(true)}>Xem cả ${curCm.length} góp ý</button></div>` : null}
       ${list.length ? html`<div class="cmts">${list.map(cmItem)}</div>` : null}
-      ${w ? html`<div class="composer"><textarea class="inp" rows=${active ? 3 : 1} placeholder=${myReview && st.link ? 'Viết góp ý cho '+curV+'…' : 'Viết trao đổi về bước này…'} value=${note} aria-label="Góp ý" onFocus=${() => setCompose(true)} onBlur=${() => { if(!note.trim()) setCompose(false); }} onInput=${e => setNote(e.target.value)}></textarea>
+      ${w ? html`<div class="composer"><textarea class="inp" rows=${active ? 3 : 1} placeholder=${st.link ? 'Viết góp ý cho '+curV+'…' : 'Viết góp ý…'} value=${note} aria-label="Góp ý" onFocus=${() => setCompose(true)} onBlur=${() => { if(!note.trim()) setCompose(false); }} onInput=${e => setNote(e.target.value)}></textarea>
         ${active ? html`<div class="acts"><button type="button" class="btn sm" disabled=${!note.trim()} onClick=${() => comment('note')}><${Ic} n="send" s=${16}/>Gửi góp ý</button>${myReview && st.link ? html`<button type="button" class="btn sm danger" disabled=${!note.trim()} onClick=${() => comment('fix')}>Gửi và yêu cầu sửa ${curV}</button>` : null}</div>` : null}</div>`
         : (curCm.length ? null : html`<span class="meta">Chưa có góp ý.</span>`)}
     </div>
@@ -4456,24 +4533,79 @@ function StepBody({p, st, D, me}){
         ${cms.length ? html`<div class="cmts">${cms.map(cmItem)}</div>` : null}
       </div>`; }) : null}
     </div>` : null}
+    ${editing ? html`<${StepEditor} p=${p} st=${st} D=${D}/>` : null}
+    ${w ? html`<div class="sb-foot"><button type="button" class="btn xs bare" aria-pressed=${editing} onClick=${() => setEditing(!editing)}><${Ic} n=${editing ? 'x' : 'edit'} s=${14}/>${editing ? 'Đóng phần sửa' : 'Sửa người làm, lịch'}</button></div>` : null}
   </div>`;
 }
-function StepItem({p, st, D, me, open, onToggle, cls}){
-  const ss = stepStatus(st, D);
-  const live = st.state === 'doing' || st.state === 'review' || st.state === 'fix';
-  const date = st.start ? (st.end && st.end !== st.start ? fD(st.start)+' – '+fD(st.end) : fD(st.start)) : '';
-  return html`<li class=${'tk step s-'+st.state+(open ? ' open' : '')+(cls || '')} id=${'st-'+st.id}>
+/* Chữ ngắn trên dòng bước, chỉ nói điều cần biết. Đỏ chỉ dành cho bước đang kẹt (bước hiện tại trễ hạn) và bước cần sửa. */
+function stepNote(p, st, D, me, told){
+  if(st.state === 'done' || p.closed) return null;
+  if(clientFix(st) && st.state !== 'fix') return {cls: 'fix', text: 'Khách yêu cầu sửa'};
+  if(st.state === 'review') return {cls: 'review', text: 'Chờ duyệt'};
+  if(st.state === 'fix') return {cls: 'fix', text: 'Cần sửa'};
+  if(st.passed) return told || !canMarkStep(p, st) ? null : {cls: 'todo', text: 'Chưa đánh dấu'};
+  if(st.late) return p.cur && p.cur.id === st.id ? {cls: 'fix', text: 'Trễ '+diffDays(st.end, D.t)+' ngày'} : null;
+  return st.state === 'doing' ? {cls: 'doing', text: 'Đang làm'} : null;
+}
+function stepDates(st){ return st.start ? (st.end && st.end !== st.start ? fD(st.start)+' – '+fD(st.end) : fD(st.start)) : ''; }
+/* Nút ở cuối dòng bước: chưa nộp gì thì Xong (một chạm, có Hoàn tác); bản chờ mình duyệt thì mở bước để xem; đã xong thì mở file. */
+function StepAct({p, st, me, onOpen}){
+  const nm = st.def.no+' '+st.def.name;
+  if(st.state === 'done') return st.link && safeUrl(st.link) ? html`<a class="icon-btn sm bare" href=${st.link} target="_blank" rel="noopener" title=${'Mở file '+vTag(st.ver)} aria-label=${'Mở file '+nm+' '+vTag(st.ver)}><${Ic} n="ext" s=${16}/></a>` : null;
+  if(!st.link) return canMarkStep(p, st) ? html`<button type="button" class=${'btn sm tick'+(p.cur && p.cur.id === st.id ? ' on' : '')} aria-label=${'Đánh dấu xong '+nm} onClick=${() => doneSteps(p, [st])}><span class="tick-b" aria-hidden="true"><${Ic} n="check" s=${12}/></span>Xong</button>` : null;
+  return st.state === 'review' && me && canW() && !p.closed && st.qcBy.indexOf(me) >= 0 && onOpen ? html`<button type="button" class="btn sm primary" onClick=${onOpen}>Xem để duyệt</button>` : null;
+}
+function StepItem({p, st, D, me, open, onToggle, cls, told}){
+  const nt = stepNote(p, st, D, me, told), ss = stepStatus(st, D);
+  return html`<li class=${'tk s-'+(st.passed || (p.closed && st.state !== 'done') ? 'passed' : st.state)+(open ? ' open' : '')+(cls || '')} id=${'st-'+st.id}>
     <span class="tk-m" aria-hidden="true">${st.state === 'done' ? html`<${Ic} n="check" s=${15}/>` : st.def.no}</span>
     <div class="tk-c">
-      <button type="button" class="tk-row" onClick=${onToggle} aria-expanded=${open}>
-        <span class="tk-name"><span class="sr">Bước ${st.def.no}, </span>${st.def.name}${live ? null : html`<span class="sr">, ${ss.text.toLowerCase()}</span>`}</span>
-        <span class="tk-meta"><span class="tk-who">${st.who.length ? st.who.map(x => nameOf(D, x)).join(', ') : html`<span class="faint">Chưa giao</span>`}</span><span class="tk-date">${date}</span></span>
-        <span class="tk-st">${st.ver > 0 && st.link ? html`<${VChip} v=${st.ver} tone=${st.state} sm=${true}/>` : null}${live ? html`<span class=${'st '+ss.cls}>${ss.text}</span>` : null}${st.late ? html`<span class="late">Trễ ${diffDays(st.end, D.t)} ngày</span>` : null}</span>
-        <span class="tk-chev" aria-hidden="true"><${Ic} n="down" s=${18}/></span>
-      </button>
+      <div class="tk-line">
+        <button type="button" class="tk-row" onClick=${onToggle} aria-expanded=${open}>
+          <span class="tk-name"><span class="sr">Bước ${st.def.no}, </span>${st.def.name}${nt ? null : html`<span class="sr">, ${ss.text.toLowerCase()}</span>`}</span>
+          <span class="tk-meta"><span class="tk-who">${st.who.length ? st.who.map(x => nameOf(D, x)).join(', ') : html`<span class="faint">Chưa giao</span>`}</span><span class="tk-date">${stepDates(st)}</span></span>
+          <span class="tk-st">${st.ver > 0 && st.link ? html`<${VChip} v=${st.ver} tone=${st.state} sm=${true}/>` : null}${nt ? html`<span class=${'st '+nt.cls}>${nt.text}</span>` : null}</span>
+        </button>
+        <span class="tk-act"><${StepAct} p=${p} st=${st} me=${me} onOpen=${open ? null : onToggle}/></span>
+        <button type="button" class="tk-chev" tabindex="-1" aria-hidden="true" onClick=${onToggle}><${Ic} n="down" s=${18}/></button>
+      </div>
       ${open ? html`<${StepBody} p=${p} st=${st} D=${D} me=${me}/>` : null}
     </div>
   </li>`;
+}
+/* Kiểu 1: danh sách. Các bước đã xong ở đầu gom một dòng, bấm để xem lại. Chỉ gom bước đã xong từ lúc mở trang (`old`):
+   bước vừa bấm Xong đứng yên tại chỗ để thấy dấu tick, không làm dòng khác nhảy lên dưới con trỏ. */
+const leadDone = p => { let n = 0; while(p && n < p.steps.length && p.steps[n].state === 'done') n++; return p ? p.steps.slice(0, n).map(s => s.id) : []; };
+function StepList({p, D, me, open, toggle, unfold, setUnfold, told, old}){
+  let lead = 0; while(lead < p.steps.length && p.steps[lead].state === 'done' && old.indexOf(p.steps[lead].id) >= 0) lead++;
+  const fold = lead >= 2, head = p.steps.slice(0, lead), rows = fold && !unfold ? p.steps.slice(lead) : p.steps;
+  const at = i => p.steps.indexOf(rows[i]);
+  return html`<ol class="track">
+    ${fold ? html`<li class=${'tk fold s-done rd'+(unfold ? ' open' : '')}>${unfold ? html`<span class="tk-m up" aria-hidden="true"><${Ic} n="down" s=${15}/></span>` : html`<span class="tk-m" aria-hidden="true"><${Ic} n="check" s=${15}/></span>`}<div class="tk-c"><div class="tk-line"><button type="button" class="tk-row" aria-expanded=${unfold} onClick=${() => setUnfold(!unfold)}><span class="fold-n">${unfold ? 'Thu gọn' : lead+' bước đã xong'}</span><span class="fold-l">${unfold ? '' : head.map(s => s.def.short).join(', ')}</span></button>${unfold ? null : html`<button type="button" class="tk-chev" tabindex="-1" aria-hidden="true" onClick=${() => setUnfold(!unfold)}><${Ic} n="down" s=${18}/></button>`}</div></div></li>` : null}
+    ${rows.map((st, i) => html`<${StepItem} key=${st.id} p=${p} st=${st} D=${D} me=${me} told=${told} cls=${(at(i) > 0 && p.steps[at(i)-1].state === 'done' ? ' pd' : '')+(st.state === 'done' ? ' rd' : '')+(p.cur && !p.closed && st.id === p.cur.id ? ' cur' : '')} open=${open.has(st.id)} onToggle=${() => toggle(st.id)}/>`)}
+  </ol>`;
+}
+/* Kiểu 2 (bản thử): thanh bước ngang, mở một bước ở dưới */
+function StepPath({p, D, me, sel, setSel}){
+  const st = p.steps.find(s => s.id === sel) || p.cur || p.steps[p.steps.length-1], nt = stepNote(p, st, D, me);
+  return html`<ol class="path">${p.steps.map((s, i) => html`<li key=${s.id} class=${'pa'+(i > 0 && p.steps[i-1].state === 'done' ? ' pd' : '')+(s.id === st.id ? ' on' : '')}><button type="button" class=${'pa-b s-'+(s.passed ? 'passed' : s.state)} aria-pressed=${s.id === st.id} title=${s.def.name+': '+stepStatus(s, D).text} onClick=${() => setSel(s.id)}><span class="tk-m" aria-hidden="true">${s.state === 'done' ? html`<${Ic} n="check" s=${15}/>` : s.def.no}</span>${s.def.short}</button></li>`)}</ol>
+    <div class="pa-d" id=${'st-'+st.id}>
+      <div class="pa-h"><h3>${st.def.no} ${st.def.name}</h3>${st.ver > 0 && st.link ? html`<${VChip} v=${st.ver} tone=${st.state} sm=${true}/>` : null}${nt ? html`<span class=${'st sm '+nt.cls}>${nt.text}</span>` : st.state === 'done' ? html`<span class="st sm done">Đã xong</span>` : null}<span class="meta">${st.who.length ? st.who.map(x => nameOf(D, x)).join(', ') : 'Chưa giao'}</span><span class="meta num">${stepDates(st)}</span><span class="sp"></span><${StepAct} p=${p} st=${st} me=${me}/></div>
+      <${StepBody} key=${st.id} p=${p} st=${st} D=${D} me=${me}/>
+    </div>`;
+}
+/* Kiểu 3 (bản thử): kanban theo trạng thái */
+function StepBoard({p, D, me, sel, setSel}){
+  const col = s => s.state === 'done' ? 'done' : s.state === 'review' ? 'review' : s.state === 'fix' || s.state === 'doing' ? 'doing' : 'todo';
+  const cols = [['todo', 'Chưa tới'], ['doing', 'Đang làm'], ['review', 'Chờ duyệt'], ['done', 'Xong']];
+  const st = p.steps.find(s => s.id === sel);
+  return html`<div class="kbs">${cols.map(c => { const list = p.steps.filter(s => col(s) === c[0]); return html`<div key=${c[0]} class="kbs-c"><div class="kbs-h">${c[1]}<span class="num">${list.length}</span></div>
+      ${list.length ? list.map(s => { const nt = stepNote(p, s, D, me); return html`<div key=${s.id} class=${'kbs-i'+(sel === s.id ? ' on' : '')}>
+        <button type="button" class="kbs-t" aria-expanded=${sel === s.id} onClick=${() => setSel(sel === s.id ? '' : s.id)}><span class="no">${s.def.no}</span>${s.def.name}</button>
+        <span class="meta">${s.who.map(x => nameOf(D, x)).join(', ') || 'Chưa giao'}, <span class="num">${stepDates(s)}</span></span>
+        ${nt && nt.cls !== 'doing' && nt.cls !== 'review' ? html`<span class=${'st sm '+nt.cls}>${nt.text}</span>` : null}
+        <${StepAct} p=${p} st=${s} me=${me} onOpen=${() => setSel(s.id)}/></div>`; }) : html`<span class="kbs-e">Trống</span>`}</div>`; })}</div>
+    ${st ? html`<div class="pa-d" id=${'st-'+st.id}><div class="pa-h"><h3>${st.def.no} ${st.def.name}</h3></div><${StepBody} key=${st.id} p=${p} st=${st} D=${D} me=${me}/></div>` : null}`;
 }
 function StepPicker({p}){
   const raw = (S.projects[p.id] && S.projects[p.id].steps) || {};
@@ -4504,7 +4636,7 @@ function ToolMenu({p, setTool}){
 }
 function ToolStrip({p, D, tool, done}){
   const [who, setWho] = useState(p.pic || '');
-  if(tool === 'picker') return html`<div class="tool-strip col"><${StepPicker} p=${p}/><div><button type="button" class="btn sm primary" onClick=${done}><${Ic} n="check" s=${16}/>Xong</button></div></div>`;
+  if(tool === 'picker') return html`<div class="tool-strip col"><${StepPicker} p=${p}/><div><button type="button" class="btn sm" onClick=${done}>Đóng</button></div></div>`;
   if(tool === 'resched') return html`<div class="tool-strip"><span>Chia lại lịch các bước từ <b>${fD(p.start)}</b> tới <b>${fD(p.deadline)}</b>? Lịch đang có sẽ bị thay.</span><span class="sp"></span><button type="button" class="btn sm primary" onClick=${() => { const sch = autoSchedule(p.steps.map(s => s.id), p.start, p.deadline); const steps = {}; p.steps.forEach(s => { steps[s.id] = sch[s.id]; }); W.project(p.id, {steps}); done(); toast('Đã chia lại lịch'); }}>Chia lại</button><button type="button" class="btn sm" onClick=${done}>Thôi</button></div>`;
   if(tool === 'assign') return html`<div class="tool-strip"><span>Giao các bước chưa duyệt cho</span><select class="sel sm auto" value=${who} onChange=${e => setWho(e.target.value)} aria-label="Người nhận">${D.staffList.filter(s => s.active !== false).map(s => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select><span class="sp"></span><button type="button" class="btn sm primary" disabled=${!who} onClick=${() => { const steps = {}; p.steps.forEach(s => { if(s.state !== 'done') steps[s.id] = {who: [who]}; }); W.project(p.id, {steps}); done(); toast('Đã giao cho '+nameOf(D, who)); }}>Giao</button><button type="button" class="btn sm" onClick=${done}>Thôi</button></div>`;
   return null;
@@ -4716,15 +4848,16 @@ function RevCard({p, me}){
   const [f, setF] = useState(null);
   const over = p.revAllowed !== null && p.revs.length > p.revAllowed;
   const add = () => { W.project(p.id, {revs: {[rid('r')]: {at: Date.now(), date: today(), to: f.to, note: f.note.trim(), by: me || null}}}); setF(null); toast('Đã ghi vòng sửa '+(p.revs.length + 1)); };
+  if(!p.revs.length && !canW()) return null;
   return html`<section class="panel" aria-label="Vòng sửa">
-    <div class="panel-h"><h3>Vòng sửa</h3><span class=${over ? 'bad-t' : 'meta'}><b class="num" style="font-size:16px">${p.revs.length}</b>${p.revAllowed !== null ? ' / '+p.revAllowed+' theo HĐ' : ''}</span></div>
+    <div class="panel-h"><h3 class="h-n">Vòng sửa<span class=${over ? 'bad-t' : 'meta'}><b class="num">${p.revs.length}</b>${p.revAllowed !== null ? ' / '+p.revAllowed+' theo HĐ' : ''}</span></h3>${canW() && !f ? html`<button type="button" class="btn sm" onClick=${() => setF({to: 's05', note: ''})}><${Ic} n="plus" s=${16}/>Thêm vòng sửa</button>` : null}</div>
     ${over ? html`<p class="meta bad-t">Vượt ${p.revs.length - p.revAllowed} vòng so với HĐ, báo Sale về chi phí phát sinh.</p>` : null}
-    ${p.revs.length ? html`<ul class="revs">${p.revs.map((r, i) => html`<li key=${r.rid}><span><b>Vòng ${i+1}</b>, ${fD(r.date)}, quay về bước ${STEP[r.to] ? STEP[r.to].no : '—'}${r.note ? ': '+r.note : ''}</span>${canW() ? html`<button type="button" class="icon-btn sm" aria-label="Xóa vòng sửa" title="Xóa" onClick=${() => W.project(p.id, {revs: {[r.rid]: null}})}><${Ic} n="x" s=${14}/></button>` : null}</li>`)}</ul>` : html`<p class="meta">Chưa có vòng sửa.</p>`}
+    ${p.revs.length ? html`<ul class="revs">${p.revs.map((r, i) => html`<li key=${r.rid}><span><b>Vòng ${i+1}</b>, ${fD(r.date)}, quay về bước ${STEP[r.to] ? STEP[r.to].no : '—'}${r.note ? ': '+r.note : ''}</span>${canW() ? html`<button type="button" class="icon-btn sm" aria-label="Xóa vòng sửa" title="Xóa" onClick=${() => W.project(p.id, {revs: {[r.rid]: null}})}><${Ic} n="x" s=${14}/></button>` : null}</li>`)}</ul>` : null}
     ${canW() ? (f ? html`<div class="editor">
         <div class="field"><span class="lab">Quay về bước</span><div class="checks"><label class="check"><input type="radio" name="rev-to" checked=${f.to === 's05'} onChange=${() => setF(Object.assign({}, f, {to: 's05'}))}/>05 Generation</label><label class="check"><input type="radio" name="rev-to" checked=${f.to === 's06'} onChange=${() => setF(Object.assign({}, f, {to: 's06'}))}/>06 Comp</label></div></div>
         <div class="field"><span class="lab">Khách sửa gì</span><input class="inp sm" placeholder="VD: đổi màu áo nhân vật" value=${f.note} onInput=${e => setF(Object.assign({}, f, {note: e.target.value}))}/></div>
         <div class="acts"><button type="button" class="btn sm primary" onClick=${add}>Ghi vòng sửa</button><button type="button" class="btn sm" onClick=${() => setF(null)}>Hủy</button></div>
-      </div>` : html`<div><button type="button" class="btn sm" onClick=${() => setF({to: 's05', note: ''})}><${Ic} n="plus" s=${16}/>Thêm vòng sửa</button></div>`) : null}
+      </div>` : null) : null}
   </section>`;
 }
 function NamingCard({p, D}){
@@ -4748,9 +4881,10 @@ function NamingCard({p, D}){
   </section>`;
 }
 function NoteCard({p}){
-  const [v, setV] = useState(p.note || ''); const f = useRef(false);
+  const [v, setV] = useState(p.note || ''), [on, setOn] = useState(false); const f = useRef(false);
   useEffect(() => { if(!f.current) setV(p.note || ''); }, [p.note]);
-  return html`<section class="panel" aria-label="Ghi chú"><h3>Ghi chú</h3><textarea class="inp" rows="3" value=${v} placeholder="Spec đài hoặc nền tảng, liên hệ khách, lưu ý…" disabled=${!canW()} aria-label="Ghi chú dự án" onFocus=${() => { f.current = true; }} onInput=${e => setV(e.target.value)} onBlur=${() => { f.current = false; if(v !== (p.note || '')) W.project(p.id, {note: v}); }}></textarea><span class="meta">Tự lưu khi bấm ra ngoài ô.</span></section>`;
+  if(!canW()) return p.note ? html`<section class="panel" aria-label="Ghi chú"><h3>Ghi chú</h3><p class="note-t">${p.note}</p></section>` : null;
+  return html`<section class="panel" aria-label="Ghi chú"><h3>Ghi chú</h3><textarea class="inp" rows=${on || v ? 3 : 1} value=${v} placeholder="Spec, liên hệ khách, lưu ý…" aria-label="Ghi chú dự án" onFocus=${() => { f.current = true; setOn(true); }} onInput=${e => setV(e.target.value)} onBlur=${() => { f.current = false; setOn(false); if(v !== (p.note || '')) W.project(p.id, {note: v}); }}></textarea>${on ? html`<span class="meta">Tự lưu khi bấm ra ngoài ô.</span>` : null}</section>`;
 }
 /* Dải hoàn tất trong trang dự án: đã duyệt hết bước thì mời bấm Hoàn tất; đã đóng thì cho Mở lại */
 function FinishBand({p, D, ask, setAsk}){
@@ -4768,22 +4902,33 @@ function FinishBand({p, D, ask, setAsk}){
   return html`<div class=${'fin-band'+(p.allDone ? '' : ' pend')} id="fin-band">
     <span class="fin-ic" aria-hidden="true"><${Ic} n="check" s=${20}/></span>
     <div class="fin-tx">
-      <b>${ask ? 'Hoàn tất dự án này?' : 'Đã duyệt hết '+p.total+'/'+p.total+' bước'}</b>
-      ${ask ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk(false)}/>` : html`<span class="meta">${w ? 'Bấm Hoàn tất để đóng dự án, chuyển sang tab Hoàn tất và trả credit giữ chỗ còn lại cho account.' : 'Chờ '+leadNames(D, p)+' (chủ trì) bấm Hoàn tất.'}</span>`}
+      <b>${ask ? 'Hoàn tất dự án này?' : p.passed.length ? 'Đã làm xong bước cuối' : 'Đã xong cả '+p.total+' bước'}</b>
+      ${ask ? html`<${FinishAsk} p=${p} D=${D} onClose=${() => setAsk(false)}/>` : html`<span class="meta">${w ? 'Bấm Hoàn tất dự án để đóng job và trả credit còn giữ cho account.' : 'Chờ '+leadNames(D, p)+' (chủ trì) bấm hoàn tất.'}</span>`}
     </div>
-    ${!ask && w ? html`<button type="button" class="btn ok" onClick=${() => setAsk(true)}><${Ic} n="check"/>Hoàn tất dự án</button>` : null}
+    ${!ask && w ? html`<button type="button" class="btn ok lg" onClick=${() => setAsk(true)}><${Ic} n="check"/>Hoàn tất dự án</button>` : null}
   </div>`;
 }
 function ProjectDetail({D, id, me}){
   const p = D.pmap[id];
   const newAt = p && asgNew(p, me) ? p.asg[me].at : 0;
   useEffect(() => { if(newAt) markSeen(id); }, [id, newAt]);
-  const [open, setOpen] = useState(() => { const s = new Set(); const f = S.focus && S.focus.pid === id && S.focus.step; if(f) s.add(f); else if(p && p.cur) s.add(p.cur.id); return s; });
+  /* mở sẵn bước được dẫn tới (chuông, Duyệt QC), không thì bước đang làm nếu là việc của mình */
+  const first = x => x && x.cur && x.cur.who.indexOf(me) >= 0 ? [x.cur.id] : [];
+  const [open, setOpen] = useState(() => { const f = S.focus && S.focus.pid === id && S.focus.step; return new Set(f ? [f] : first(p)); });
+  const [unfold, setUnfold] = useState(() => !!(S.focus && S.focus.pid === id && S.focus.step && p && p.steps.some(s => s.id === S.focus.step && s.state === 'done')));
+  const [old, setOld] = useState(() => leadDone(p));
+  const [gate, setGate] = useState('');
+  const [more, setMore] = useState(false);
+  /* bản thử ?demo=1: chọn một trong ba kiểu sắp xếp bước để so sánh */
+  const PICK = /[?&]demo=1\b/.test(location.search);
+  const [sv, setSv0] = useState(() => PICK && lsGet('mx.sv') || 'list');
+  const setSv = v => { setSv0(v); lsSet('mx.sv', v); };
+  const [sel, setSel] = useState(() => [...open][0] || '');
   const [tool, setTool] = useState('');
   const [finAsk, setFinAsk] = useState(false);
   useEffect(() => setFinAsk(false), [id]);
   const inited = useRef(!!p);
-  useEffect(() => { if(p && !inited.current){ inited.current = true; if(p.cur) setOpen(new Set([p.cur.id])); } }, [!!p]);
+  useEffect(() => { if(p && !inited.current){ inited.current = true; setOpen(new Set(first(p))); setOld(leadDone(p)); } }, [!!p]);
   useEffect(() => {
     const f = S.focus && S.focus.pid === id && S.focus.step; S.focus = null;
     if(f) setTimeout(() => { const el = document.getElementById('st-'+f); if(el) el.scrollIntoView({block:'center'}); }, 60);
@@ -4792,9 +4937,9 @@ function ProjectDetail({D, id, me}){
   if(!p) return S.created === id || !S.firstData ? html`<div class="boot"><div class="boot-card"><span>Đang mở dự án…</span></div></div>` : html`<div class="empty"><b>Không tìm thấy dự án.</b><span>Dự án có thể đã bị xóa.</span><a class="btn" href="#du-an"><${Ic} n="left"/>Về danh sách dự án</a></div>`;
   const toggle = sid => setOpen(o => { const n = new Set(o); if(n.has(sid)) n.delete(sid); else n.add(sid); return n; });
   const dl = dlInfo(p);
-  const seq = buildSequence(p);
-  const dn = []; seq.forEach((x, i) => { dn[i] = (i === 0 || dn[i-1]) && (x.type === 'step' ? x.st.state === 'done' : !!(x.g.na || x.g.ok)); });
-  const hasBad = p.alerts.some(a => a.tone === 'bad');
+  const al = p.closed ? [] : p.alerts.filter(a => !a.at), hasBad = al.some(a => a.tone === 'bad');
+  const behind = p.closed ? [] : p.passed.filter(s => canMarkStep(p, s));
+  const team = teamFromProject(p), names = D.staffList.map(x => x.id).filter(w => team[w]).concat(Object.keys(team).filter(w => !D.staffMap[w]));
   return html`
     <div><a class="btn sm" href="#du-an"><${Ic} n="left" s=${16}/>Tất cả dự án</a></div>
     <div class="d-head">
@@ -4803,43 +4948,50 @@ function ProjectDetail({D, id, me}){
         <div class="code-line">${p.code ? html`<span class="code">${p.code}</span><${CopyBtn} text=${p.code} label="Copy mã job"/>` : html`<span>Chưa có mã job</span>`}</div>
       </div>
       <div class="acts">
-        ${safeUrl(p.folder) ? html`<a class="btn primary" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder"/>Mở folder dự án</a>` : null}
-        ${canFinish(p) && !p.closed && !p.allDone ? html`<button type="button" class="btn" aria-expanded=${finAsk} onClick=${() => { setFinAsk(true); setTimeout(() => { const el = document.getElementById('fin-band'); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 30); }}><${Ic} n="check"/>Hoàn tất</button>` : null}
+        ${safeUrl(p.folder) ? html`<a class="btn" href=${p.folder} target="_blank" rel="noopener"><${Ic} n="folder"/>Mở folder</a>` : null}
         ${canW() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'project', pid: p.id})}><${Ic} n="edit"/>Sửa thông tin</button>` : null}
+        ${canFinish(p) && !p.closed && !p.allDone ? html`<button type="button" class="btn ok d-fin" style=${finAsk ? 'visibility:hidden' : ''} onClick=${() => { setFinAsk(true); setTimeout(() => { const el = document.getElementById('fin-band'); if(el) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 30); }}><${Ic} n="check"/>Hoàn tất dự án</button>` : null}
       </div>
     </div>
     <div class="facts-grid">
       ${p.useCase === 'INT' ? html`<div class="fact"><span>Loại dự án</span><b>${p.kind || 'Nội bộ'}</b></div>` : html`<div class="fact"><span>Khách hàng</span><b>${p.client || '—'}</b></div>`}
-      ${p.parent ? html`<div class="fact"><span>Job gốc</span><b>${(() => { const q = D.projects.find(x => x.code === p.parent); return q ? html`<a class="code" href=${'#job-'+q.id}>${p.parent}</a>` : html`<span class="code">${p.parent}</span>`; })()}</b></div>` : null}
-      <div class="fact"><span>Quy trình</span><b>${p.tier ? TIERS[p.tier].label : 'Job nhanh'}</b></div>
-      <div class="fact"><span>Loại job</span><b>${p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}</b></div>
-      ${p.workflow || p.duration ? html`<div class="fact"><span>Workflow</span><b>${[p.workflow, p.duration].filter(Boolean).join(', ')}</b></div>` : null}
-      <div class="fact"><span>Trạng thái</span><b><span class=${'st '+pStatus(p)[0]}>${pStatus(p)[1]}</span></b></div>
-      <div class="fact"><span>${Object.keys(teamFromProject(p)).length > 1 ? 'Đội dự án' : 'PIC'}</span><b>${teamText(D, p)}</b></div>
-      <div class="fact"><span>Thời gian</span><b class="num">${fD(p.start)} – ${fDY(p.deadline)}</b></div>
-      ${dl.t ? html`<div class="fact"><span>Deadline</span><b class=${dl.c === 'faint' ? '' : dl.c}>${dl.t}</b></div>` : null}
-      ${p.value && (!isReq(me) || can(me, 'khach')) ? html`<div class="fact"><span>Giá trị HĐ</span><b>${fN(p.value)} triệu${p.pay ? ', thu 50/30/20' : ''}</b></div>` : null}
+      <div class="fact"><span>${names.length > 1 ? 'Người làm' : 'Chủ trì'}</span><b>${names.length ? names.map(w => nameOf(D, w)).join(', ') : nameOf(D, p.pic)}</b></div>
+      <div class="fact"><span>Thời gian</span><b class="num">${fD(p.start)} – ${fDY(p.deadline)}${dl.t && !p.closed && !p.allDone ? html`<span class=${'fact-s '+dl.c}>${dl.t}</span>` : null}</b></div>
+      ${p.status !== 'active' && p.status !== 'done' ? html`<div class="fact"><span>Trạng thái</span><b><span class=${'st '+pStatus(p)[0]}>${pStatus(p)[1]}</span></b></div>` : null}
+      <button type="button" class="btn sm bare facts-more" aria-expanded=${more} onClick=${() => setMore(!more)}>Chi tiết<${Ic} n="down" s=${16}/></button>
+      ${more ? html`<div class="facts-x">
+        ${p.parent ? html`<div class="fact"><span>Job gốc</span><b>${(() => { const q = D.projects.find(x => x.code === p.parent); return q ? html`<a class="code" href=${'#job-'+q.id}>${p.parent}</a>` : html`<span class="code">${p.parent}</span>`; })()}</b></div>` : null}
+        <div class="fact"><span>Quy trình</span><b>${p.tier ? TIERS[p.tier].label : 'Job nhanh'}</b></div>
+        <div class="fact"><span>Loại job</span><b>${p.useCase === 'INT' ? 'Nội bộ' : 'Job khách'}</b></div>
+        ${p.workflow || p.duration ? html`<div class="fact"><span>Workflow</span><b>${[p.workflow, p.duration].filter(Boolean).join(', ')}</b></div>` : null}
+        ${p.status === 'active' || p.status === 'done' ? html`<div class="fact"><span>Trạng thái</span><b><span class=${'st '+pStatus(p)[0]}>${pStatus(p)[1]}</span></b></div>` : null}
+        ${names.length > 1 ? html`<div class="fact"><span>Vai trò</span><b>${teamText(D, p)}</b></div>` : null}
+        ${p.value && (!isReq(me) || can(me, 'khach')) ? html`<div class="fact"><span>Giá trị HĐ</span><b>${fN(p.value)} triệu${p.pay ? ', thu 50/30/20' : ''}</b></div>` : null}
+      </div>` : null}
     </div>
     <${FinishBand} p=${p} D=${D} ask=${finAsk} setAsk=${setFinAsk}/>
-    ${p.alerts.length && !p.closed ? html`<div class=${'alertbox'+(hasBad ? '' : ' warn')} role="note"><${Ic} n="alert" s=${20}/><div><b>Cần xử lý</b><ul>${alertLines(p).map(a => html`<li key=${a.text} class=${a.tone}>${a.text}${a.pipe ? html`. <button type="button" class="lnk" onClick=${() => { const el = document.getElementById('pipeline'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }}>Xem ở Pipeline</button>` : null}</li>`)}</ul></div></div>` : null}
-    <div class="d-grid">
-      <section class="panel" id="pipeline" aria-label="Pipeline">
-        <div class="panel-h"><div><h2>Pipeline</h2>${p.steps.length ? html`<p class="meta">${p.tier ? TIERS[p.tier].label+', ' : ''}xong ${p.doneN}/${p.total} bước</p>` : null}</div><${ToolMenu} p=${p} setTool=${setTool}/></div>
+    ${al.length ? html`<div class=${'alertbox'+(hasBad ? '' : ' warn')} role="note"><${Ic} n="alert" s=${18}/><ul aria-label="Cần xử lý">${al.map(a => html`<li key=${a.text}>${a.text}${a.gate ? html`<button type="button" class="lnk" onClick=${() => { setGate(a.gate); setTimeout(() => { const el = document.getElementById('khach-duyet'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30); }}>Xác nhận</button>` : null}</li>`)}</ul></div>` : null}
+    ${PICK && p.steps.length ? html`<div class="pick"><b>Bản thử: chọn kiểu xếp bước</b><div class="seg" role="group" aria-label="Kiểu xếp bước">${[['list', '1. Danh sách'], ['path', '2. Thanh ngang'], ['board', '3. Kanban']].map(o => html`<button key=${o[0]} type="button" class=${sv === o[0] ? 'on' : ''} aria-pressed=${sv === o[0]} onClick=${() => setSv(o[0])}>${o[1]}</button>`)}</div></div>` : null}
+    <div class="d-grid"><div class="d-main">
+      <section class="panel" id="cac-buoc" aria-label="Các bước">
+        <div class="panel-h st-h"><h2 class="h-n">Các bước${p.steps.length && (!p.closed || p.doneN) ? html`<span class="sec-n num">Xong ${p.doneN}/${p.total}</span>` : null}</h2>${behind.length > 1 ? html`<button type="button" class="btn sm st-all" title=${behind.map(s => s.def.no+' '+s.def.name).join(', ')} onClick=${() => doneSteps(p, behind)}><${Ic} n="check" s=${16}/>Đánh dấu xong ${behind.length} bước trước</button>` : null}<${ToolMenu} p=${p} setTool=${setTool}/></div>
         ${tool ? html`<${ToolStrip} key=${tool} p=${p} D=${D} tool=${tool} done=${() => setTool('')}/>` : null}
         ${(() => { /* dự án lập lịch theo thứ tự cũ (Finish trước QC): cho đổi lịch hai bước, không tự ghi */
           const a = p.steps.find(x => x.id === 's09'), b = p.steps.find(x => x.id === 's08');
           if(!a || !b || a.link || b.link || !a.start || !b.start || a.start <= b.start || !canW()) return null;
           return html`<div class="tool-strip"><span>Quy trình mới làm <b>08 QC</b> trước <b>09 Finish</b>. Lịch hai bước này đang theo thứ tự cũ.</span><span class="sp"></span><button type="button" class="btn sm primary" onClick=${() => { W.project(p.id, {steps: {s09: {start: b.start, end: b.end}, s08: {start: a.start, end: a.end}}}); toast('Đã đổi lịch: QC '+fD(b.start)+', Finish '+fD(a.start)); }}>Đổi lịch hai bước</button></div>`;
         })()}
-        ${seq.length
-          ? html`<ol class="track">${seq.map((x, i) => { const c = (i > 0 && dn[i-1] ? ' pd' : '')+(dn[i] ? ' rd' : '')+(x.type === 'step' && p.cur && x.st.id === p.cur.id ? ' cur' : ''); return x.type === 'step' ? html`<${StepItem} key=${x.st.id} p=${p} st=${x.st} D=${D} me=${me} cls=${c} open=${open.has(x.st.id)} onToggle=${() => toggle(x.st.id)}/>` : html`<${GateRow} key=${x.g.id} p=${p} g=${x.g} me=${me} cls=${c} next=${x.g.id === 'g0' || (i > 0 && dn[i-1])}/>`; })}</ol>`
-          : html`<div class="empty"><span>${p.source ? 'Job này nhập từ sheet BOOKING nên chưa có pipeline.' : 'Dự án chưa có pipeline.'}</span>${canW() ? html`<div class="acts">${['A','B','C'].map(k => html`<button key=${k} type="button" class="btn sm" onClick=${() => { W.project(p.id, applyTier(p, k)); toast('Đã lập pipeline '+TIERS[k].label); }}><${Ic} n="plus" s=${16}/>Lập pipeline ${TIERS[k].label}</button>`)}</div>` : null}</div>`}
+        ${!p.steps.length ? html`<div class="empty"><span>${p.source ? 'Job này nhập từ sheet BOOKING nên chưa có pipeline.' : 'Dự án chưa có pipeline.'}</span>${canW() ? html`<div class="acts">${['A','B','C'].map(k => html`<button key=${k} type="button" class="btn sm" onClick=${() => { W.project(p.id, applyTier(p, k)); toast('Đã lập pipeline '+TIERS[k].label); }}><${Ic} n="plus" s=${16}/>Lập pipeline ${TIERS[k].label}</button>`)}</div>` : null}</div>`
+          : sv === 'path' ? html`<${StepPath} p=${p} D=${D} me=${me} sel=${sel} setSel=${setSel}/>`
+          : sv === 'board' ? html`<${StepBoard} p=${p} D=${D} me=${me} sel=${sel} setSel=${setSel}/>`
+          : html`<${StepList} p=${p} D=${D} me=${me} open=${open} toggle=${toggle} unfold=${unfold} setUnfold=${setUnfold} told=${behind.length > 1} old=${old}/>`}
+        <${GateChips} p=${p} me=${me} open=${gate} setOpen=${setGate}/>
       </section>
+      <div class="d-sub"><div class="o3"><${RevCard} p=${p} me=${me}/></div><div class="o5"><${NoteCard} p=${p}/></div></div>
+      </div>
       <aside class="side">
-        <${CreditCard} p=${p} D=${D} me=${me}/>
-        <${RevCard} p=${p} me=${me}/>
-        <${NamingCard} key=${p.id+(p.code || '')} p=${p} D=${D}/>
-        <${NoteCard} p=${p}/>
+        <div class="o2"><${CreditCard} p=${p} D=${D} me=${me}/></div>
+        <div class="o4"><${NamingCard} key=${p.id+(p.code || '')} p=${p} D=${D}/></div>
       </aside>
     </div>`;
 }
@@ -5530,7 +5682,7 @@ function VideoLinkAdd({p, st, has}){
     if(!canReview(u)){ toast('Cần link tới file video trên Google Drive (dạng drive.google.com/file/d/…), không phải link folder.', 'warn'); return; }
     W.project(p.id, {steps: {[st.id]: {rv: {url: u, ver: st.ver}}}}); setOpen(false); setV(''); toast('Đã lưu link video cho player');
   };
-  if(!open) return html`<button type="button" class="btn xs wrap" onClick=${() => setOpen(true)}><${Ic} n="link" s=${14}/>${has ? 'Đổi link video' : 'Thêm link file video để duyệt trên player'}</button>`;
+  if(!open) return html`<button type="button" class="btn xs" title="Dán link file video để xem và góp ý ngay trên bảng" onClick=${() => setOpen(true)}><${Ic} n="link" s=${14}/>${has ? 'Đổi link video' : 'Thêm link video'}</button>`;
   return html`<div class="slot"><input class="inp sm" type="url" placeholder="Link file video trên Drive: drive.google.com/file/d/…" value=${v} aria-label="Link file video" onInput=${e => setV(e.target.value)} onKeyDown=${e => { if(e.key === 'Enter') save(); }}/><button type="button" class="btn sm primary" disabled=${!v.trim()} onClick=${save}>Lưu</button><button type="button" class="btn sm" onClick=${() => { setOpen(false); setV(''); }}>Hủy</button></div>`;
 }
 const SHARE_DAYS = 30;
