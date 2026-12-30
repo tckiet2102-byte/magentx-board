@@ -196,6 +196,9 @@ p{margin:0}
 .btn.primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
 .btn.primary:hover{background:var(--primary-hover)}
 .btn.primary:disabled:hover{background:var(--primary)}
+.btn[aria-busy="true"]:disabled{opacity:.8;cursor:progress}
+.btn[aria-busy="true"] svg{animation:btn-spin 1.1s linear infinite}
+@keyframes btn-spin{to{transform:rotate(360deg)}}
 .btn.ok{background:var(--ok);color:var(--on-action);box-shadow:none}
 .btn.ok:hover{filter:brightness(1.08)}
 .btn.danger{background:var(--bad-soft);color:var(--bad);box-shadow:none}
@@ -287,6 +290,7 @@ textarea.inp{height:auto;padding:10px 13px;line-height:1.5;resize:vertical}
 @media (max-width:560px){.panel{padding:16px}.panel.flush > .panel-h{padding:16px 16px 12px}}
 .banner{padding:12px 16px;border-radius:var(--r-box);background:var(--action-soft);font-size:var(--fs-md)}
 .banner.warn{background:var(--wait-soft)}
+.banner>p+p{margin-top:6px}
 .empty{padding:20px;border:1.5px dashed var(--field);border-radius:12px;color:var(--ink-2);font-size:var(--fs-body);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .boot{min-height:46vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .boot-card{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;color:var(--ink-2)}
@@ -1929,7 +1933,7 @@ const S = {
   v:0, phase:'boot', db:null, user:null, uid:null, isOwner:false, canWrite:null, readOnly:false,
   staff:{}, members:{}, accounts:{}, config:null, configExists:false, projects:{},
   got:{}, firstData:false, stale:false, toasts:[], modal:null, focus:null, created:null,
-  reg:{state:'idle', jobs:[], clients:[]}, ups:{}, intake:{}, intakeExists:false, kh:{}, khExists:false, khOn:false,
+  reg:{state:'idle', jobs:[], clients:[]}, ups:{}, hf:{run:'', res:null}, intake:{}, intakeExists:false, kh:{}, khExists:false, khOn:false,
   localMe: (sessGet() || {}).staff || null,
 };
 const subs = new Set();
@@ -3390,6 +3394,7 @@ const ICONS = {
   file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6',
   pause: 'M8 5v14 M16 5v14',
   undo: 'M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+  sync: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M3 21v-5h5',
   trash: 'M3 6h18 M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
   vol: 'M11 5L6 9H2v6h4l5 4V5z M15.5 8.5a5 5 0 0 1 0 7',
   mute: 'M11 5L6 9H2v6h4l5 4V5z M22 9l-6 6 M16 9l6 6',
@@ -5137,6 +5142,73 @@ function PoolOutList({list, D}){
     </li>`; })}</ul>
   </div>`;
 }
+/* ---------- Cập nhật credit từ Higgsfield (31/12/2026, chỉ Hào, trên MacBook) ----------
+   Phần đọc credit là chương trình riêng chạy ngầm trên MacBook của Hào: đọc số còn lại của từng account rồi tự ghi vào Còn trên Higgsfield. Bảng chỉ ra lệnh và báo account nào chưa đọc được; số mới về như khi máy khác sửa.
+   Trang gọi thẳng được khi connect-src của /board (public/_headers app công ty, phần của chủ công ty) có HF_URL. Chưa có thì mở cửa sổ nhỏ HF_WIN: tự đọc, xong thì tự đóng, có lỗi thì ở lại ghi lý do. */
+const HF_URL = 'http://localhost:8799', HF_WIN = HF_URL+'/?tu=board';
+const hfCan = () => isHao() && canW() && /Mac/.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1);
+const hfWait = ms => new Promise(ok => setTimeout(ok, ms));
+let hfLan = 0, hfChan = false; /* hfChan: luật của trang không cho gọi thẳng, trình duyệt báo ngay sau khi lệnh gọi hỏng */
+document.addEventListener('securitypolicyviolation', e => { if(String(e.blockedURI || '').indexOf(HF_URL) === 0) hfChan = true; });
+async function hfCall(path, method){
+  const r = await fetch(HF_URL+path, {method: method || 'GET', cache: 'no-store', credentials: 'omit'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+/* n = số account bảng đã có số mới, noi = hết phiên đăng nhập, loi = [account chưa đọc được, lý do], ghi = vì sao chưa ghi vào bảng, bo = account chưa có trên bảng hoặc khác email */
+function hfRead(x){
+  if(x.dang_doc) return {lau: true};
+  const acc = x.acc || {}, b = x.board || {}, by = {}, noi = []; let doc = 0;
+  if(x.loi) by[x.loi] = [];
+  Object.keys(acc).sort().forEach(k => {
+    const v = acc[k];
+    if(v.tt === 'xong') doc++;
+    else if(v.tt === 'het_phien' || v.tt === 'cho') noi.push(k);
+    else { const l = v.loi || x.loi || 'chưa rõ lý do'; (by[l] = by[l] || []).push(k); }
+  });
+  const pin = b.tt === 'can_pin', tong = Object.keys(acc).length, loi = Object.keys(by).map(l => [by[l].length === tong ? 'account nào' : by[l].join(', '), l]), bo = b.bo || [];
+  const ghi = doc && !pin && b.tt !== 'xong' ? b.loi || 'chưa rõ lý do' : '';
+  return {n: b.tt === 'xong' ? b.n || 0 : 0, noi, loi, pin, ghi, bo, sach: !(noi.length || loi.length || bo.length || pin || ghi)};
+}
+const hfToast = n => { if(n) toast('Đã cập nhật credit '+n+' account'); };
+async function hfRun(){
+  if(S.hf.run) return;
+  const lan = ++hfLan, tu = Date.now(), set = (run, res) => { S.hf = {run, res: res || null}; emit(); };
+  if(!hfChan) try {
+    set('Đang đọc');
+    await hfCall('/cap-nhat', 'POST');
+    let x, dem = -1, het = 0;
+    do {
+      await hfWait(1000); x = await hfCall('/so-lieu');
+      if(x.dem !== dem){ dem = x.dem; het = Date.now() + 180000; set('Đang đọc '+(dem || 0)+'/'+Object.keys(x.acc || {}).length); }
+    } while(x.dang_doc && Date.now() < het);
+    const r = hfRead(x);
+    set('', r.sach ? null : r); hfToast(r.n);
+    return;
+  } catch(e){ await hfWait(150); }
+  const w = hfChan && window.open(HF_WIN, 'mx-credit', 'popup,width=460,height=680,left='+Math.max(0, window.screenX + window.outerWidth - 500)+',top='+(window.screenY + 110));
+  set('', w ? null : {off: true});
+  if(!w) return;
+  w.focus();
+  while(!w.closed) await hfWait(1000);
+  await hfWait(5000); /* bảng hỏi số mới mỗi 4 giây */
+  if(lan === hfLan) hfToast(Object.keys(S.accounts).filter(k => +(S.accounts[k] || {}).balanceTs >= tu).length);
+}
+function HfNote(){
+  const r = S.hf.res;
+  useEffect(() => () => { S.hf.res = null; }, []); /* đã xem rồi rời trang thì thôi báo */
+  if(!r || !hfCan()) return null;
+  const lk = (path, chu, rel) => html`<a href=${HF_URL+path} target="_blank" rel=${rel || 'noreferrer'}>${chu}</a>`;
+  if(r.off) return html`<div class="banner warn" role="alert"><b>Chưa gọi được phần đọc credit trên MacBook.</b> Trình duyệt hỏi quyền thì chọn cho phép rồi bấm lại, hoặc ${lk('/?tu=board', 'mở ở tab mới', 'opener')}.</div>`;
+  if(r.lau) return html`<div class="banner warn" role="alert"><b>Đọc lâu quá chưa xong.</b> Đợi một lát rồi bấm lại, hoặc ${lk('/', 'xem trên trang đọc credit')}.</div>`;
+  return html`<div class="banner warn" role="alert">
+    ${r.pin ? html`<p><b>Đọc xong nhưng chưa ghi vào bảng.</b> ${lk('/', 'Nhập lại mã PIN')}.</p>` : null}
+    ${r.ghi ? html`<p><b>Đọc xong nhưng chưa ghi vào bảng:</b> ${r.ghi}.</p>` : null}
+    ${r.loi.map(l => html`<p key=${l[1]}><b>Chưa đọc được ${l[0] || 'hết'}:</b> ${l[1]}. Bảng giữ số cũ.</p>`)}
+    ${r.noi.length ? html`<p><b>${r.noi.join(', ')} hết phiên đăng nhập.</b> Bảng giữ số cũ. Trong Firefox, bấm chuột phải rồi mở bằng container cùng tên: ${r.noi.map((k, i) => html`${i ? ', ' : ''}${lk('/noi/'+k, 'Nối lại '+k)}`)}</p>` : null}
+    ${r.bo.length ? html`<p><b>Chưa ghi ${r.bo.join(', ')}:</b> bảng chưa có account này hoặc email khác với Higgsfield.</p>` : null}
+  </div>`;
+}
 function CreditView({D, me}){
   const lead = isLead(D, me);
   const [scope, setScope] = useState('cur');
@@ -5144,14 +5216,16 @@ function CreditView({D, me}){
   const tot = {res: sum(acts.map(a => a.m.reserved)), hold: sum(acts.map(a => a.m.hold)), book: sum(acts.map(a => Math.max(0, a.m.bookable))), lock: acts.filter(a => a.m.state === 'lock').length, near: acts.filter(a => a.m.state === 'near').length, open: acts.filter(a => a.m.state === 'open').length, unl: sum(acts.map(a => a.m.unlogged))};
   const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.per && b.per.a === a.m.per.a) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
   const pend = isHao() ? D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT') : []; /* việc của Hào, người khác không thấy dải này */
+  const moi = Math.max(0, ...acts.map(a => +a.balanceTs || 0));
   return html`
-    <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${isHao() ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
+    <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${hfCan() ? html`<button type="button" class="btn primary" disabled=${!!S.hf.run} aria-busy=${S.hf.run ? 'true' : null} title=${'Đọc số còn lại của từng account trên Higgsfield rồi ghi vào bảng.'+(moi ? ' Số mới nhất lúc '+fT(moi)+'.' : '')} onClick=${hfRun}><${Ic} n="sync"/>${S.hf.run || 'Cập nhật credit'}</button>` : null}${isHao() ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
     <div class="stats">
       <div class="stat"><b>${fN(tot.book)}</b><span>Còn book được</span></div>
       <div class="stat"><b>${fN(tot.hold)}</b><span>Booking chưa gen</span></div>
       <div class=${'stat'+(tot.unl > D.cfg.unloggedWarn ? ' bad' : '')}><b>${fN(tot.unl)}</b><span>Job chưa ghi credit</span></div>
       <div class="stat"><b>${tot.open} / ${acts.length}</b><span>Account còn chỗ</span></div>
     </div>
+    <${HfNote}/>
     ${pend.length ? html`<div class="banner warn">${pend.length} booking chờ Hào duyệt: ${pend.map((b, i) => html`<span key=${b.pid+b.bid}>${i ? ', ' : ''}<a href=${'#job-'+b.pid}>${b.p.name}</a></span>`)}</div>` : null}
     <${BurnPanel} D=${D}/>
     <section class="panel flush" aria-label="Account">
