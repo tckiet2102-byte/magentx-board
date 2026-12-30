@@ -5143,7 +5143,7 @@ function CreditView({D, me}){
   const acts = D.accounts.filter(a => a.active !== false);
   const tot = {res: sum(acts.map(a => a.m.reserved)), hold: sum(acts.map(a => a.m.hold)), book: sum(acts.map(a => Math.max(0, a.m.bookable))), lock: acts.filter(a => a.m.state === 'lock').length, near: acts.filter(a => a.m.state === 'near').length, open: acts.filter(a => a.m.state === 'open').length, unl: sum(acts.map(a => a.m.unlogged))};
   const rows = (scope === 'cur' ? D.bookings.filter(b => { const a = D.amap[b.acc]; return !a || (b.per && b.per.a === a.m.per.a) || b.status === 'open'; }) : D.bookings.slice()).sort((x, y) => cmpBooking(y, x));
-  const pend = D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT');
+  const pend = isHao() ? D.bookings.filter(b => b.status === 'open' && b.chk.k === 'CHỜ DUYỆT') : []; /* việc của Hào, người khác không thấy dải này */
   return html`
     <div class="ph"><div class="ph-t"><h1>Credit Higgsfield</h1><${Help} label="trang Credit" text="Không có booking thì không gen. Mỗi account chỉ book tới Cap = Credit/kỳ + Top-up."/></div><div class="acts">${isHao() ? html`<button type="button" class="btn" title="Ghi tổng credit đã log của từng job vào cột Credits Higgsfield. Bảng cũng tự ghi sau mỗi lần log." onClick=${() => regCreditAll(D)}><${Ic} n="upload"/>Ghi credit sang Job Register</button>` : null}${canCredit() ? html`<button type="button" class="btn" onClick=${() => openModal({type:'account'})}><${Ic} n="plus"/>Thêm account</button>` : null}</div></div>
     <div class="stats">
