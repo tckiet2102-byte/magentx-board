@@ -5144,12 +5144,13 @@ function PoolOutList({list, D}){
 }
 /* ---------- Cập nhật credit từ Higgsfield (31/12/2026, chỉ Hào, trên MacBook) ----------
    Phần đọc credit là chương trình riêng chạy ngầm trên MacBook của Hào: đọc số còn lại của từng account rồi tự ghi vào Còn trên Higgsfield. Bảng chỉ ra lệnh và báo account nào chưa đọc được; số mới về như khi máy khác sửa.
-   Trang gọi thẳng được khi connect-src của /board (public/_headers app công ty, phần của chủ công ty) có HF_URL. Chưa có thì mở cửa sổ nhỏ HF_WIN: tự đọc, xong thì tự đóng, có lỗi thì ở lại ghi lý do. */
+   Bấm là mở cửa sổ nhỏ HF_WIN ngay trong cú bấm: tự đọc, xong thì tự đóng, có lỗi thì ở lại ghi lý do. Khi connect-src của /board (public/_headers app công ty, phần của chủ công ty) có HF_URL thì hfThang bật, chạy ngay trong trang. */
 const HF_URL = 'http://localhost:8799', HF_WIN = HF_URL+'/?tu=board';
 const hfCan = () => isHao() && canW() && /Mac/.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1);
 const hfWait = ms => new Promise(ok => setTimeout(ok, ms));
-let hfLan = 0, hfChan = false; /* hfChan: luật của trang không cho gọi thẳng, trình duyệt báo ngay sau khi lệnh gọi hỏng */
-document.addEventListener('securitypolicyviolation', e => { if(String(e.blockedURI || '').indexOf(HF_URL) === 0) hfChan = true; });
+let hfLan = 0, hfThang = false;
+/* Đọc luật của chính trang này. Đừng chờ sự kiện securitypolicyviolation: có tiện ích Chrome bọc fetch là sự kiện đó không tới (31/12, Chrome của Hào). */
+const hfLuat = () => fetch(location.pathname, {method: 'HEAD'}).then(r => { hfThang = (r.headers.get('content-security-policy') || '').indexOf(HF_URL) >= 0; }).catch(() => {});
 async function hfCall(path, method){
   const r = await fetch(HF_URL+path, {method: method || 'GET', cache: 'no-store', credentials: 'omit'});
   if(!r.ok) throw new Error('HTTP '+r.status);
@@ -5171,10 +5172,11 @@ function hfRead(x){
   return {n: b.tt === 'xong' ? b.n || 0 : 0, noi, loi, pin, ghi, bo, sach: !(noi.length || loi.length || bo.length || pin || ghi)};
 }
 const hfToast = n => { if(n) toast('Đã cập nhật credit '+n+' account'); };
+const hfMoi = tu => Object.keys(S.accounts).filter(k => +(S.accounts[k] || {}).balanceTs >= tu).length;
 async function hfRun(){
   if(S.hf.run) return;
   const lan = ++hfLan, tu = Date.now(), set = (run, res) => { S.hf = {run, res: res || null}; emit(); };
-  if(!hfChan) try {
+  if(hfThang) try {
     set('Đang đọc');
     await hfCall('/cap-nhat', 'POST');
     let x, dem = -1, het = 0;
@@ -5185,20 +5187,25 @@ async function hfRun(){
     const r = hfRead(x);
     set('', r.sach ? null : r); hfToast(r.n);
     return;
-  } catch(e){ await hfWait(150); }
-  const w = hfChan && window.open(HF_WIN, 'mx-credit', 'popup,width=460,height=680,left='+Math.max(0, window.screenX + window.outerWidth - 500)+',top='+(window.screenY + 110));
-  set('', w ? null : {off: true});
+  } catch(e){ return set('', {off: true}); }
+  const w = window.open(HF_WIN, 'mx-credit', 'popup,width=460,height=680,left='+Math.max(0, window.screenX + window.outerWidth - 500)+',top='+(window.screenY + 110)), mo = {mo: true};
+  set('', w ? mo : {chan: true});
   if(!w) return;
   w.focus();
-  while(!w.closed) await hfWait(1000);
-  await hfWait(5000); /* bảng hỏi số mới mỗi 4 giây */
-  if(lan === hfLan) hfToast(Object.keys(S.accounts).filter(k => +(S.accounts[k] || {}).balanceTs >= tu).length);
+  while(!w.closed && Date.now() < tu + 300000) await hfWait(500);
+  if(S.hf.res === mo) set('');
+  let n = 0;
+  for(let i = 0; i < 2 && !n; i++){ await hfWait(5000); n = hfMoi(tu); } /* bảng hỏi số mới mỗi 4 giây */
+  if(lan !== hfLan) return;
+  if(n) hfToast(n); else toast('Chưa có số credit mới');
 }
 function HfNote(){
   const r = S.hf.res;
-  useEffect(() => () => { S.hf.res = null; }, []); /* đã xem rồi rời trang thì thôi báo */
+  useEffect(() => { if(hfCan()) hfLuat(); return () => { S.hf.res = null; }; }, []); /* đã xem rồi rời trang thì thôi báo */
   if(!r || !hfCan()) return null;
   const lk = (path, chu, rel) => html`<a href=${HF_URL+path} target="_blank" rel=${rel || 'noreferrer'}>${chu}</a>`;
+  if(r.mo) return html`<div class="banner" role="status">Đang đọc trong cửa sổ nhỏ. Không thấy cửa sổ thì ${lk('/?tu=board', 'mở ở tab mới', 'opener')}.</div>`;
+  if(r.chan) return html`<div class="banner warn" role="alert"><b>Trình duyệt chặn cửa sổ nhỏ.</b> Cho phép rồi bấm lại, hoặc ${lk('/?tu=board', 'mở ở tab mới', 'opener')}.</div>`;
   if(r.off) return html`<div class="banner warn" role="alert"><b>Chưa gọi được phần đọc credit trên MacBook.</b> Trình duyệt hỏi quyền thì chọn cho phép rồi bấm lại, hoặc ${lk('/?tu=board', 'mở ở tab mới', 'opener')}.</div>`;
   if(r.lau) return html`<div class="banner warn" role="alert"><b>Đọc lâu quá chưa xong.</b> Đợi một lát rồi bấm lại, hoặc ${lk('/', 'xem trên trang đọc credit')}.</div>`;
   return html`<div class="banner warn" role="alert">
